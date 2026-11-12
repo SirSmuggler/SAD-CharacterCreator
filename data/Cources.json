@@ -1,0 +1,12 @@
+{
+  {
+    "id": 1,
+    "name": "Basic STEM",
+    "description": "A basic course in Science, Technology, Engineering, and Math. This course is designed to give a character a basic understanding of STEM concepts."
+  },
+  {
+    "id": 2,
+    "name": "Research Methods",
+    "description": "A course designed to teach characters the fundamentals of conducting research, including data collection, analysis, and interpretation."
+  }
+}
