@@ -3,6 +3,7 @@ namespace SAD_Character_Creator
     public partial class frmMain : Form
     {
         private readonly Loader loader = new();
+        private readonly Character character = new() { Name = "New character" };
 
         public frmMain()
         {
@@ -20,6 +21,14 @@ namespace SAD_Character_Creator
             {
                 MessageBox.Show(this, ex.Message, "Failed to load data", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
+            }
+
+            foreach (int attributeId in loader.Attributes.Keys)
+            {
+                if (!character.AttributeValues.Any(a => a.AttributeId == attributeId))
+                {
+                    character.AttributeValues.Add(new AttributeValue { AttributeId = attributeId, Value = 0 });
+                }
             }
 
             lbxActivities.DisplayMember = nameof(Activity.Name);
@@ -97,6 +106,12 @@ namespace SAD_Character_Creator
             loader.Activities.Remove(activity.Id);
             SaveActivities();
             RefreshActivities(null);
+        }
+
+        private void btnEditCharacter_Click(object? sender, EventArgs e)
+        {
+            using EditCharacter form = new(character, loader.Attributes, loader.Activities, loader.Traits);
+            form.ShowDialog(this);
         }
 
         private void SaveActivities()

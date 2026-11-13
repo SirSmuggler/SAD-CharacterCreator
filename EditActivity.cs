@@ -49,6 +49,7 @@ namespace SAD_Character_Creator
             Text = activity.Name;
             tbxName.Text = activity.Name;
             tbxDescription.Text = activity.Description;
+            cbxRepeatable.Checked = activity.Repeatable;
 
             LoadReward(activity.Reward, attributes, traits);
 
@@ -238,6 +239,7 @@ namespace SAD_Character_Creator
             {
                 activity.Name = tbxName.Text.Trim();
                 activity.Description = tbxDescription.Text;
+                activity.Repeatable = cbxRepeatable.Checked;
                 activity.Reward = new Reward
                 {
                     Cash = (int)nudCash.Value,

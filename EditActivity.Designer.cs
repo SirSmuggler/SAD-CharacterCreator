@@ -31,6 +31,7 @@ namespace SAD_Character_Creator
             tbxName = new TextBox();
             lblName = new Label();
             tbxDescription = new TextBox();
+            cbxRepeatable = new CheckBox();
             lblDescription = new Label();
             lblPrerequisites = new Label();
             tvwPrerequisites = new TreeView();
@@ -235,6 +236,16 @@ namespace SAD_Character_Creator
             clbTraits.Size = new Size( 380, 220 );
             clbTraits.TabIndex = 18;
             // 
+            // cbxRepeatable
+            // 
+            cbxRepeatable.AutoSize = true;
+            cbxRepeatable.Location = new Point( 29, 318 );
+            cbxRepeatable.Name = "cbxRepeatable";
+            cbxRepeatable.Size = new Size( 84, 19 );
+            cbxRepeatable.TabIndex = 19;
+            cbxRepeatable.Text = "Repeatable";
+            cbxRepeatable.UseVisualStyleBackColor = true;
+            // 
             // EditActivity
             // 
             AutoScaleDimensions = new SizeF( 7F, 15F );
@@ -257,6 +268,7 @@ namespace SAD_Character_Creator
             Controls.Add( cbxActivity );
             Controls.Add( tvwPrerequisites );
             Controls.Add( lblPrerequisites );
+            Controls.Add( cbxRepeatable );
             Controls.Add( lblDescription );
             Controls.Add( tbxDescription );
             Controls.Add( lblName );
@@ -274,6 +286,7 @@ namespace SAD_Character_Creator
         private TextBox tbxName;
         private Label lblName;
         private TextBox tbxDescription;
+        private CheckBox cbxRepeatable;
         private Label lblDescription;
         private Label lblPrerequisites;
         private TreeView tvwPrerequisites;
