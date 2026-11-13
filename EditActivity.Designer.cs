@@ -1,6 +1,6 @@
-﻿namespace SAD_Character_Creator
+namespace SAD_Character_Creator
 {
-    partial class EditCource
+    partial class EditActivity
     {
         /// <summary>
         /// Required designer variable.
@@ -34,9 +34,9 @@
             lblDescription = new Label();
             lblPrerequisites = new Label();
             tvwPrerequisites = new TreeView();
-            cbxCource = new ComboBox();
+            cbxActivity = new ComboBox();
             btnAddAlternative = new Button();
-            btnAddCource = new Button();
+            btnAddActivity = new Button();
             btnRemove = new Button();
             btnOk = new Button();
             btnCancel = new Button();
@@ -47,8 +47,8 @@
             dgvAttributes = new DataGridView();
             colAttribute = new DataGridViewComboBoxColumn();
             colValue = new DataGridViewTextBoxColumn();
-            lblPerqs = new Label();
-            clbPerqs = new CheckedListBox();
+            lblTraits = new Label();
+            clbTraits = new TintedCheckedListBox();
             ((System.ComponentModel.ISupportInitialize)nudCash).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvAttributes).BeginInit();
             SuspendLayout();
@@ -104,13 +104,13 @@
             tvwPrerequisites.Size = new Size( 380, 250 );
             tvwPrerequisites.TabIndex = 5;
             // 
-            // cbxCource
+            // cbxActivity
             // 
-            cbxCource.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxCource.Location = new Point( 400, 315 );
-            cbxCource.Name = "cbxCource";
-            cbxCource.Size = new Size( 380, 23 );
-            cbxCource.TabIndex = 6;
+            cbxActivity.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxActivity.Location = new Point( 400, 315 );
+            cbxActivity.Name = "cbxActivity";
+            cbxActivity.Size = new Size( 380, 23 );
+            cbxActivity.TabIndex = 6;
             // 
             // btnAddAlternative
             // 
@@ -121,14 +121,14 @@
             btnAddAlternative.Text = "Add alternative";
             btnAddAlternative.Click += btnAddAlternative_Click;
             // 
-            // btnAddCource
+            // btnAddActivity
             // 
-            btnAddCource.Location = new Point( 530, 345 );
-            btnAddCource.Name = "btnAddCource";
-            btnAddCource.Size = new Size( 120, 27 );
-            btnAddCource.TabIndex = 8;
-            btnAddCource.Text = "Add cource";
-            btnAddCource.Click += btnAddCource_Click;
+            btnAddActivity.Location = new Point( 530, 345 );
+            btnAddActivity.Name = "btnAddActivity";
+            btnAddActivity.Size = new Size( 120, 27 );
+            btnAddActivity.TabIndex = 8;
+            btnAddActivity.Text = "Add activity";
+            btnAddActivity.Click += btnAddActivity_Click;
             // 
             // btnRemove
             // 
@@ -218,32 +218,32 @@
             colValue.Name = "colValue";
             colValue.ValueType = typeof( int );
             // 
-            // lblPerqs
+            // lblTraits
             // 
-            lblPerqs.AutoSize = true;
-            lblPerqs.Location = new Point( 400, 390 );
-            lblPerqs.Name = "lblPerqs";
-            lblPerqs.TabIndex = 17;
-            lblPerqs.Text = "Perqs";
+            lblTraits.AutoSize = true;
+            lblTraits.Location = new Point( 400, 390 );
+            lblTraits.Name = "lblTraits";
+            lblTraits.TabIndex = 17;
+            lblTraits.Text = "Traits";
             // 
-            // clbPerqs
+            // clbTraits
             // 
-            clbPerqs.CheckOnClick = true;
-            clbPerqs.FormattingEnabled = true;
-            clbPerqs.Location = new Point( 400, 418 );
-            clbPerqs.Name = "clbPerqs";
-            clbPerqs.Size = new Size( 380, 220 );
-            clbPerqs.TabIndex = 18;
+            clbTraits.CheckOnClick = true;
+            clbTraits.FormattingEnabled = true;
+            clbTraits.Location = new Point( 400, 418 );
+            clbTraits.Name = "clbTraits";
+            clbTraits.Size = new Size( 380, 220 );
+            clbTraits.TabIndex = 18;
             // 
-            // EditCource
+            // EditActivity
             // 
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size( 800, 700 );
             AcceptButton = btnOk;
             CancelButton = btnCancel;
-            Controls.Add( clbPerqs );
-            Controls.Add( lblPerqs );
+            Controls.Add( clbTraits );
+            Controls.Add( lblTraits );
             Controls.Add( dgvAttributes );
             Controls.Add( lblAttributes );
             Controls.Add( nudCash );
@@ -252,17 +252,17 @@
             Controls.Add( btnCancel );
             Controls.Add( btnOk );
             Controls.Add( btnRemove );
-            Controls.Add( btnAddCource );
+            Controls.Add( btnAddActivity );
             Controls.Add( btnAddAlternative );
-            Controls.Add( cbxCource );
+            Controls.Add( cbxActivity );
             Controls.Add( tvwPrerequisites );
             Controls.Add( lblPrerequisites );
             Controls.Add( lblDescription );
             Controls.Add( tbxDescription );
             Controls.Add( lblName );
             Controls.Add( tbxName );
-            Name = "EditCource";
-            Text = "EditCource";
+            Name = "EditActivity";
+            Text = "EditActivity";
             ((System.ComponentModel.ISupportInitialize)nudCash).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvAttributes).EndInit();
             ResumeLayout( false );
@@ -277,9 +277,9 @@
         private Label lblDescription;
         private Label lblPrerequisites;
         private TreeView tvwPrerequisites;
-        private ComboBox cbxCource;
+        private ComboBox cbxActivity;
         private Button btnAddAlternative;
-        private Button btnAddCource;
+        private Button btnAddActivity;
         private Button btnRemove;
         private Button btnOk;
         private Button btnCancel;
@@ -290,7 +290,7 @@
         private DataGridView dgvAttributes;
         private DataGridViewComboBoxColumn colAttribute;
         private DataGridViewTextBoxColumn colValue;
-        private Label lblPerqs;
-        private CheckedListBox clbPerqs;
+        private Label lblTraits;
+        private TintedCheckedListBox clbTraits;
     }
 }

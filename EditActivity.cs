@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,49 +8,71 @@ using System.Windows.Forms;
 
 namespace SAD_Character_Creator
 {
-    internal partial class EditCource : Form
+    internal partial class EditActivity : Form
     {
-        private readonly Cource? cource;
-        private readonly IReadOnlyDictionary<int, Cource> allCources = new Dictionary<int, Cource>();
+        private readonly Activity? activity;
+        private readonly IReadOnlyDictionary<int, Activity> allActivities = new Dictionary<int, Activity>();
 
-        public EditCource()
+        private readonly ToolTip traitToolTip = new();
+        private int hoveredTraitIndex = -1;
+
+        public EditActivity()
         {
             InitializeComponent();
         }
 
-        public EditCource(Cource cource, IReadOnlyDictionary<int, Cource> allCources,
-            IReadOnlyDictionary<int, Attribute> attributes, IReadOnlyDictionary<int, Perq> perqs) : this()
+        private void ClbTraits_MouseMove(object? sender, MouseEventArgs e)
         {
-            this.cource = cource;
-            this.allCources = allCources;
+            int index = clbTraits.IndexFromPoint(e.Location);
+            if (index == hoveredTraitIndex)
+            {
+                return;
+            }
 
-            Text = cource.Name;
-            tbxName.Text = cource.Name;
-            tbxDescription.Text = cource.Description;
+            hoveredTraitIndex = index;
+            if (index >= 0 && clbTraits.Items[index] is Trait trait)
+            {
+                traitToolTip.SetToolTip(clbTraits, trait.Description);
+            }
+            else
+            {
+                traitToolTip.SetToolTip(clbTraits, null);
+            }
+        }
 
-            LoadReward(cource.Reward, attributes, perqs);
+        public EditActivity(Activity activity, IReadOnlyDictionary<int, Activity> allActivities,
+            IReadOnlyDictionary<int, Attribute> attributes, IReadOnlyDictionary<int, Trait> traits) : this()
+        {
+            this.activity = activity;
+            this.allActivities = allActivities;
 
-            cbxCource.DisplayMember = nameof(Cource.Name);
-            cbxCource.DataSource = allCources.Values
-                .Where(c => c.Id != cource.Id)
+            Text = activity.Name;
+            tbxName.Text = activity.Name;
+            tbxDescription.Text = activity.Description;
+
+            LoadReward(activity.Reward, attributes, traits);
+
+            cbxActivity.DisplayMember = nameof(Activity.Name);
+            cbxActivity.DataSource = allActivities.Values
+                .Where(c => c.Id != activity.Id)
                 .OrderBy(c => c.Name)
                 .ToList();
 
             // Top level nodes are alternative paths (OR); their child nodes must all be completed (AND)
             tvwPrerequisites.BeginUpdate();
-            foreach (Prerequisite prerequisite in cource.Prerequisites)
+            foreach (Prerequisite prerequisite in activity.Prerequisites)
             {
                 TreeNode alternative = AddAlternativeNode();
-                foreach (int id in prerequisite.RequiredCourceIds)
+                foreach (int id in prerequisite.RequiredActivityIds)
                 {
-                    AddCourceNode(alternative, id);
+                    AddActivityNode(alternative, id);
                 }
             }
             tvwPrerequisites.ExpandAll();
             tvwPrerequisites.EndUpdate();
         }
 
-        private void LoadReward(Reward reward, IReadOnlyDictionary<int, Attribute> attributes, IReadOnlyDictionary<int, Perq> perqs)
+        private void LoadReward(Reward reward, IReadOnlyDictionary<int, Attribute> attributes, IReadOnlyDictionary<int, Trait> traits)
         {
             nudCash.Value = reward.Cash;
 
@@ -63,10 +85,24 @@ namespace SAD_Character_Creator
                 dgvAttributes.Rows.Add(attributeValue.AttributeId, attributeValue.Value);
             }
 
-            clbPerqs.DisplayMember = nameof(Perq.Name);
-            foreach (Perq perq in perqs.Values.OrderBy(p => p.Name))
+            dgvAttributes.EditMode = DataGridViewEditMode.EditOnEnter;
+            dgvAttributes.EditingControlShowing += (_, e) =>
             {
-                clbPerqs.Items.Add(perq, reward.PerqIds.Contains(perq.Id));
+                if (e.Control is ComboBox comboBox && dgvAttributes.CurrentCell?.OwningColumn == colAttribute)
+                {
+                    BeginInvoke(() => comboBox.DroppedDown = true);
+                }
+            };
+
+            clbTraits.DisplayMember = nameof(Trait.Name);
+            clbTraits.ItemBackColorSelector = item => item is Trait t
+                ? (t.IsNegative ? Color.FromArgb(255, 220, 220) : Color.FromArgb(220, 255, 220))
+                : null;
+            clbTraits.MouseMove += ClbTraits_MouseMove;
+            clbTraits.MouseLeave += (_, _) => { traitToolTip.Hide(clbTraits); hoveredTraitIndex = -1; };
+            foreach (Trait trait in traits.Values.OrderBy(p => p.Name))
+            {
+                clbTraits.Items.Add(trait, reward.TraitIds.Contains(trait.Id));
             }
         }
 
@@ -106,7 +142,7 @@ namespace SAD_Character_Creator
 
         private void ShowInvalid(string message)
         {
-            MessageBox.Show(this, message, "Invalid cource", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(this, message, "Invalid activity", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         private void dgvAttributes_DataError(object? sender, DataGridViewDataErrorEventArgs e)
@@ -125,9 +161,9 @@ namespace SAD_Character_Creator
             return node;
         }
 
-        private void AddCourceNode(TreeNode alternative, int id)
+        private void AddActivityNode(TreeNode alternative, int id)
         {
-            string name = allCources.TryGetValue(id, out Cource? required) ? required.Name : $"<unknown #{id}>";
+            string name = allActivities.TryGetValue(id, out Activity? required) ? required.Name : $"<unknown #{id}>";
             alternative.Nodes.Add(new TreeNode(name) { Tag = id });
         }
 
@@ -145,14 +181,14 @@ namespace SAD_Character_Creator
             tvwPrerequisites.SelectedNode = alternative;
         }
 
-        private void btnAddCource_Click(object? sender, EventArgs e)
+        private void btnAddActivity_Click(object? sender, EventArgs e)
         {
-            if (cbxCource.SelectedItem is not Cource selected)
+            if (cbxActivity.SelectedItem is not Activity selected)
             {
                 return;
             }
 
-            // Add to the selected alternative (or the alternative of the selected cource), or create a new one
+            // Add to the selected alternative (or the alternative of the selected activity), or create a new one
             TreeNode alternative = tvwPrerequisites.SelectedNode?.Parent
                 ?? tvwPrerequisites.SelectedNode
                 ?? AddAlternativeNode();
@@ -162,7 +198,7 @@ namespace SAD_Character_Creator
                 return;
             }
 
-            AddCourceNode(alternative, selected.Id);
+            AddActivityNode(alternative, selected.Id);
             alternative.Expand();
             tvwPrerequisites.SelectedNode = alternative;
         }
@@ -198,22 +234,22 @@ namespace SAD_Character_Creator
                 return;
             }
 
-            if (cource is not null)
+            if (activity is not null)
             {
-                cource.Name = tbxName.Text.Trim();
-                cource.Description = tbxDescription.Text;
-                cource.Reward = new Reward
+                activity.Name = tbxName.Text.Trim();
+                activity.Description = tbxDescription.Text;
+                activity.Reward = new Reward
                 {
                     Cash = (int)nudCash.Value,
                     AttributeValues = attributeValues,
-                    PerqIds = clbPerqs.CheckedItems.Cast<Perq>().Select(p => p.Id).ToList()
+                    TraitIds = clbTraits.CheckedItems.Cast<Trait>().Select(p => p.Id).ToList()
                 };
-                cource.Prerequisites = tvwPrerequisites.Nodes
+                activity.Prerequisites = tvwPrerequisites.Nodes
                     .Cast<TreeNode>()
                     .Where(alternative => alternative.Nodes.Count > 0)
                     .Select(alternative => new Prerequisite
                     {
-                        RequiredCourceIds = alternative.Nodes.Cast<TreeNode>().Select(n => (int)n.Tag!).ToList()
+                        RequiredActivityIds = alternative.Nodes.Cast<TreeNode>().Select(n => (int)n.Tag!).ToList()
                     })
                     .ToList();
             }

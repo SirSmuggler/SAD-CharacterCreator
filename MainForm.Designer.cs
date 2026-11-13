@@ -1,4 +1,4 @@
-﻿namespace SAD_Character_Creator
+namespace SAD_Character_Creator
 {
     partial class frmMain
     {
@@ -28,45 +28,45 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lbxCources = new ListBox();
-            btnAddCource = new Button();
-            btnRemoveCource = new Button();
+            lbxActivities = new ListBox();
+            btnAddActivity = new Button();
+            btnRemoveActivity = new Button();
             SuspendLayout();
             // 
-            // lbxCources
+            // lbxActivities
             // 
-            lbxCources.FormattingEnabled = true;
-            lbxCources.Location = new Point( 135, 66 );
-            lbxCources.Name = "lbxCources";
-            lbxCources.Size = new Size( 234, 289 );
-            lbxCources.TabIndex = 0;
+            lbxActivities.FormattingEnabled = true;
+            lbxActivities.Location = new Point( 135, 66 );
+            lbxActivities.Name = "lbxActivities";
+            lbxActivities.Size = new Size( 234, 289 );
+            lbxActivities.TabIndex = 0;
             // 
-            // btnAddCource
+            // btnAddActivity
             // 
-            btnAddCource.Location = new Point( 135, 365 );
-            btnAddCource.Name = "btnAddCource";
-            btnAddCource.Size = new Size( 112, 27 );
-            btnAddCource.TabIndex = 1;
-            btnAddCource.Text = "Add cource";
-            btnAddCource.Click += btnAddCource_Click;
+            btnAddActivity.Location = new Point( 135, 365 );
+            btnAddActivity.Name = "btnAddActivity";
+            btnAddActivity.Size = new Size( 112, 27 );
+            btnAddActivity.TabIndex = 1;
+            btnAddActivity.Text = "Add activity";
+            btnAddActivity.Click += btnAddActivity_Click;
             // 
-            // btnRemoveCource
+            // btnRemoveActivity
             // 
-            btnRemoveCource.Location = new Point( 257, 365 );
-            btnRemoveCource.Name = "btnRemoveCource";
-            btnRemoveCource.Size = new Size( 112, 27 );
-            btnRemoveCource.TabIndex = 2;
-            btnRemoveCource.Text = "Remove cource";
-            btnRemoveCource.Click += btnRemoveCource_Click;
+            btnRemoveActivity.Location = new Point( 257, 365 );
+            btnRemoveActivity.Name = "btnRemoveActivity";
+            btnRemoveActivity.Size = new Size( 112, 27 );
+            btnRemoveActivity.TabIndex = 2;
+            btnRemoveActivity.Text = "Remove activity";
+            btnRemoveActivity.Click += btnRemoveActivity_Click;
             // 
             // frmMain
             // 
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size( 800, 450 );
-            Controls.Add( btnRemoveCource );
-            Controls.Add( btnAddCource );
-            Controls.Add( lbxCources );
+            Controls.Add( btnRemoveActivity );
+            Controls.Add( btnAddActivity );
+            Controls.Add( lbxActivities );
             Name = "frmMain";
             Text = "Form1";
             ResumeLayout( false );
@@ -74,8 +74,8 @@
 
         #endregion
 
-        private ListBox lbxCources;
-        private Button btnAddCource;
-        private Button btnRemoveCource;
+        private ListBox lbxActivities;
+        private Button btnAddActivity;
+        private Button btnRemoveActivity;
     }
 }

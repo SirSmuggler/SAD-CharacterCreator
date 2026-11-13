@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
 
 namespace SAD_Character_Creator
 {
-    // Loads the Cources and Attributes from files and creates the Cource and Attribute objects
+    // Loads the Activities and Attributes from files and creates the Activity and Attribute objects
     internal class Loader
     {
         private static readonly JsonSerializerOptions Options = new()
@@ -24,8 +24,8 @@ namespace SAD_Character_Creator
         private readonly string dataDirectory;
 
         public Dictionary<int, Attribute> Attributes { get; private set; } = [];
-        public Dictionary<int, Perq> Perqs { get; private set; } = [];
-        public Dictionary<int, Cource> Cources { get; private set; } = [];
+        public Dictionary<int, Trait> Traits { get; private set; } = [];
+        public Dictionary<int, Activity> Activities { get; private set; } = [];
 
         public Loader(string? dataDirectory = null)
         {
@@ -35,15 +35,15 @@ namespace SAD_Character_Creator
         public void LoadAll()
         {
             Attributes = LoadById<Attribute>("Attributes.json", a => a.Id);
-            Perqs = LoadById<Perq>("Perqs.json", p => p.Id);
-            Cources = LoadById<Cource>("Cources.json", c => c.Id);
+            Traits = LoadById<Trait>("Traits.json", p => p.Id);
+            Activities = LoadById<Activity>("Activities.json", c => c.Id);
             Validate();
         }
 
-        public void SaveCources()
+        public void SaveActivities()
         {
             Validate();
-            Save("Cources.json", Cources.Values.OrderBy(c => c.Id));
+            Save("Activities.json", Activities.Values.OrderBy(c => c.Id));
         }
 
         private void Save<T>(string fileName, IEnumerable<T> items)
@@ -84,27 +84,27 @@ namespace SAD_Character_Creator
             return result;
         }
 
-        // Ensures every id referenced from a Cource points to something that was loaded
+        // Ensures every id referenced from a Activity points to something that was loaded
         private void Validate()
         {
-            foreach (Cource cource in Cources.Values)
+            foreach (Activity activity in Activities.Values)
             {
-                foreach (int perqId in cource.Reward.PerqIds)
+                foreach (int traitId in activity.Reward.TraitIds)
                 {
-                    if (!Perqs.ContainsKey(perqId))
-                        throw new InvalidDataException($"Cource {cource.Id} rewards unknown Perq id {perqId}.");
+                    if (!Traits.ContainsKey(traitId))
+                        throw new InvalidDataException($"Activity {activity.Id} rewards unknown Trait id {traitId}.");
                 }
-                foreach (AttributeValue attributeValue in cource.Reward.AttributeValues)
+                foreach (AttributeValue attributeValue in activity.Reward.AttributeValues)
                 {
                     if (!Attributes.ContainsKey(attributeValue.AttributeId))
-                        throw new InvalidDataException($"Cource {cource.Id} rewards unknown Attribute id {attributeValue.AttributeId}.");
+                        throw new InvalidDataException($"Activity {activity.Id} rewards unknown Attribute id {attributeValue.AttributeId}.");
                 }
-                foreach (Prerequisite prerequisite in cource.Prerequisites)
+                foreach (Prerequisite prerequisite in activity.Prerequisites)
                 {
-                    foreach (int requiredId in prerequisite.RequiredCourceIds)
+                    foreach (int requiredId in prerequisite.RequiredActivityIds)
                     {
-                        if (!Cources.ContainsKey(requiredId))
-                            throw new InvalidDataException($"Cource {cource.Id} has unknown prerequisite Cource id {requiredId}.");
+                        if (!Activities.ContainsKey(requiredId))
+                            throw new InvalidDataException($"Activity {activity.Id} has unknown prerequisite Activity id {requiredId}.");
                     }
                 }
             }

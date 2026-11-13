@@ -22,88 +22,88 @@ namespace SAD_Character_Creator
                 return;
             }
 
-            lbxCources.DisplayMember = nameof(Cource.Name);
-            lbxCources.DataSource = loader.Cources.Values.ToList();
-            lbxCources.DoubleClick += LbxCources_DoubleClick;
+            lbxActivities.DisplayMember = nameof(Activity.Name);
+            lbxActivities.DataSource = loader.Activities.Values.ToList();
+            lbxActivities.DoubleClick += LbxActivities_DoubleClick;
         }
 
-        private void LbxCources_DoubleClick(object? sender, EventArgs e)
+        private void LbxActivities_DoubleClick(object? sender, EventArgs e)
         {
-            if (lbxCources.SelectedItem is not Cource cource)
+            if (lbxActivities.SelectedItem is not Activity activity)
             {
                 return;
             }
 
-            using EditCource form = new(cource, loader.Cources, loader.Attributes, loader.Perqs);
+            using EditActivity form = new(activity, loader.Activities, loader.Attributes, loader.Traits);
             if (form.ShowDialog(this) == DialogResult.OK)
             {
-                SaveCources();
-                RefreshCources(cource);
+                SaveActivities();
+                RefreshActivities(activity);
             }
         }
 
-        private void btnAddCource_Click(object? sender, EventArgs e)
+        private void btnAddActivity_Click(object? sender, EventArgs e)
         {
-            Cource cource = new()
+            Activity activity = new()
             {
-                Id = loader.Cources.Count == 0 ? 1 : loader.Cources.Keys.Max() + 1,
-                Name = "New cource"
+                Id = loader.Activities.Count == 0 ? 1 : loader.Activities.Keys.Max() + 1,
+                Name = "New activity"
             };
 
-            using EditCource form = new(cource, loader.Cources, loader.Attributes, loader.Perqs);
+            using EditActivity form = new(activity, loader.Activities, loader.Attributes, loader.Traits);
             if (form.ShowDialog(this) != DialogResult.OK)
             {
                 return;
             }
 
-            loader.Cources.Add(cource.Id, cource);
-            SaveCources();
-            RefreshCources(cource);
+            loader.Activities.Add(activity.Id, activity);
+            SaveActivities();
+            RefreshActivities(activity);
         }
 
-        private void btnRemoveCource_Click(object? sender, EventArgs e)
+        private void btnRemoveActivity_Click(object? sender, EventArgs e)
         {
-            if (lbxCources.SelectedItem is not Cource cource)
+            if (lbxActivities.SelectedItem is not Activity activity)
             {
                 return;
             }
 
-            List<Cource> dependents = loader.Cources.Values
-                .Where(c => c.Prerequisites.Any(p => p.RequiredCourceIds.Contains(cource.Id)))
+            List<Activity> dependents = loader.Activities.Values
+                .Where(c => c.Prerequisites.Any(p => p.RequiredActivityIds.Contains(activity.Id)))
                 .ToList();
 
-            string message = $"Remove '{cource.Name}'?";
+            string message = $"Remove '{activity.Name}'?";
             if (dependents.Count > 0)
             {
                 message += $"{Environment.NewLine}{Environment.NewLine}It will also be removed as a prerequisite from:{Environment.NewLine}"
                     + string.Join(Environment.NewLine, dependents.Select(c => " - " + c.Name));
             }
 
-            if (MessageBox.Show(this, message, "Remove cource", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (MessageBox.Show(this, message, "Remove activity", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
             {
                 return;
             }
 
-            foreach (Cource dependent in dependents)
+            foreach (Activity dependent in dependents)
             {
                 foreach (Prerequisite prerequisite in dependent.Prerequisites)
                 {
-                    prerequisite.RequiredCourceIds.Remove(cource.Id);
+                    prerequisite.RequiredActivityIds.Remove(activity.Id);
                 }
-                // An alternative with no remaining requirements would make the Cource freely available, so drop it
-                dependent.Prerequisites.RemoveAll(p => p.RequiredCourceIds.Count == 0);
+                // An alternative with no remaining requirements would make the Activity freely available, so drop it
+                dependent.Prerequisites.RemoveAll(p => p.RequiredActivityIds.Count == 0);
             }
 
-            loader.Cources.Remove(cource.Id);
-            SaveCources();
-            RefreshCources(null);
+            loader.Activities.Remove(activity.Id);
+            SaveActivities();
+            RefreshActivities(null);
         }
 
-        private void SaveCources()
+        private void SaveActivities()
         {
             try
             {
-                loader.SaveCources();
+                loader.SaveActivities();
             }
             catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
             {
@@ -111,12 +111,12 @@ namespace SAD_Character_Creator
             }
         }
 
-        private void RefreshCources(Cource? select)
+        private void RefreshActivities(Activity? select)
         {
-            lbxCources.DataSource = loader.Cources.Values.ToList();
+            lbxActivities.DataSource = loader.Activities.Values.ToList();
             if (select is not null)
             {
-                lbxCources.SelectedItem = select;
+                lbxActivities.SelectedItem = select;
             }
         }
     }

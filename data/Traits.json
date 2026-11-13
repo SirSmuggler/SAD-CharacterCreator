@@ -1,0 +1,344 @@
+[
+  {
+    "id": 1,
+    "name": "Sniper Eye",
+    "description": "Shoots twice as fast with ranged weapons.",
+    "isNegative": false
+  },
+  {
+    "id": 2,
+    "name": "Avid Farmer",
+    "description": "Seeds and harvests plants twice as fast.",
+    "isNegative": false
+  },
+  {
+    "id": 3,
+    "name": "Genius",
+    "description": "Has occasional insights that boost the current Research.",
+    "isNegative": false
+  },
+  {
+    "id": 4,
+    "name": "Exquisite Cook",
+    "description": "Makes even the simplest dishes taste exquisite.",
+    "isNegative": false
+  },
+  {
+    "id": 5,
+    "name": "Engineer",
+    "description": "3x work speed when constructing devices or furniture.",
+    "isNegative": false
+  },
+  {
+    "id": 6,
+    "name": "Calming",
+    "description": "Tries to calm down others regardless of own opinion of them; has increased chance to succeed.",
+    "isNegative": false
+  },
+  {
+    "id": 7,
+    "name": "Compassionate",
+    "description": "Makes others happy by cheering them up.",
+    "isNegative": false
+  },
+  {
+    "id": 8,
+    "name": "Fast Learner",
+    "description": "Learns skills twice as fast.",
+    "isNegative": false
+  },
+  {
+    "id": 9,
+    "name": "Experienced Scavenger",
+    "description": "Finds twice more Scrap Metal during Scavenge operations and Expeditions.",
+    "isNegative": false
+  },
+  {
+    "id": 10,
+    "name": "Inspirational Writer",
+    "description": "Relaxes by writing short stories that inspire others when read.",
+    "isNegative": false
+  },
+  {
+    "id": 11,
+    "name": "Quick Sleeper",
+    "description": "Rests twice as fast.",
+    "isNegative": false
+  },
+  {
+    "id": 12,
+    "name": "Quick Learner",
+    "description": "Learns skills twice as fast.",
+    "isNegative": false
+  },
+  {
+    "id": 13,
+    "name": "Cheerful Personality",
+    "description": "Has permanently increased Happiness.",
+    "isNegative": false
+  },
+  {
+    "id": 14,
+    "name": "Avid Carpenter",
+    "description": "4x work speed when Crafting or constructing stuff with Wood.",
+    "isNegative": false
+  },
+  {
+    "id": 15,
+    "name": "Master Hunter",
+    "description": "Has 25% chance to deal kill shot while hunting prey (100% when the prey is unaware).",
+    "isNegative": false
+  },
+  {
+    "id": 16,
+    "name": "Combat Instructor",
+    "description": "Occasionally improves the Combat skill of others.",
+    "isNegative": false
+  },
+  {
+    "id": 17,
+    "name": "Light Eater",
+    "description": "Gets hungry twice as slow.",
+    "isNegative": false
+  },
+  {
+    "id": 18,
+    "name": "Impeccable Healer",
+    "description": "Can't fail a medical treatment.",
+    "isNegative": false
+  },
+  {
+    "id": 19,
+    "name": "Hardworking",
+    "description": "Has 25% more Movement speed and Manipulation efficiency.",
+    "isNegative": false
+  },
+  {
+    "id": 20,
+    "name": "Natural Curiosity",
+    "description": "Has chance to field Observe unknown species during Expeditions.",
+    "isNegative": false
+  },
+  {
+    "id": 21,
+    "name": "Liberated",
+    "description": "Cannot experience Meltdowns or Euphoria.",
+    "isNegative": false
+  },
+  {
+    "id": 22,
+    "name": "Explorer",
+    "description": "Loves going on Expeditions; Expeditions take less time.",
+    "isNegative": false
+  },
+  {
+    "id": 23,
+    "name": "Musical Prodigy",
+    "description": "Makes others Happy when playing music.",
+    "isNegative": false
+  },
+  {
+    "id": 24,
+    "name": "Avid Tailor",
+    "description": "4x work speed when Crafting stuff from fabrics or leather.",
+    "isNegative": false
+  },
+  {
+    "id": 25,
+    "name": "Crafting Teacher",
+    "description": "Occasionally improves the Crafting skill of others.",
+    "isNegative": false
+  },
+  {
+    "id": 26,
+    "name": "Slowpoke",
+    "description": "Movement speed is decreased by 25%.",
+    "isNegative": true
+  },
+  {
+    "id": 27,
+    "name": "Entertainment Junkie",
+    "description": "Needs to relax twice as often, requires higher variety of entertainments.",
+    "isNegative": true
+  },
+  {
+    "id": 28,
+    "name": "Intimidating",
+    "description": "Occasionally intimidates others, making them feel unease (Happiness debuff).",
+    "isNegative": true
+  },
+  {
+    "id": 29,
+    "name": "Pacifist",
+    "description": "Will not fight or hunt in any circumstances.",
+    "isNegative": true
+  },
+  {
+    "id": 30,
+    "name": "Glutton",
+    "description": "Gets hungry 25% quicker.",
+    "isNegative": true
+  },
+  {
+    "id": 31,
+    "name": "Split Personality",
+    "description": "Occasionally switches Traits with an alter-ego.",
+    "isNegative": true
+  },
+  {
+    "id": 32,
+    "name": "Vegetarian",
+    "description": "Refuses to eat meat.",
+    "isNegative": true
+  },
+  {
+    "id": 33,
+    "name": "Bloodlust",
+    "description": "Gains Happiness when killing or observing death.",
+    "isNegative": true
+  },
+  {
+    "id": 34,
+    "name": "Clumsy",
+    "description": "Will not do Crafting tasks; Movement speed is decreased by 10%.",
+    "isNegative": true
+  },
+  {
+    "id": 35,
+    "name": "Sleepy",
+    "description": "Rests twice as slow.",
+    "isNegative": true
+  },
+  {
+    "id": 36,
+    "name": "Obtuse",
+    "description": "Will not do Research or Observation tasks.",
+    "isNegative": true
+  },
+  {
+    "id": 37,
+    "name": "Neurotic Personality",
+    "description": "Manipulation efficiency is increased by 50%.",
+    "isNegative": false
+  },
+  {
+    "id": 38,
+    "name": "Master Builder",
+    "description": "Constructs structures and devices twice as fast.",
+    "isNegative": false
+  },
+  {
+    "id": 39,
+    "name": "Gloomy Personality",
+    "description": "Has permanently decreased Happiness.",
+    "isNegative": true
+  },
+  {
+    "id": 40,
+    "name": "Healthy",
+    "description": "+100 Health; recovers Health twice as fast.",
+    "isNegative": false
+  },
+  {
+    "id": 41,
+    "name": "Thrombophilia",
+    "description": "Bleeding is permanently decreased by 5 Health per hour.",
+    "isNegative": false
+  },
+  {
+    "id": 42,
+    "name": "Fast Walker",
+    "description": "Movement speed is increased by 25%.",
+    "isNegative": false
+  },
+  {
+    "id": 43,
+    "name": "Agoraphobia",
+    "description": "Has increased Manipulation efficiency and Happiness while inside, which are decreased outside.",
+    "isNegative": true
+  },
+  {
+    "id": 44,
+    "name": "Sickly",
+    "description": "Recovers Health twice as slow.",
+    "isNegative": true
+  },
+  {
+    "id": 45,
+    "name": "Hemophobia",
+    "description": "Can't perform Healing tasks.",
+    "isNegative": true
+  },
+  {
+    "id": 46,
+    "name": "Night Owl",
+    "description": "Gains Happiness when awake at night.",
+    "isNegative": false
+  },
+  {
+    "id": 47,
+    "name": "Desert Born",
+    "description": "Tolerances to cold and heat are increased by 10°C.",
+    "isNegative": false
+  },
+  {
+    "id": 48,
+    "name": "Tactical Commander",
+    "description": "Increases the hit chance and the critical hit chance of everyone in 50m range by 10%.",
+    "isNegative": false
+  },
+  {
+    "id": 49,
+    "name": "Close Combat Specialist",
+    "description": "Fights twice as fast with melee weapons.",
+    "isNegative": false
+  },
+  {
+    "id": 50,
+    "name": "Antifreeze Blood",
+    "description": "Tolerances to cold and heat are increased by 10°C.",
+    "isNegative": false
+  },
+  {
+    "id": 51,
+    "name": "Agrizoophobic",
+    "description": "Will not harvest or take care of plants and animals in any circumstances.",
+    "isNegative": true
+  },
+  {
+    "id": 52,
+    "name": "Animal Tamer",
+    "description": "Never fails taming attempts.",
+    "isNegative": false
+  },
+  {
+    "id": 53,
+    "name": "Farm Teacher",
+    "description": "Occasionally improves the Farming skill of others.",
+    "isNegative": false
+  },
+  {
+    "id": 54,
+    "name": "Natural Leader",
+    "description": "Occasionally motivates others increasing their Manipulation efficiency.",
+    "isNegative": false
+  },
+  {
+    "id": 55,
+    "name": "Haggler",
+    "description": "While in the colony, all trade ships sell goods at 5% discount and buy them at 5% higher price.",
+    "isNegative": false
+  },
+  {
+    "id": 56,
+    "name": "Kitchen Hazard",
+    "description": "Can't perform Cooking tasks.",
+    "isNegative": true
+  },
+  {
+    "id": 57,
+    "name": "Electronics Engineer",
+    "description": "Double the work speed when working with the Soldering Workbench.",
+    "isNegative": false
+  }
+]

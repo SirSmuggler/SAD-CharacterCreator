@@ -1,0 +1,639 @@
+[
+  {
+    "id": 1,
+    "name": "Basic STEM",
+    "description": "A basic course in Science, Technology, Engineering, and Math. This course is designed to give a character a basic understanding of STEM concepts.",
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 1,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 2,
+    "name": "Research Methods",
+    "description": "A course focused on research methodology, including data collection, analysis, and interpretation.",
+    "reward": {
+      "traitIds": [
+        3
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 1,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Moonlighting",
+    "description": "Focus on hustling to earn extra cash.",
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [],
+      "cash": 1000
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 4,
+    "name": "Basic First Aid",
+    "description": "A basic course in first aid, covering wound care, bandaging and how to stabilize the injured.",
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 8,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 5,
+    "name": "Basic DIY",
+    "description": "A hands-on course in basic repairs and building, teaching how to use common tools and materials.",
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 4,
+          "value": 1
+        },
+        {
+          "attributeId": 6,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 6,
+    "name": "Basic Cooking",
+    "description": "An introductory cooking course covering food preparation, hygiene and simple, nutritious meals.",
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 5,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 7,
+    "name": "Physical Education",
+    "description": "A course in physical fitness focused on strength, endurance and general health.",
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 8,
+    "name": "Basic Agriculture",
+    "description": "An introduction to agriculture, covering soil preparation, planting and harvesting crops.",
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 7,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 9,
+    "name": "Animal Husbandry",
+    "description": "A course in raising and caring for animals, including feeding, breeding and taming.",
+    "reward": {
+      "traitIds": [
+        52
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 7,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Farming",
+    "description": "An in-depth farming course focused on efficient planting, crop care and harvesting.",
+    "reward": {
+      "traitIds": [
+        2
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 7,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          8
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Electronics",
+    "description": "A course in electronics, covering circuits, components and the construction of electronic devices.",
+    "reward": {
+      "traitIds": [
+        57
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 6,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          1
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Chef School",
+    "description": "A professional culinary education that turns even simple ingredients into exquisite dishes.",
+    "reward": {
+      "traitIds": [
+        4
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 5,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Basic Botany",
+    "description": "An introduction to botany, covering plant biology, growth and identification.",
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 7,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 14,
+    "name": "Wilderness Survival Training",
+    "description": "Training in surviving in the wild, including shelter building, foraging and self-defense.",
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 1
+        },
+        {
+          "attributeId": 3,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          13
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Extreme Elements Training",
+    "description": "Training in enduring harsh climates, building tolerance to extreme heat and cold.",
+    "reward": {
+      "traitIds": [
+        47
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 16,
+    "name": "Weapons Training",
+    "description": "Training in the safe and effective handling of firearms and ranged weapons.",
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 3,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 17,
+    "name": "Melee Combat",
+    "description": "Training in close quarters combat and the effective use of melee weapons.",
+    "reward": {
+      "traitIds": [
+        49
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 3,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Big Game Hunting",
+    "description": "A course in tracking and hunting large and dangerous prey.",
+    "reward": {
+      "traitIds": [
+        15
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 3,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          16
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Carpentry",
+    "description": "A course in woodworking, covering joinery, furniture making and building with wood.",
+    "reward": {
+      "traitIds": [
+        14
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 6,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Field Medic",
+    "description": "Advanced medical training in treating serious injuries under pressure, with no room for mistakes.",
+    "reward": {
+      "traitIds": [
+        18
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 8,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Endurance Training",
+    "description": "Training focused on stamina and endurance, building the ability to keep moving for long periods.",
+    "reward": {
+      "traitIds": [
+        42
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Strength Training",
+    "description": "Training focused on building muscle strength and raw physical power.",
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Xenobiology",
+    "description": "A course in the study of alien life forms, their biology and behavior.",
+    "reward": {
+      "traitIds": [
+        20
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 1,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          13
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          1
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Basic Architecture",
+    "description": "A basic understanding of common building techniques and structural integrity.",
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 4,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 25,
+    "name": "Herbal Medicine",
+    "description": "A course in using medicinal plants and herbs to treat injuries and illnesses.",
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 8,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Demolition & Salvage",
+    "description": "Hands-on work tearing down old structures and salvaging anything of value from the wreckage.",
+    "reward": {
+      "traitIds": [
+        9
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 4,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Nutrition Studies",
+    "description": "A course in nutrition and meal planning, teaching how to get the most out of every meal.",
+    "reward": {
+      "traitIds": [
+        17
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 5,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Tailoring",
+    "description": "A course in sewing, pattern making and working with fabrics and leather.",
+    "reward": {
+      "traitIds": [
+        24
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 6,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Backpacking",
+    "description": "Months spent trekking through remote wilderness, carrying everything needed on your back.",
+    "reward": {
+      "traitIds": [
+        22
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          14
+        ]
+      }
+    ]
+  }
+]
