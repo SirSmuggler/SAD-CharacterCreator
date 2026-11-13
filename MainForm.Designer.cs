@@ -32,6 +32,7 @@ namespace SAD_Character_Creator
             btnAddActivity = new Button();
             btnRemoveActivity = new Button();
             btnEditCharacter = new Button();
+            btnOverview = new Button();
             SuspendLayout();
             // 
             // lbxActivities
@@ -69,11 +70,21 @@ namespace SAD_Character_Creator
             btnEditCharacter.Text = "Edit character";
             btnEditCharacter.Click += btnEditCharacter_Click;
             // 
+            // btnOverview
+            // 
+            btnOverview.Location = new Point( 257, 30 );
+            btnOverview.Name = "btnOverview";
+            btnOverview.Size = new Size( 112, 27 );
+            btnOverview.TabIndex = 4;
+            btnOverview.Text = "Overview";
+            btnOverview.Click += btnOverview_Click;
+            // 
             // frmMain
             // 
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size( 800, 450 );
+            Controls.Add( btnOverview );
             Controls.Add( btnEditCharacter );
             Controls.Add( btnRemoveActivity );
             Controls.Add( btnAddActivity );
@@ -89,5 +100,6 @@ namespace SAD_Character_Creator
         private Button btnAddActivity;
         private Button btnRemoveActivity;
         private Button btnEditCharacter;
+        private Button btnOverview;
     }
 }

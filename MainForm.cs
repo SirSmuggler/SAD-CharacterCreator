@@ -43,12 +43,20 @@ namespace SAD_Character_Creator
                 return;
             }
 
+            EditExistingActivity(activity, this);
+        }
+
+        private bool EditExistingActivity(Activity activity, IWin32Window owner)
+        {
             using EditActivity form = new(activity, loader.Activities, loader.Attributes, loader.Traits);
-            if (form.ShowDialog(this) == DialogResult.OK)
+            if (form.ShowDialog(owner) != DialogResult.OK)
             {
-                SaveActivities();
-                RefreshActivities(activity);
+                return false;
             }
+
+            SaveActivities();
+            RefreshActivities(activity);
+            return true;
         }
 
         private void btnAddActivity_Click(object? sender, EventArgs e)
@@ -112,6 +120,21 @@ namespace SAD_Character_Creator
         {
             using EditCharacter form = new(character, loader.Attributes, loader.Activities, loader.Traits);
             form.ShowDialog(this);
+        }
+
+        private ActivityOverview? overview;
+
+        private void btnOverview_Click(object? sender, EventArgs e)
+        {
+            if (overview is null || overview.IsDisposed)
+            {
+                overview = new ActivityOverview(loader.Activities, EditExistingActivity);
+                overview.Show(this);
+            }
+            else
+            {
+                overview.Activate();
+            }
         }
 
         private void SaveActivities()

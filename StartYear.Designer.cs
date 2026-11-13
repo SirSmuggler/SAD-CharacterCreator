@@ -1,4 +1,4 @@
-namespace SAD_Character_Creator
+﻿namespace SAD_Character_Creator
 {
     partial class StartYear
     {
@@ -43,6 +43,7 @@ namespace SAD_Character_Creator
             lblSemester1.Name = "lblSemester1";
             lblSemester1.Size = new Size( 64, 15 );
             lblSemester1.TabIndex = 0;
+            lblSemester1.Font = new Font( Font, FontStyle.Bold );
             lblSemester1.Text = "Semester 1";
             // 
             // cbxSemester1
@@ -60,6 +61,7 @@ namespace SAD_Character_Creator
             lblSemester2.Name = "lblSemester2";
             lblSemester2.Size = new Size( 64, 15 );
             lblSemester2.TabIndex = 2;
+            lblSemester2.Font = new Font( Font, FontStyle.Bold );
             lblSemester2.Text = "Semester 2";
             // 
             // cbxSemester2

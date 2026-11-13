@@ -1,4 +1,4 @@
-namespace SAD_Character_Creator
+﻿namespace SAD_Character_Creator
 {
     partial class EditActivity
     {
@@ -68,6 +68,7 @@ namespace SAD_Character_Creator
             lblName.Name = "lblName";
             lblName.Size = new Size( 38, 15 );
             lblName.TabIndex = 1;
+            lblName.Font = new Font( Font, FontStyle.Bold );
             lblName.Text = "Name";
             // 
             // tbxDescription
@@ -86,6 +87,7 @@ namespace SAD_Character_Creator
             lblDescription.Name = "lblDescription";
             lblDescription.Size = new Size( 38, 15 );
             lblDescription.TabIndex = 3;
+            lblDescription.Font = new Font( Font, FontStyle.Bold );
             lblDescription.Text = "Description";
             // 
             // lblPrerequisites
@@ -95,6 +97,7 @@ namespace SAD_Character_Creator
             lblPrerequisites.Name = "lblPrerequisites";
             lblPrerequisites.Size = new Size( 74, 15 );
             lblPrerequisites.TabIndex = 4;
+            lblPrerequisites.Font = new Font( Font, FontStyle.Bold );
             lblPrerequisites.Text = "Prerequisites";
             // 
             // tvwPrerequisites
@@ -102,20 +105,20 @@ namespace SAD_Character_Creator
             tvwPrerequisites.HideSelection = false;
             tvwPrerequisites.Location = new Point( 400, 57 );
             tvwPrerequisites.Name = "tvwPrerequisites";
-            tvwPrerequisites.Size = new Size( 380, 250 );
+            tvwPrerequisites.Size = new Size( 380, 150 );
             tvwPrerequisites.TabIndex = 5;
             // 
             // cbxActivity
             // 
             cbxActivity.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxActivity.Location = new Point( 400, 315 );
+            cbxActivity.Location = new Point( 400, 215 );
             cbxActivity.Name = "cbxActivity";
             cbxActivity.Size = new Size( 380, 23 );
             cbxActivity.TabIndex = 6;
             // 
             // btnAddAlternative
             // 
-            btnAddAlternative.Location = new Point( 400, 345 );
+            btnAddAlternative.Location = new Point( 400, 245 );
             btnAddAlternative.Name = "btnAddAlternative";
             btnAddAlternative.Size = new Size( 120, 27 );
             btnAddAlternative.TabIndex = 7;
@@ -124,7 +127,7 @@ namespace SAD_Character_Creator
             // 
             // btnAddActivity
             // 
-            btnAddActivity.Location = new Point( 530, 345 );
+            btnAddActivity.Location = new Point( 530, 245 );
             btnAddActivity.Name = "btnAddActivity";
             btnAddActivity.Size = new Size( 120, 27 );
             btnAddActivity.TabIndex = 8;
@@ -133,7 +136,7 @@ namespace SAD_Character_Creator
             // 
             // btnRemove
             // 
-            btnRemove.Location = new Point( 660, 345 );
+            btnRemove.Location = new Point( 660, 245 );
             btnRemove.Name = "btnRemove";
             btnRemove.Size = new Size( 120, 27 );
             btnRemove.TabIndex = 9;
@@ -173,6 +176,7 @@ namespace SAD_Character_Creator
             lblCash.Location = new Point( 29, 420 );
             lblCash.Name = "lblCash";
             lblCash.TabIndex = 13;
+            lblCash.Font = new Font( Font, FontStyle.Bold );
             lblCash.Text = "Cash";
             // 
             // nudCash
@@ -191,6 +195,7 @@ namespace SAD_Character_Creator
             lblAttributes.Location = new Point( 29, 455 );
             lblAttributes.Name = "lblAttributes";
             lblAttributes.TabIndex = 15;
+            lblAttributes.Font = new Font( Font, FontStyle.Bold );
             lblAttributes.Text = "Attributes";
             // 
             // dgvAttributes
@@ -222,18 +227,19 @@ namespace SAD_Character_Creator
             // lblTraits
             // 
             lblTraits.AutoSize = true;
-            lblTraits.Location = new Point( 400, 390 );
+            lblTraits.Location = new Point( 400, 290 );
             lblTraits.Name = "lblTraits";
             lblTraits.TabIndex = 17;
+            lblTraits.Font = new Font( Font, FontStyle.Bold );
             lblTraits.Text = "Traits";
             // 
             // clbTraits
             // 
             clbTraits.CheckOnClick = true;
             clbTraits.FormattingEnabled = true;
-            clbTraits.Location = new Point( 400, 418 );
+            clbTraits.Location = new Point( 400, 318 );
             clbTraits.Name = "clbTraits";
-            clbTraits.Size = new Size( 380, 220 );
+            clbTraits.Size = new Size( 380, 320 );
             clbTraits.TabIndex = 18;
             // 
             // cbxRepeatable

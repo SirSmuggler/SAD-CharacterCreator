@@ -1,4 +1,4 @@
-namespace SAD_Character_Creator
+﻿namespace SAD_Character_Creator
 {
     partial class EditCharacter
     {
@@ -52,6 +52,7 @@ namespace SAD_Character_Creator
             lblName.Name = "lblName";
             lblName.Size = new Size( 39, 15 );
             lblName.TabIndex = 0;
+            lblName.Font = new Font( Font, FontStyle.Bold );
             lblName.Text = "Name";
             // 
             // tbxName
@@ -68,6 +69,7 @@ namespace SAD_Character_Creator
             lblDescription.Name = "lblDescription";
             lblDescription.Size = new Size( 67, 15 );
             lblDescription.TabIndex = 2;
+            lblDescription.Font = new Font( Font, FontStyle.Bold );
             lblDescription.Text = "Description";
             // 
             // tbxDescription
@@ -86,6 +88,7 @@ namespace SAD_Character_Creator
             lblCash.Name = "lblCash";
             lblCash.Size = new Size( 33, 15 );
             lblCash.TabIndex = 6;
+            lblCash.Font = new Font( Font, FontStyle.Bold );
             lblCash.Text = "Cash";
             // 
             // tbxCash
@@ -103,6 +106,7 @@ namespace SAD_Character_Creator
             lblAttributeValues.Name = "lblAttributeValues";
             lblAttributeValues.Size = new Size( 59, 15 );
             lblAttributeValues.TabIndex = 8;
+            lblAttributeValues.Font = new Font( Font, FontStyle.Bold );
             lblAttributeValues.Text = "Attributes";
             // 
             // lbxAttributeValues
@@ -121,6 +125,7 @@ namespace SAD_Character_Creator
             lblCompletedActivities.Name = "lblCompletedActivities";
             lblCompletedActivities.Size = new Size( 66, 15 );
             lblCompletedActivities.TabIndex = 10;
+            lblCompletedActivities.Font = new Font( Font, FontStyle.Bold );
             lblCompletedActivities.Text = "Completed";
             // 
             // lbxCompletedActivities
@@ -138,6 +143,7 @@ namespace SAD_Character_Creator
             lblTraits.Name = "lblTraits";
             lblTraits.Size = new Size( 36, 15 );
             lblTraits.TabIndex = 12;
+            lblTraits.Font = new Font( Font, FontStyle.Bold );
             lblTraits.Text = "Traits";
             // 
             // lbxTraits
