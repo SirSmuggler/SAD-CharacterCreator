@@ -7,8 +7,8 @@ namespace SAD_Character_Creator
     // Describes the rewards for completing a Cource
     internal class Reward
     {
-        List<Perq> perqs;
-        List<AttributeValue> attributeValues;
-        int cash;
+        public List<int> PerqIds { get; set; } = [];
+        public List<AttributeValue> AttributeValues { get; set; } = [];
+        public int Cash { get; set; }
     }
 }

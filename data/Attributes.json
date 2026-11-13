@@ -1,34 +1,42 @@
-{
+[
   {
+    "id": 1,
     "name": "Intellect",
     "description": "A measure of a character's intelligence and reasoning ability. Mainly used for research and field observations."
   },
   {
+    "id": 2,
     "name": "Physical",
     "description": "A measure of a character's physical strength and endurance. Mainly used for physical activities and carrying capacity."
   },
   {
+    "id": 3,
     "name": "Combat",
     "description": "A measure of a character's combat skills and ability to handle weapons. Used for both ranged and melee combat."
   },
   {
+    "id": 4,
     "name": "Construction",
     "description": "A measure of a character's ability to build and create structures. Used for construction of buildings and devices."
   },
   {
+    "id": 5,
     "name": "Cooking",
     "description": "A measure of a character's ability to prepare and cook food. Used for preparing meals."
   },
   {
+    "id": 6,
     "name": "Crafting",
     "description": "A measure of a character's ability to create items and tools. Used for crafting various objects and equipment."
   },
   {
+    "id": 7,
     "name": "Farming",
     "description": "A measure of a character's ability to grow and harvest crops as well as caring for dometicated animals. Used for agricultural activities and food production."
   },
   {
+    "id": 8,
     "name": "Healing",
     "description": "A measure of a character's ability to heal themselves and others. Used for medical and first aid activities."
   }
-}
+]

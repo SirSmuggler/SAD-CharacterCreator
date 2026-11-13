@@ -7,11 +7,11 @@ namespace SAD_Character_Creator
     // Describes a Cource or activity that can be taken by a character
     internal class Cource
     {
-        int id;
-        string name;
-        string description;
-        List<Reward> rewards;
+        public int Id { get; set; }
+        public string Name { get; set; } = "";
+        public string Description { get; set; } = "";
+        public Reward Reward { get; set; } = new Reward();
         // Multiple different paths can grant the same Cource, so a Cource can have multiple prerequisites
-        List<Prerequisite> prerequisites;
+        public List<Prerequisite> Prerequisites { get; set; } = new List<Prerequisite>();
     }
 }

@@ -7,8 +7,7 @@ namespace SAD_Character_Creator
     // Lists the Cources that must be completed before this Cource can be taken
     internal class Prerequisite
     {
-        int id;
-        int courceId;
-        List<Cource> preReqCources;
+        // All of these Cources must be completed (AND); the Cource's list of Prerequisites is OR
+        public List<int> RequiredCourceIds { get; set; } = [];
     }
 }

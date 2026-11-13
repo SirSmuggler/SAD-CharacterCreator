@@ -1,12 +1,69 @@
-{
+[
   {
     "id": 1,
     "name": "Basic STEM",
-    "description": "A basic course in Science, Technology, Engineering, and Math. This course is designed to give a character a basic understanding of STEM concepts."
+    "description": "A basic course in Science, Technology, Engineering, and Math. This course is designed to give a character a basic understanding of STEM concepts.",
+    "reward": {
+      "perqIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 1,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
   },
   {
     "id": 2,
     "name": "Research Methods",
-    "description": "A course designed to teach characters the fundamentals of conducting research, including data collection, analysis, and interpretation."
+    "description": "A course focused on research methodology, including data collection, analysis, and interpretation.",
+    "reward": {
+      "perqIds": [
+        3
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 1,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredCourceIds": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Moonlighting",
+    "description": "Focus on husteling to earn extra cash.",
+    "reward": {
+      "perqIds": [],
+      "attributeValues": [],
+      "cash": 1000
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 4,
+    "name": "Basic First Aid",
+    "description": "",
+    "reward": {
+      "perqIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 8,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
   }
-}
+]
