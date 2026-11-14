@@ -53,7 +53,7 @@ namespace SAD_Character_Creator
             nudMembers.Location = new Point( 150, 12 );
             nudMembers.Minimum = new decimal( new int[] { 1, 0, 0, 0 } );
             nudMembers.Maximum = new decimal( new int[] { 20, 0, 0, 0 } );
-            nudMembers.Value = new decimal( new int[] { 4, 0, 0, 0 } );
+            nudMembers.Value = new decimal( new int[] { 3, 0, 0, 0 } );
             nudMembers.Name = "nudMembers";
             nudMembers.Size = new Size( 120, 23 );
             nudMembers.TabIndex = 0;
@@ -86,6 +86,7 @@ namespace SAD_Character_Creator
             // 
             nudTreasury.Location = new Point( 150, 70 );
             nudTreasury.Maximum = new decimal( new int[] { 100000000, 0, 0, 0 } );
+            nudTreasury.Value = new decimal( new int[] { 100000, 0, 0, 0 } );
             nudTreasury.Name = "nudTreasury";
             nudTreasury.Size = new Size( 120, 23 );
             nudTreasury.TabIndex = 2;
