@@ -1,0 +1,104 @@
+namespace SAD_Character_Creator
+{
+    internal partial class TeamForm : Form
+    {
+        private readonly DataStore dataStore;
+        private readonly Team team;
+
+        public TeamForm(DataStore dataStore, Team team)
+        {
+            this.dataStore = dataStore;
+            this.team = team;
+            InitializeComponent();
+
+            lbxMembers.DisplayMember = nameof(Character.Name);
+            lbxEquipment.DisplayMember = nameof(Equipment.Name);
+            RefreshTeam();
+        }
+
+        private void RefreshTeam()
+        {
+            lbxMembers.DataSource = team.Characters.ToList();
+            lbxEquipment.DataSource = team.Equipment.ToList();
+            lblTreasuryValue.Text = team.TeamTreasury.ToString("N0");
+
+            bool hasTeam = team.Characters.Count > 0;
+            lblYearValue.Text = hasTeam ? $"{team.CurrentYear} of {team.PreparationYears}" : "-";
+            btnPlayYear.Enabled = hasTeam && team.CurrentYear < team.PreparationYears;
+        }
+
+        private void btnNewTeam_Click(object? sender, EventArgs e)
+        {
+            if (team.Characters.Count > 0
+                && MessageBox.Show(this, "Replace the current team?", "New team", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            using NewTeam setup = new();
+            if (setup.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            // Members are created in a separate list so cancelling leaves the current team untouched
+            List<Character> members = [];
+            for (int i = 1; i <= setup.MemberCount; i++)
+            {
+                Character member = new() { Name = $"Member {i}" };
+                foreach (int attributeId in dataStore.Attributes.Keys)
+                {
+                    member.AttributeValues.Add(new AttributeValue { AttributeId = attributeId, Value = 0 });
+                }
+
+                using CharacterDetails details = new(member, $"Team member {i} of {setup.MemberCount}");
+                if (details.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+                members.Add(member);
+            }
+
+            team.Characters = members;
+            team.Equipment = [];
+            team.TeamTreasury = setup.StartingTreasury;
+            team.PreparationYears = setup.PreparationYears;
+            team.CurrentYear = 0;
+            RefreshTeam();
+        }
+
+        private void btnPlayYear_Click(object? sender, EventArgs e)
+        {
+            int year = team.CurrentYear + 1;
+
+            // Collect every member's choices before applying any, so cancelling leaves the whole team on the same year
+            List<(Character Member, List<Activity> Activities)> choices = [];
+            foreach (Character member in team.Characters)
+            {
+                using TeamYear form = new(member, year, team.PreparationYears, dataStore.Activities, dataStore.Attributes, dataStore.Traits);
+                if (form.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+                choices.Add((member, form.SelectedActivities));
+            }
+
+            foreach ((Character member, List<Activity> activities) in choices)
+            {
+                foreach (Activity activity in activities)
+                {
+                    member.ApplyActivity(activity, dataStore.Traits);
+                    team.TeamTreasury += activity.Reward.Cash;
+                }
+            }
+
+            team.CurrentYear = year;
+            RefreshTeam();
+
+            if (team.CurrentYear == team.PreparationYears)
+            {
+                MessageBox.Show(this, "All preparation years have been played.", "Team ready", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+    }
+}

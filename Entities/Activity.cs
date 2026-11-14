@@ -15,5 +15,14 @@ namespace SAD_Character_Creator
         public Reward Reward { get; set; } = new Reward();
         // Multiple different paths can grant the same Activity, so a Activity can have multiple prerequisites
         public List<Prerequisite> Prerequisites { get; set; } = new List<Prerequisite>();
+
+        // An Activity is available if it is repeatable or has not been completed, and either has no prerequisites
+        // or all required activities of at least one alternative have been completed
+        public bool IsAvailable(ICollection<int> completedActivityIds)
+        {
+            return (Repeatable || !completedActivityIds.Contains(Id))
+                && (Prerequisites.Count == 0
+                    || Prerequisites.Any(p => p.RequiredActivityIds.All(completedActivityIds.Contains)));
+        }
     }
 }

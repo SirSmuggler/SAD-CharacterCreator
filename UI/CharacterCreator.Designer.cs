@@ -29,6 +29,7 @@ namespace SAD_Character_Creator
         private void InitializeComponent()
         {
             btnEditCharacter = new Button();
+            btnTeam = new Button();
             SuspendLayout();
             // 
             // btnEditCharacter
@@ -40,11 +41,21 @@ namespace SAD_Character_Creator
             btnEditCharacter.Text = "Create character";
             btnEditCharacter.Click += btnEditCharacter_Click;
             // 
+            // btnTeam
+            // 
+            btnTeam.Location = new Point( 30, 80 );
+            btnTeam.Name = "btnTeam";
+            btnTeam.Size = new Size( 180, 40 );
+            btnTeam.TabIndex = 1;
+            btnTeam.Text = "Team";
+            btnTeam.Click += btnTeam_Click;
+            // 
             // CharacterCreator
             // 
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size( 240, 100 );
+            ClientSize = new Size( 240, 150 );
+            Controls.Add( btnTeam );
             Controls.Add( btnEditCharacter );
             Name = "CharacterCreator";
             StartPosition = FormStartPosition.CenterParent;
@@ -55,5 +66,6 @@ namespace SAD_Character_Creator
         #endregion
 
         private Button btnEditCharacter;
+        private Button btnTeam;
     }
 }

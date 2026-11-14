@@ -1,0 +1,162 @@
+namespace SAD_Character_Creator
+{
+    partial class TeamForm
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose( bool disposing )
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose( disposing );
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            grpMembers = new GroupBox();
+            lbxMembers = new ListBox();
+            grpEquipment = new GroupBox();
+            lbxEquipment = new ListBox();
+            lblTreasury = new Label();
+            lblTreasuryValue = new Label();
+            lblYear = new Label();
+            lblYearValue = new Label();
+            btnNewTeam = new Button();
+            btnPlayYear = new Button();
+            grpMembers.SuspendLayout();
+            grpEquipment.SuspendLayout();
+            SuspendLayout();
+            // 
+            // lblTreasury
+            // 
+            lblTreasury.AutoSize = true;
+            lblTreasury.Location = new Point( 12, 15 );
+            lblTreasury.Name = "lblTreasury";
+            lblTreasury.Text = "Team treasury:";
+            // 
+            // lblTreasuryValue
+            // 
+            lblTreasuryValue.AutoSize = true;
+            lblTreasuryValue.Location = new Point( 110, 15 );
+            lblTreasuryValue.Name = "lblTreasuryValue";
+            lblTreasuryValue.Text = "0";
+            // 
+            // lblYear
+            // 
+            lblYear.AutoSize = true;
+            lblYear.Location = new Point( 200, 15 );
+            lblYear.Name = "lblYear";
+            lblYear.Text = "Preparation year:";
+            // 
+            // lblYearValue
+            // 
+            lblYearValue.AutoSize = true;
+            lblYearValue.Location = new Point( 310, 15 );
+            lblYearValue.Name = "lblYearValue";
+            lblYearValue.Text = "-";
+            // 
+            // btnNewTeam
+            // 
+            btnNewTeam.Location = new Point( 12, 372 );
+            btnNewTeam.Name = "btnNewTeam";
+            btnNewTeam.Size = new Size( 112, 27 );
+            btnNewTeam.TabIndex = 2;
+            btnNewTeam.Text = "New team";
+            btnNewTeam.Click += btnNewTeam_Click;
+            // 
+            // btnPlayYear
+            // 
+            btnPlayYear.Location = new Point( 134, 372 );
+            btnPlayYear.Name = "btnPlayYear";
+            btnPlayYear.Size = new Size( 112, 27 );
+            btnPlayYear.TabIndex = 3;
+            btnPlayYear.Text = "Play next year";
+            btnPlayYear.Click += btnPlayYear_Click;
+            // 
+            // grpMembers
+            // 
+            grpMembers.Controls.Add( lbxMembers );
+            grpMembers.Location = new Point( 12, 42 );
+            grpMembers.Name = "grpMembers";
+            grpMembers.Size = new Size( 254, 320 );
+            grpMembers.TabIndex = 0;
+            grpMembers.TabStop = false;
+            grpMembers.Text = "Team members";
+            // 
+            // lbxMembers
+            // 
+            lbxMembers.FormattingEnabled = true;
+            lbxMembers.Location = new Point( 10, 22 );
+            lbxMembers.Name = "lbxMembers";
+            lbxMembers.Size = new Size( 234, 289 );
+            lbxMembers.TabIndex = 0;
+            // 
+            // grpEquipment
+            // 
+            grpEquipment.Controls.Add( lbxEquipment );
+            grpEquipment.Location = new Point( 278, 42 );
+            grpEquipment.Name = "grpEquipment";
+            grpEquipment.Size = new Size( 254, 320 );
+            grpEquipment.TabIndex = 1;
+            grpEquipment.TabStop = false;
+            grpEquipment.Text = "Team equipment";
+            // 
+            // lbxEquipment
+            // 
+            lbxEquipment.FormattingEnabled = true;
+            lbxEquipment.Location = new Point( 10, 22 );
+            lbxEquipment.Name = "lbxEquipment";
+            lbxEquipment.Size = new Size( 234, 289 );
+            lbxEquipment.TabIndex = 0;
+            // 
+            // TeamForm
+            // 
+            AutoScaleDimensions = new SizeF( 7F, 15F );
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size( 544, 411 );
+            Controls.Add( lblYear );
+            Controls.Add( lblYearValue );
+            Controls.Add( btnNewTeam );
+            Controls.Add( btnPlayYear );
+            Controls.Add( lblTreasury );
+            Controls.Add( lblTreasuryValue );
+            Controls.Add( grpMembers );
+            Controls.Add( grpEquipment );
+            Name = "TeamForm";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Team";
+            grpMembers.ResumeLayout( false );
+            grpEquipment.ResumeLayout( false );
+            ResumeLayout( false );
+            PerformLayout();
+        }
+
+        #endregion
+
+        private GroupBox grpMembers;
+        private ListBox lbxMembers;
+        private GroupBox grpEquipment;
+        private ListBox lbxEquipment;
+        private Label lblTreasury;
+        private Label lblTreasuryValue;
+        private Label lblYear;
+        private Label lblYearValue;
+        private Button btnNewTeam;
+        private Button btnPlayYear;
+    }
+}

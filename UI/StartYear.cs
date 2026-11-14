@@ -53,14 +53,10 @@ namespace SAD_Character_Creator
             cbxSemester2.DataSource = GetAvailableActivities(completed);
         }
 
-        // An Activity is available if it is repeatable or has not been completed, and either has no prerequisites
-        // or all required activities of at least one alternative have been completed
         private List<Activity> GetAvailableActivities(ICollection<int> completed)
         {
             return activities.Values
-                .Where(a => a.Repeatable || !completed.Contains(a.Id))
-                .Where(a => a.Prerequisites.Count == 0
-                    || a.Prerequisites.Any(p => p.RequiredActivityIds.All(completed.Contains)))
+                .Where(a => a.IsAvailable(completed))
                 .OrderBy(a => a.Name)
                 .ToList();
         }

@@ -9,5 +9,8 @@ namespace SAD_Character_Creator
         public List<Character> Characters { get; set; } = new();
         public int TeamTreasury { get; set; }
         public List<Equipment> Equipment { get; set; } = new();
+        public int PreparationYears { get; set; }
+        // Number of preparation years that have been played so far
+        public int CurrentYear { get; set; }
     }
 }

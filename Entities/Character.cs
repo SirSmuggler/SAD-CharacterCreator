@@ -12,5 +12,33 @@ namespace SAD_Character_Creator
         public List<int> CompletedActivityIds { get; set; } = new();
         public List<AttributeValue> AttributeValues { get; set; } = new();
         public List<Trait> Traits { get; set; } = new();
+
+        // Records the Activity as completed and adds its attribute and trait rewards.
+        // Cash is left to the caller since it may go to the character or to a team treasury.
+        public void ApplyActivity(Activity activity, IReadOnlyDictionary<int, Trait> traits)
+        {
+            CompletedActivityIds.Add(activity.Id);
+
+            foreach (AttributeValue reward in activity.Reward.AttributeValues)
+            {
+                AttributeValue? existing = AttributeValues.FirstOrDefault(a => a.AttributeId == reward.AttributeId);
+                if (existing is null)
+                {
+                    AttributeValues.Add(new AttributeValue { AttributeId = reward.AttributeId, Value = reward.Value });
+                }
+                else
+                {
+                    existing.Value += reward.Value;
+                }
+            }
+
+            foreach (int traitId in activity.Reward.TraitIds)
+            {
+                if (traits.TryGetValue(traitId, out Trait? trait) && !Traits.Any(t => t.Id == traitId))
+                {
+                    Traits.Add(trait);
+                }
+            }
+        }
     }
 }

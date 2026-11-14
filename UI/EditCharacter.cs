@@ -95,29 +95,8 @@ namespace SAD_Character_Creator
                 return;
             }
 
-            character.CompletedActivityIds.Add(activity.Id);
             character.Cash += activity.Reward.Cash;
-
-            foreach (AttributeValue reward in activity.Reward.AttributeValues)
-            {
-                AttributeValue? existing = character.AttributeValues.FirstOrDefault(a => a.AttributeId == reward.AttributeId);
-                if (existing is null)
-                {
-                    character.AttributeValues.Add(new AttributeValue { AttributeId = reward.AttributeId, Value = reward.Value });
-                }
-                else
-                {
-                    existing.Value += reward.Value;
-                }
-            }
-
-            foreach (int traitId in activity.Reward.TraitIds)
-            {
-                if (traits.TryGetValue(traitId, out Trait? trait) && !character.Traits.Any(t => t.Id == traitId))
-                {
-                    character.Traits.Add(trait);
-                }
-            }
+            character.ApplyActivity(activity, traits);
         }
 
         private void btnOk_Click(object? sender, EventArgs e)
