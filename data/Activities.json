@@ -49,7 +49,7 @@
     "reward": {
       "traitIds": [],
       "attributeValues": [],
-      "cash": 1000
+      "cash": 5000
     },
     "prerequisites": []
   },
@@ -318,7 +318,13 @@
       ],
       "cash": 0
     },
-    "prerequisites": []
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          14
+        ]
+      }
+    ]
   },
   {
     "id": 16,
@@ -644,7 +650,7 @@
     "id": 29,
     "name": "Backpacking",
     "description": "Months spent trekking through remote wilderness, carrying everything needed on your back.",
-    "repeatable": true,
+    "repeatable": false,
     "reward": {
       "traitIds": [
         22
@@ -664,5 +670,126 @@
         ]
       }
     ]
+  },
+  {
+    "id": 30,
+    "name": "Structural Engineering",
+    "description": "Advanced study of load-bearing design and complex construction projects, from bridges to fortified shelters.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        5
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 4,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          24,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Street Food Vendor",
+    "description": "Running a small food stall, cooking quick meals for hungry customers and learning to work fast under pressure.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 5,
+          "value": 1
+        }
+      ],
+      "cash": 2500
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Workshop Apprenticeship",
+    "description": "Time spent as an apprentice in a busy workshop, refining technique and learning to pass skills on to others.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        25
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 6,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          19
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          28
+        ]
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Market Trader",
+    "description": "Time spent buying and selling at busy markets and trading posts, learning to read people and always walk away with the better deal.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        55
+      ],
+      "attributeValues": [],
+      "cash": 2500
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 34,
+    "name": "Corporate Desk Job",
+    "description": "Years spent in a cubicle pushing paper for a big corporation. The pay is steady, but the long hours behind a desk take their toll.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        26
+      ],
+      "attributeValues": [],
+      "cash": 6000
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 35,
+    "name": "Fast Food Taste Tester",
+    "description": "Getting paid to sample new menu items for a fast food chain. A dream job, until the appetite never seems to go away.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        30
+      ],
+      "attributeValues": [],
+      "cash": 6000
+    },
+    "prerequisites": []
   }
 ]
