@@ -5,8 +5,8 @@ using System.Text.Json;
 
 namespace SAD_Character_Creator
 {
-    // Loads the Activities and Attributes from files and creates the Activity and Attribute objects
-    internal class Loader
+    // Loads and saves the base data (Attributes, Traits, Activities and Equipment) as JSON files
+    internal class DataStore
     {
         private static readonly JsonSerializerOptions Options = new()
         {
@@ -28,7 +28,7 @@ namespace SAD_Character_Creator
         public Dictionary<int, Activity> Activities { get; private set; } = [];
         public Dictionary<string, Equipment> Equipment { get; private set; } = [];
 
-        public Loader(string? dataDirectory = null)
+        public DataStore(string? dataDirectory = null)
         {
             this.dataDirectory = dataDirectory ?? Path.Combine(AppContext.BaseDirectory, "data");
         }

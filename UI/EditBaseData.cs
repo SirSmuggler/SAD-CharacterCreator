@@ -2,20 +2,20 @@ namespace SAD_Character_Creator
 {
     public partial class EditBaseData : Form
     {
-        private readonly Loader loader;
+        private readonly DataStore dataStore;
         private ActivityOverview? overview;
 
-        internal EditBaseData(Loader loader)
+        internal EditBaseData(DataStore dataStore)
         {
-            this.loader = loader;
+            this.dataStore = dataStore;
             InitializeComponent();
 
             lbxActivities.DisplayMember = nameof(Activity.Name);
-            lbxActivities.DataSource = loader.Activities.Values.ToList();
+            lbxActivities.DataSource = dataStore.Activities.Values.ToList();
             lbxActivities.DoubleClick += LbxActivities_DoubleClick;
 
             lbxEquipment.DisplayMember = nameof(Equipment.Name);
-            lbxEquipment.DataSource = loader.Equipment.Values.ToList();
+            lbxEquipment.DataSource = dataStore.Equipment.Values.ToList();
             lbxEquipment.DoubleClick += LbxEquipment_DoubleClick;
         }
 
@@ -27,7 +27,7 @@ namespace SAD_Character_Creator
             }
 
             string originalId = equipment.Id;
-            using EditEquipment form = new(equipment, loader.Equipment);
+            using EditEquipment form = new(equipment, dataStore.Equipment);
             if (form.ShowDialog(this) != DialogResult.OK)
             {
                 return;
@@ -35,8 +35,8 @@ namespace SAD_Character_Creator
 
             if (equipment.Id != originalId)
             {
-                loader.Equipment.Remove(originalId);
-                loader.Equipment.Add(equipment.Id, equipment);
+                dataStore.Equipment.Remove(originalId);
+                dataStore.Equipment.Add(equipment.Id, equipment);
             }
 
             SaveEquipment();
@@ -47,13 +47,13 @@ namespace SAD_Character_Creator
         {
             Equipment equipment = new() { Name = "New equipment" };
 
-            using EditEquipment form = new(equipment, loader.Equipment);
+            using EditEquipment form = new(equipment, dataStore.Equipment);
             if (form.ShowDialog(this) != DialogResult.OK)
             {
                 return;
             }
 
-            loader.Equipment.Add(equipment.Id, equipment);
+            dataStore.Equipment.Add(equipment.Id, equipment);
             SaveEquipment();
             RefreshEquipment(equipment);
         }
@@ -70,7 +70,7 @@ namespace SAD_Character_Creator
                 return;
             }
 
-            loader.Equipment.Remove(equipment.Id);
+            dataStore.Equipment.Remove(equipment.Id);
             SaveEquipment();
             RefreshEquipment(null);
         }
@@ -79,7 +79,7 @@ namespace SAD_Character_Creator
         {
             try
             {
-                loader.SaveEquipment();
+                dataStore.SaveEquipment();
             }
             catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
             {
@@ -89,7 +89,7 @@ namespace SAD_Character_Creator
 
         private void RefreshEquipment(Equipment? select)
         {
-            lbxEquipment.DataSource = loader.Equipment.Values.ToList();
+            lbxEquipment.DataSource = dataStore.Equipment.Values.ToList();
             if (select is not null)
             {
                 lbxEquipment.SelectedItem = select;
@@ -108,7 +108,7 @@ namespace SAD_Character_Creator
 
         private bool EditExistingActivity(Activity activity, IWin32Window owner)
         {
-            using EditActivity form = new(activity, loader.Activities, loader.Attributes, loader.Traits);
+            using EditActivity form = new(activity, dataStore.Activities, dataStore.Attributes, dataStore.Traits);
             if (form.ShowDialog(owner) != DialogResult.OK)
             {
                 return false;
@@ -123,17 +123,17 @@ namespace SAD_Character_Creator
         {
             Activity activity = new()
             {
-                Id = loader.Activities.Count == 0 ? 1 : loader.Activities.Keys.Max() + 1,
+                Id = dataStore.Activities.Count == 0 ? 1 : dataStore.Activities.Keys.Max() + 1,
                 Name = "New activity"
             };
 
-            using EditActivity form = new(activity, loader.Activities, loader.Attributes, loader.Traits);
+            using EditActivity form = new(activity, dataStore.Activities, dataStore.Attributes, dataStore.Traits);
             if (form.ShowDialog(this) != DialogResult.OK)
             {
                 return;
             }
 
-            loader.Activities.Add(activity.Id, activity);
+            dataStore.Activities.Add(activity.Id, activity);
             SaveActivities();
             RefreshActivities(activity);
         }
@@ -145,7 +145,7 @@ namespace SAD_Character_Creator
                 return;
             }
 
-            List<Activity> dependents = loader.Activities.Values
+            List<Activity> dependents = dataStore.Activities.Values
                 .Where(c => c.Prerequisites.Any(p => p.RequiredActivityIds.Contains(activity.Id)))
                 .ToList();
 
@@ -171,7 +171,7 @@ namespace SAD_Character_Creator
                 dependent.Prerequisites.RemoveAll(p => p.RequiredActivityIds.Count == 0);
             }
 
-            loader.Activities.Remove(activity.Id);
+            dataStore.Activities.Remove(activity.Id);
             SaveActivities();
             RefreshActivities(null);
         }
@@ -180,7 +180,7 @@ namespace SAD_Character_Creator
         {
             if (overview is null || overview.IsDisposed)
             {
-                overview = new ActivityOverview(loader.Activities, EditExistingActivity);
+                overview = new ActivityOverview(dataStore.Activities, EditExistingActivity);
                 overview.Show(this);
             }
             else
@@ -193,7 +193,7 @@ namespace SAD_Character_Creator
         {
             try
             {
-                loader.SaveActivities();
+                dataStore.SaveActivities();
             }
             catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
             {
@@ -203,7 +203,7 @@ namespace SAD_Character_Creator
 
         private void RefreshActivities(Activity? select)
         {
-            lbxActivities.DataSource = loader.Activities.Values.ToList();
+            lbxActivities.DataSource = dataStore.Activities.Values.ToList();
             if (select is not null)
             {
                 lbxActivities.SelectedItem = select;

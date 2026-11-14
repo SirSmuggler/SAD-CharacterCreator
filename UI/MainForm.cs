@@ -2,7 +2,7 @@ namespace SAD_Character_Creator
 {
     public partial class frmMain : Form
     {
-        private readonly Loader loader = new();
+        private readonly DataStore dataStore = new();
         private readonly Character character = new() { Name = "New character" };
 
         public frmMain()
@@ -15,7 +15,7 @@ namespace SAD_Character_Creator
         {
             try
             {
-                loader.LoadAll();
+                dataStore.LoadAll();
             }
             catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
             {
@@ -23,7 +23,7 @@ namespace SAD_Character_Creator
                 return;
             }
 
-            foreach (int attributeId in loader.Attributes.Keys)
+            foreach (int attributeId in dataStore.Attributes.Keys)
             {
                 if (!character.AttributeValues.Any(a => a.AttributeId == attributeId))
                 {
@@ -35,13 +35,13 @@ namespace SAD_Character_Creator
 
             private void btnCharacterCreator_Click(object? sender, EventArgs e)
             {
-                using CharacterCreator form = new(loader, character);
+                using CharacterCreator form = new(dataStore, character);
                 form.ShowDialog(this);
             }
 
             private void btnEditBaseData_Click(object? sender, EventArgs e)
             {
-                using EditBaseData form = new(loader);
+                using EditBaseData form = new(dataStore);
                 form.ShowDialog(this);
             }
     }
