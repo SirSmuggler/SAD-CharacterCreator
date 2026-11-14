@@ -38,6 +38,7 @@ namespace SAD_Character_Creator
             lblYearValue = new Label();
             btnNewTeam = new Button();
             btnPlayYear = new Button();
+            btnShop = new Button();
             grpMembers.SuspendLayout();
             grpEquipment.SuspendLayout();
             SuspendLayout();
@@ -88,6 +89,15 @@ namespace SAD_Character_Creator
             btnPlayYear.Text = "Play next year";
             btnPlayYear.Click += btnPlayYear_Click;
             // 
+            // btnShop
+            // 
+            btnShop.Location = new Point( 256, 372 );
+            btnShop.Name = "btnShop";
+            btnShop.Size = new Size( 112, 27 );
+            btnShop.TabIndex = 4;
+            btnShop.Text = "Equipment shop";
+            btnShop.Click += btnShop_Click;
+            // 
             // grpMembers
             // 
             grpMembers.Controls.Add( lbxMembers );
@@ -133,6 +143,7 @@ namespace SAD_Character_Creator
             Controls.Add( lblYearValue );
             Controls.Add( btnNewTeam );
             Controls.Add( btnPlayYear );
+            Controls.Add( btnShop );
             Controls.Add( lblTreasury );
             Controls.Add( lblTreasuryValue );
             Controls.Add( grpMembers );
@@ -158,5 +169,6 @@ namespace SAD_Character_Creator
         private Label lblYearValue;
         private Button btnNewTeam;
         private Button btnPlayYear;
+        private Button btnShop;
     }
 }

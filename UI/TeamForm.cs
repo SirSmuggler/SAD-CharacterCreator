@@ -12,7 +12,14 @@ namespace SAD_Character_Creator
             InitializeComponent();
 
             lbxMembers.DisplayMember = nameof(Character.Name);
-            lbxEquipment.DisplayMember = nameof(Equipment.Name);
+            lbxEquipment.Format += (_, e) =>
+            {
+                if (e.ListItem is EquipmentStack stack)
+                {
+                    string name = dataStore.Equipment.TryGetValue(stack.EquipmentId, out Equipment? item) ? item.Name : $"Unknown ({stack.EquipmentId})";
+                    e.Value = $"{stack.Quantity} x {name}";
+                }
+            };
             RefreshTeam();
         }
 
@@ -25,6 +32,7 @@ namespace SAD_Character_Creator
             bool hasTeam = team.Characters.Count > 0;
             lblYearValue.Text = hasTeam ? $"{team.CurrentYear} of {team.PreparationYears}" : "-";
             btnPlayYear.Enabled = hasTeam && team.CurrentYear < team.PreparationYears;
+            btnShop.Enabled = hasTeam && team.CurrentYear == team.PreparationYears;
         }
 
         private void btnNewTeam_Click(object? sender, EventArgs e)
@@ -97,7 +105,22 @@ namespace SAD_Character_Creator
 
             if (team.CurrentYear == team.PreparationYears)
             {
-                MessageBox.Show(this, "All preparation years have been played.", "Team ready", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "All preparation years have been played. The team can now spend its treasury on equipment.", "Team ready", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                OpenShop();
+            }
+        }
+
+        private void btnShop_Click(object? sender, EventArgs e)
+        {
+            OpenShop();
+        }
+
+        private void OpenShop()
+        {
+            using EquipmentShop shop = new(team, dataStore.Equipment);
+            if (shop.ShowDialog(this) == DialogResult.OK)
+            {
+                RefreshTeam();
             }
         }
     }
