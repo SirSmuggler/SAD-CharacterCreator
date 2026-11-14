@@ -1,0 +1,795 @@
+[
+  {
+    "id": 1,
+    "name": "Basic STEM",
+    "description": "A basic course in Science, Technology, Engineering, and Math. This course is designed to give a character a basic understanding of STEM concepts.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 1,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 2,
+    "name": "Research Methods",
+    "description": "A course focused on research methodology, including data collection, analysis, and interpretation.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        3
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 1,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Moonlighting",
+    "description": "Focus on hustling to earn extra cash.",
+    "repeatable": true,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [],
+      "cash": 5000
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 4,
+    "name": "Basic First Aid",
+    "description": "A basic course in first aid, covering wound care, bandaging and how to stabilize the injured.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 8,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 5,
+    "name": "Basic DIY",
+    "description": "A hands-on course in basic repairs and building, teaching how to use common tools and materials.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 4,
+          "value": 1
+        },
+        {
+          "attributeId": 6,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 6,
+    "name": "Basic Cooking",
+    "description": "An introductory cooking course covering food preparation, hygiene and simple, nutritious meals.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 5,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 7,
+    "name": "Physical Education",
+    "description": "A course in physical fitness focused on strength, endurance and general health.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 8,
+    "name": "Basic Agriculture",
+    "description": "An introduction to agriculture, covering soil preparation, planting and harvesting crops.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 7,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 9,
+    "name": "Animal Husbandry",
+    "description": "A course in raising and caring for animals, including feeding, breeding and taming.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        52
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 7,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Farming",
+    "description": "An in-depth farming course focused on efficient planting, crop care and harvesting.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        2
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 7,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          8
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Electronics",
+    "description": "A course in electronics, covering circuits, components and the construction of electronic devices.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        57
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 6,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          1
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Chef School",
+    "description": "A professional culinary education that turns even simple ingredients into exquisite dishes.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        4
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 5,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Basic Botany",
+    "description": "An introduction to botany, covering plant biology, growth and identification.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 7,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 14,
+    "name": "Wilderness Survival Training",
+    "description": "Training in surviving in the wild, including shelter building, foraging and self-defense.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 1
+        },
+        {
+          "attributeId": 3,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          13
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Extreme Elements Training",
+    "description": "Training in enduring harsh climates, building tolerance to extreme heat and cold.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        47
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Weapons Training",
+    "description": "Training in the safe and effective handling of firearms and ranged weapons.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 3,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 17,
+    "name": "Melee Combat",
+    "description": "Training in close quarters combat and the effective use of melee weapons.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        49
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 3,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Big Game Hunting",
+    "description": "A course in tracking and hunting large and dangerous prey.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        15
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 3,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          16
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Carpentry",
+    "description": "A course in woodworking, covering joinery, furniture making and building with wood.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        14
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 6,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Field Medic",
+    "description": "Advanced medical training in treating serious injuries under pressure, with no room for mistakes.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        18
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 8,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Endurance Training",
+    "description": "Training focused on stamina and endurance, building the ability to keep moving for long periods.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        42
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Strength Training",
+    "description": "Training focused on building muscle strength and raw physical power.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Xenobiology",
+    "description": "A course in the study of alien life forms, their biology and behavior.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        20
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 1,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          13
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          1
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Basic Architecture",
+    "description": "A basic understanding of common building techniques and structural integrity.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 4,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 25,
+    "name": "Herbal Medicine",
+    "description": "A course in using medicinal plants and herbs to treat injuries and illnesses.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 8,
+          "value": 2
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Demolition \u0026 Salvage",
+    "description": "Hands-on work tearing down old structures and salvaging anything of value from the wreckage.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        9
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 4,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Nutrition Studies",
+    "description": "A course in nutrition and meal planning, teaching how to get the most out of every meal.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        17
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 5,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Tailoring",
+    "description": "A course in sewing, pattern making and working with fabrics and leather.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        24
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 6,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Backpacking",
+    "description": "Months spent trekking through remote wilderness, carrying everything needed on your back.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        22
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Structural Engineering",
+    "description": "Advanced study of load-bearing design and complex construction projects, from bridges to fortified shelters.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        5
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 4,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          24,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Street Food Vendor",
+    "description": "Running a small food stall, cooking quick meals for hungry customers and learning to work fast under pressure.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 5,
+          "value": 1
+        }
+      ],
+      "cash": 2500
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Workshop Apprenticeship",
+    "description": "Time spent as an apprentice in a busy workshop, refining technique and learning to pass skills on to others.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        25
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 6,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          19
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          28
+        ]
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Market Trader",
+    "description": "Time spent buying and selling at busy markets and trading posts, learning to read people and always walk away with the better deal.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        55
+      ],
+      "attributeValues": [],
+      "cash": 2500
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 34,
+    "name": "Corporate Desk Job",
+    "description": "Years spent in a cubicle pushing paper for a big corporation. The pay is steady, but the long hours behind a desk take their toll.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        26
+      ],
+      "attributeValues": [],
+      "cash": 6000
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 35,
+    "name": "Fast Food Taste Tester",
+    "description": "Getting paid to sample new menu items for a fast food chain. A dream job, until the appetite never seems to go away.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        30
+      ],
+      "attributeValues": [],
+      "cash": 6000
+    },
+    "prerequisites": []
+  }
+]
