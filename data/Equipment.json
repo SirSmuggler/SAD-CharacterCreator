@@ -1,0 +1,98 @@
+[
+  {
+    "id": "Ranged_LaserBlaster",
+    "name": "Laser Blaster",
+    "description": "A ranged energy weapon firing concentrated laser bolts.",
+    "cost": 52500
+  },
+  {
+    "id": "Ranged_RailgunSniper",
+    "name": "Railgun Sniper",
+    "description": "A long-range rifle that accelerates projectiles electromagnetically.",
+    "cost": 62500
+  },
+  {
+    "id": "MedKit",
+    "name": "Med Kit",
+    "description": "Basic medical supplies for treating injuries.",
+    "cost": 750
+  },
+  {
+    "id": "EmergencyRation",
+    "name": "Emergency Ration",
+    "description": "A compact, long-lasting food ration for emergencies. The taste is nothing to write home about, but it sure beats starving",
+    "cost": 540
+  },
+  {
+    "id": "HarvestingTools",
+    "name": "Harvesting Tools",
+    "description": "Tools for gathering plants and resources.",
+    "cost": 2500
+  },
+  {
+    "id": "RespiratorMask",
+    "name": "Respirator Mask",
+    "description": "Filters the air, protecting against toxic atmospheres.",
+    "cost": 8500
+  },
+  {
+    "id": "GoodLuckCharm",
+    "name": "Good Luck Charm",
+    "description": "A small trinket said to bring good fortune.",
+    "cost": 550
+  },
+  {
+    "id": "LiquidFuel",
+    "name": "Liquid Fuel",
+    "description": "Fuel for engines, generators and heaters.",
+    "cost": 200
+  },
+  {
+    "id": "Armor_Shoes_Leather",
+    "name": "Leather Shoes",
+    "description": "Sturdy leather footwear offering light protection.",
+    "cost": 8800
+  },
+  {
+    "id": "Armor_Hat_Leather",
+    "name": "Leather Hat",
+    "description": "A leather hat offering light head protection.",
+    "cost": 7200
+  },
+  {
+    "id": "Armor_Jacket_Leather",
+    "name": "Leather Jacket",
+    "description": "A leather jacket offering light body protection.",
+    "cost": 15250
+  },
+  {
+    "id": "Armor_Pants_Leather",
+    "name": "Leather Pants",
+    "description": "Leather pants offering light leg protection.",
+    "cost": 10500
+  },
+  {
+    "id": "Shirt_Light_Crude",
+    "name": "Crude Light Shirt",
+    "description": "A simple, roughly made lightweight shirt.",
+    "cost": 5200
+  },
+  {
+    "id": "Shoes_Light",
+    "name": "Light Shoes",
+    "description": "Lightweight everyday shoes.",
+    "cost": 3400
+  },
+  {
+    "id": "Shoes_Normal",
+    "name": "Shoes",
+    "description": "Standard everyday shoes.",
+    "cost": 4400
+  },
+  {
+    "id": "Pants_Light_Crude",
+    "name": "Summer Pants",
+    "description": "Simple pants for warm summer days.",
+    "cost": 5250
+  }
+]

@@ -26,6 +26,7 @@ namespace SAD_Character_Creator
         public Dictionary<int, Attribute> Attributes { get; private set; } = [];
         public Dictionary<int, Trait> Traits { get; private set; } = [];
         public Dictionary<int, Activity> Activities { get; private set; } = [];
+        public Dictionary<string, Equipment> Equipment { get; private set; } = [];
 
         public Loader(string? dataDirectory = null)
         {
@@ -37,6 +38,7 @@ namespace SAD_Character_Creator
             Attributes = LoadById<Attribute>("Attributes.json", a => a.Id);
             Traits = LoadById<Trait>("Traits.json", p => p.Id);
             Activities = LoadById<Activity>("Activities.json", c => c.Id);
+            Equipment = LoadById<Equipment, string>("Equipment.json", e => e.Id);
             Validate();
         }
 
@@ -44,6 +46,11 @@ namespace SAD_Character_Creator
         {
             Validate();
             Save("Activities.json", Activities.Values.OrderBy(c => c.Id));
+        }
+
+        public void SaveEquipment()
+        {
+            Save("Equipment.json", Equipment.Values);
         }
 
         private void Save<T>(string fileName, IEnumerable<T> items)
@@ -59,6 +66,11 @@ namespace SAD_Character_Creator
 
         private Dictionary<int, T> LoadById<T>(string fileName, Func<T, int> getId)
         {
+            return LoadById<T, int>(fileName, getId);
+        }
+
+        private Dictionary<TKey, T> LoadById<T, TKey>(string fileName, Func<T, TKey> getId) where TKey : notnull
+        {
             string path = Path.Combine(dataDirectory, fileName);
             string json = File.ReadAllText(path);
 
@@ -72,10 +84,10 @@ namespace SAD_Character_Creator
                 throw new InvalidDataException($"Invalid JSON in '{path}': {ex.Message}", ex);
             }
 
-            var result = new Dictionary<int, T>();
+            var result = new Dictionary<TKey, T>();
             foreach (T item in items)
             {
-                int id = getId(item);
+                TKey id = getId(item);
                 if (!result.TryAdd(id, item))
                 {
                     throw new InvalidDataException($"Duplicate id {id} in '{path}'.");
