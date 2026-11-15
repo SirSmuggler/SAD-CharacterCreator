@@ -38,9 +38,12 @@ namespace SAD_Character_Creator
             nudCost = new NumericUpDown();
             lblCategory = new Label();
             cbxCategory = new ComboBox();
+            lblMultiplier = new Label();
+            nudMultiplier = new NumericUpDown();
             btnOk = new Button();
             btnCancel = new Button();
             ((System.ComponentModel.ISupportInitialize)nudCost).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudMultiplier).BeginInit();
             SuspendLayout();
             // 
             // lblId
@@ -118,22 +121,40 @@ namespace SAD_Character_Creator
             cbxCategory.Size = new Size( 120, 23 );
             cbxCategory.TabIndex = 4;
             // 
+            // lblMultiplier
+            // 
+            lblMultiplier.AutoSize = true;
+            lblMultiplier.Location = new Point( 12, 230 );
+            lblMultiplier.Name = "lblMultiplier";
+            lblMultiplier.Text = "Multiplier";
+            // 
+            // nudMultiplier
+            // 
+            nudMultiplier.Location = new Point( 100, 227 );
+            nudMultiplier.Maximum = new decimal( new int[] { 1000000, 0, 0, 0 } );
+            nudMultiplier.Name = "nudMultiplier";
+            nudMultiplier.Size = new Size( 120, 23 );
+            nudMultiplier.TabIndex = 5;
+            nudMultiplier.ThousandsSeparator = true;
+            toolTip = new ToolTip();
+            toolTip.SetToolTip( nudMultiplier, "Amount per unit in the game's loot tables. 0 exports each unit as a separate entry." );
+            // 
             // btnOk
             // 
-            btnOk.Location = new Point( 216, 236 );
+            btnOk.Location = new Point( 216, 265 );
             btnOk.Name = "btnOk";
             btnOk.Size = new Size( 75, 27 );
-            btnOk.TabIndex = 5;
+            btnOk.TabIndex = 6;
             btnOk.Text = "OK";
             btnOk.Click += btnOk_Click;
             // 
             // btnCancel
             // 
             btnCancel.DialogResult = DialogResult.Cancel;
-            btnCancel.Location = new Point( 297, 236 );
+            btnCancel.Location = new Point( 297, 265 );
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size( 75, 27 );
-            btnCancel.TabIndex = 6;
+            btnCancel.TabIndex = 7;
             btnCancel.Text = "Cancel";
             // 
             // EditEquipment
@@ -142,7 +163,7 @@ namespace SAD_Character_Creator
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnCancel;
-            ClientSize = new Size( 384, 275 );
+            ClientSize = new Size( 384, 304 );
             Controls.Add( lblId );
             Controls.Add( tbxId );
             Controls.Add( lblName );
@@ -153,6 +174,8 @@ namespace SAD_Character_Creator
             Controls.Add( nudCost );
             Controls.Add( lblCategory );
             Controls.Add( cbxCategory );
+            Controls.Add( lblMultiplier );
+            Controls.Add( nudMultiplier );
             Controls.Add( btnOk );
             Controls.Add( btnCancel );
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -162,6 +185,7 @@ namespace SAD_Character_Creator
             StartPosition = FormStartPosition.CenterParent;
             Text = "Edit equipment";
             ((System.ComponentModel.ISupportInitialize)nudCost).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudMultiplier).EndInit();
             ResumeLayout( false );
             PerformLayout();
         }
@@ -178,6 +202,9 @@ namespace SAD_Character_Creator
         private NumericUpDown nudCost;
         private Label lblCategory;
         private ComboBox cbxCategory;
+        private Label lblMultiplier;
+        private NumericUpDown nudMultiplier;
+        private ToolTip toolTip;
         private Button btnOk;
         private Button btnCancel;
     }
