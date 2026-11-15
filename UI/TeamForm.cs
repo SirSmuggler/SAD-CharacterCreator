@@ -42,6 +42,7 @@ namespace SAD_Character_Creator
             lblYearValue.Text = hasTeam ? $"{team.CurrentYear} of {team.PreparationYears}" : "-";
             btnPlayYear.Enabled = hasTeam && team.CurrentYear < team.PreparationYears;
             btnShop.Enabled = hasTeam;
+            btnExportMod.Enabled = hasTeam;
         }
 
         private void RefreshAttributes()
@@ -189,6 +190,31 @@ namespace SAD_Character_Creator
             team.PreparationYears = loaded.PreparationYears;
             team.CurrentYear = loaded.CurrentYear;
             RefreshTeam();
+        }
+
+        private void btnExportMod_Click(object? sender, EventArgs e)
+        {
+            using SaveFileDialog dialog = new()
+            {
+                Filter = "Lua files (*.lua)|*.lua|All files (*.*)|*.*",
+                FileName = "items.lua"
+            };
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            try
+            {
+                dataStore.ExportTeamToMod(dialog.FileName, team);
+            }
+            catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
+            {
+                MessageBox.Show(this, ex.Message, "Failed to export team", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show(this, "The team was exported.", "Export to mod", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void btnShop_Click(object? sender, EventArgs e)

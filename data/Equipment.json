@@ -14,14 +14,14 @@
     "category": "Weapons"
   },
   {
-    "id": "MedKit",
+    "id": "MedKit", "multiplier": 1000,
     "name": "Med Kit",
     "description": "Basic medical supplies for treating injuries. Includes all you need to treat a wide range of ailments.",
     "cost": 750,
     "category": "Misc"
   },
   {
-    "id": "EmergencyRation",
+    "id": "EmergencyRation", "multiplier": 1000,
     "name": "Emergency Ration",
     "description": "A compact, long-lasting food ration for emergencies. The taste is nothing to write home about, but it sure beats starving.",
     "cost": 540,
@@ -49,7 +49,7 @@
     "category": "Misc"
   },
   {
-    "id": "LiquidFuel",
+    "id": "LiquidFuel", "multiplier": 1000,
     "name": "Liquid Fuel",
     "description": "Fuel for generators, hot air balloons and tradepods. 50 units should be enough for a single launch of your tradepod.",
     "cost": 200,
@@ -112,14 +112,14 @@
     "category": "Clothing"
   },
   {
-    "id": "ScrapMetal",
+    "id": "ScrapMetal", "multiplier": 1000,
     "name": "Scrap Metal",
     "description": "A useful if a bit flimsy building material. About 30 pieces would probably do for a simple shelter for 3.",
     "cost": 15,
     "category": "Misc"
   },
   {
-    "id": "Cotton",
+    "id": "Cotton", "multiplier": 1000,
     "name": "Fabric",
     "description": "Could be used for crafting clothes or bandages. You could probably make a T-shirt with about 30 pieces.",
     "cost": 100,
@@ -161,14 +161,14 @@
     "category": "Misc"
   },
   {
-    "id": "MedAntibiotics",
+    "id": "MedAntibiotics", "multiplier": 1000,
     "name": "Antibiotics",
     "description": "Handy when you step on that old rusty nail... again.",
     "cost": 300,
     "category": "Misc"
   },
   {
-    "id": "MedBandages",
+    "id": "MedBandages", "multiplier": 1000,
     "name": "Bandages",
     "description": "Stop that bleeding. No, really, stop it, it\u0027s not good for you.",
     "cost": 400,

@@ -1,0 +1,251 @@
+using System.Text;
+using System.Text.RegularExpressions;
+
+namespace SAD_Character_Creator
+{
+    // Builds a companion mod items.lua for a team, using the placeholders in the template mod file
+    internal static class ModExporter
+    {
+        private const int MaxSkillValue = 10;
+        private const int MoneyMultiplier = 1000;
+        private const string StringPattern = "\"(?:[^\"\\\\]|\\\\.)*\"";
+
+        public static string Export(string template, Team team, IReadOnlyDictionary<int, Attribute> attributes,
+            IReadOnlyDictionary<string, Equipment> equipment)
+        {
+            template = template.Replace("\r\n", "\n");
+            List<string> blocks = SplitBlocks(template);
+
+            List<string> placeholders = blocks.Where(b => b.StartsWith("PlaceObj('ModItemCharacterDef'")).ToList();
+            string? lootBlock = blocks.FirstOrDefault(b => b.StartsWith("PlaceObj('ModItemLootDef'"));
+            List<string> traitBlocks = blocks.Where(b => b.StartsWith("PlaceObj('ModItemTrait'")).ToList();
+
+            if (placeholders.Count == 0)
+                throw new InvalidDataException("The mod template contains no placeholder characters.");
+            if (lootBlock is null)
+                throw new InvalidDataException("The mod template contains no starting loot definition.");
+
+            StringBuilder result = new();
+            result.Append("return {\n");
+
+            HashSet<string> usedIds = [];
+            HashSet<string> usedTraitIds = [];
+            for (int i = 0; i < team.Characters.Count; i++)
+            {
+                Character character = team.Characters[i];
+                string id = CreateCharacterId(character.Name, usedIds);
+                foreach (Trait trait in character.Traits)
+                {
+                    usedTraitIds.Add(TraitId(trait));
+                }
+                result.Append(BuildCharacter(placeholders[i % placeholders.Count], id, character, attributes)).Append('\n');
+            }
+
+            result.Append(BuildLoot(lootBlock, team, equipment)).Append('\n');
+
+            foreach (string traitBlock in traitBlocks)
+            {
+                Match idMatch = Regex.Match(traitBlock, "(?m)^\\tid = \"(.*?)\",$");
+                if (idMatch.Success && usedTraitIds.Contains(idMatch.Groups[1].Value))
+                {
+                    result.Append(traitBlock).Append('\n');
+                }
+            }
+
+            result.Append("}\n");
+            return result.ToString();
+        }
+
+        // Splits the top level "PlaceObj(...)," entries of the returned table
+        private static List<string> SplitBlocks(string template)
+        {
+            List<string> blocks = [];
+            int depth = 0;
+            int start = -1;
+            int i = 0;
+            while (i < template.Length)
+            {
+                char c = template[i];
+                if (c == '"' || c == '\'')
+                {
+                    i = SkipString(template, i);
+                    continue;
+                }
+                if (c == '-' && i + 3 < template.Length && template.AsSpan(i, 4).SequenceEqual("--[["))
+                {
+                    int end = template.IndexOf("]]", i + 4, StringComparison.Ordinal);
+                    i = end < 0 ? template.Length : end + 2;
+                    continue;
+                }
+                if (c == '(')
+                {
+                    if (depth == 0 && i >= 8 && template.AsSpan(i - 8, 8).SequenceEqual("PlaceObj"))
+                    {
+                        start = i - 8;
+                    }
+                    depth++;
+                }
+                else if (c == ')')
+                {
+                    depth--;
+                    if (depth == 0 && start >= 0)
+                    {
+                        int end = i + 1;
+                        if (end < template.Length && template[end] == ',')
+                        {
+                            end++;
+                        }
+                        blocks.Add(template[start..end]);
+                        start = -1;
+                    }
+                }
+                i++;
+            }
+            return blocks;
+        }
+
+        private static int SkipString(string text, int start)
+        {
+            char quote = text[start];
+            int i = start + 1;
+            while (i < text.Length && text[i] != quote)
+            {
+                i += text[i] == '\\' ? 2 : 1;
+            }
+            return i + 1;
+        }
+
+        private static string BuildCharacter(string placeholder, string id, Character character,
+            IReadOnlyDictionary<int, Attribute> attributes)
+        {
+            string block = placeholder;
+
+            block = Regex.Replace(block, "(?m)^\\tid = \".*?\",$", $"\tid = \"{id}\",");
+            block = Regex.Replace(block, "(?m)^\\tLastName = T\\(.*\\),\\n", "");
+
+            // Give every translated text a new id so copies of the same placeholder do not collide
+            block = Regex.Replace(block,
+                $"(?m)^\\t(\\w+) = T\\(\\d+, --\\[\\[ModItemCharacterDef \\S+ (\\w+)\\]\\] ({StringPattern})\\),$",
+                m =>
+                {
+                    string field = m.Groups[1].Value;
+                    string text = field switch
+                    {
+                        "FirstName" => LuaString(character.Name),
+                        "Bio" => LuaString(character.Description),
+                        _ => m.Groups[3].Value
+                    };
+                    return $"\t{field} = T({NewTextId()}, --[[ModItemCharacterDef {id} {m.Groups[2].Value}]] {text}),";
+                });
+
+            block = ReplaceTable(block, "Equipment", []);
+
+            List<string> skills = character.AttributeValues
+                .Where(a => a.Value > 0 && attributes.ContainsKey(a.AttributeId))
+                .Select(a => (Name: attributes[a.AttributeId].Name.Replace(" ", ""), Value: Math.Min(a.Value, MaxSkillValue)))
+                .OrderBy(s => s.Name, StringComparer.Ordinal)
+                .Select(s => $"{s.Name} = {s.Value},")
+                .ToList();
+            block = ReplaceTable(block, "Skills", skills);
+
+            List<string> traits = character.Traits.Select(t => $"{LuaString(TraitId(t))},").ToList();
+            block = ReplaceTable(block, "Traits", traits);
+
+            return block;
+        }
+
+        private static string ReplaceTable(string block, string name, List<string> lines)
+        {
+            string replacement = lines.Count == 0
+                ? $"\t{name} = {{}},"
+                : $"\t{name} = {{\n" + string.Concat(lines.Select(l => $"\t\t{l}\n")) + "\t},";
+
+            Regex table = new($"(?ms)^\\t{name} = \\{{.*?^\\t\\}},");
+            if (table.IsMatch(block))
+            {
+                return table.Replace(block, replacement.Replace("$", "$$"), 1);
+            }
+
+            // Insert before the id line if the placeholder lacks the table
+            return Regex.Replace(block, "(?m)^\\tid = ", m => replacement + "\n" + m.Value);
+        }
+
+        private static string BuildLoot(string lootBlock, Team team, IReadOnlyDictionary<string, Equipment> equipment)
+        {
+            int entriesStart = lootBlock.IndexOf("\tPlaceObj('LootEntryResource'", StringComparison.Ordinal);
+            string header = entriesStart >= 0
+                ? lootBlock[..entriesStart]
+                : lootBlock[..(lootBlock.LastIndexOf('}'))];
+
+            StringBuilder result = new(header);
+            foreach (EquipmentStack stack in team.Equipment.Where(s => s.Quantity > 0))
+            {
+                int multiplier = equipment.TryGetValue(stack.EquipmentId, out Equipment? item) ? item.Multiplier : 0;
+                if (multiplier > 0)
+                {
+                    AppendLootEntry(result, stack.EquipmentId, (long)stack.Quantity * multiplier);
+                }
+                else
+                {
+                    for (int i = 0; i < stack.Quantity; i++)
+                    {
+                        AppendLootEntry(result, stack.EquipmentId, null);
+                    }
+                }
+            }
+
+            if (team.TeamTreasury > 0)
+            {
+                AppendLootEntry(result, "Money", (long)team.TeamTreasury * MoneyMultiplier);
+            }
+
+            result.Append("}),");
+            return result.ToString();
+        }
+
+        private static void AppendLootEntry(StringBuilder result, string resource, long? amount)
+        {
+            result.Append("\tPlaceObj('LootEntryResource', {\n");
+            if (amount is not null)
+            {
+                result.Append($"\t\tMinAmount = {amount},\n");
+            }
+            result.Append($"\t\tResource = {LuaString(resource)},\n");
+            result.Append("\t}),\n");
+        }
+
+        private static string CreateCharacterId(string name, HashSet<string> usedIds)
+        {
+            string cleaned = Regex.Replace(name, "[^A-Za-z0-9_]", "");
+            string baseId = "SAD_CC_" + (cleaned.Length > 0 ? cleaned : "Character");
+            string id = baseId;
+            for (int n = 2; !usedIds.Add(id); n++)
+            {
+                id = $"{baseId}_{n}";
+            }
+            return id;
+        }
+
+        private static string TraitId(Trait trait) => trait.Name.Replace(" ", "");
+
+        private static long NewTextId() => Random.Shared.NextInt64(100_000_000_000, 1_000_000_000_000);
+
+        private static string LuaString(string value)
+        {
+            StringBuilder result = new("\"");
+            foreach (char c in value)
+            {
+                result.Append(c switch
+                {
+                    '\\' => "\\\\",
+                    '"' => "\\\"",
+                    '\n' => "\\n",
+                    '\r' => "",
+                    '\t' => "\\t",
+                    _ => c.ToString()
+                });
+            }
+            return result.Append('"').ToString();
+        }
+    }
+}

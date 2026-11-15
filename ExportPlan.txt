@@ -1,0 +1,26 @@
+I want to make a function to export a team from this app to the file format used by mods for "Stranded: Alien Dawn" as is the perpouse of this app.
+
+
+The file SAD_CC_CompanionMod\items.lua is the datafile for such a mod that we can use as a template.
+The mod contains:
+- 3 placeholder characters with ID SAD_CC_Character_1, SAD_CC_Character_2 and SAD_CC_Character_3.
+- One added Trait "ElectronicsEngineer"
+- One set of starting resources named "Trading_StartingLoot_Hard"
+
+Things to note about characters:
+- Far from all information about a character is avalible in this app, the missing info needs to be copied from the placeholder characters.
+- Traits are referenced by id, luckily it seems all trait ids are just trait name with blank spaces removed.
+- Attribute values of 0 are omited from a character entry.
+- Generate a characters id as "SAD_CC_<character name>"
+- The placeholder characters has some equipment of their own in an "Equipment" section, for now this section should be left empty as the team has a common pool of starting resources instead.
+- Only include as many characters in the file as there are in the team exported.
+- First character in the team use the data from the first placeholder character and the second from the second placeholder and so on. If there are more then 3 characters just start over with placeholder character one.
+
+Things to note about statring resources:
+- All equipment is referenced by id. the id we have in equipment.json should be correct to use as is.
+- Some items have a mulutiplyer, f.ex. if the team has 20 ScarpMetal it needs to be entered in the lua file as 20000 ScrapMetal. We might need to add this multiplyer to the equipment class and json file.
+- Equipment with no multiplyer is represented as separate lines if multiples exists. F.ex. if the team has 2 Ranged_LaserBlaster it needs to be writen to the lua file as two separate entrys with no qty specified.
+- Money is not present as an "equipment" in this app, but in the mod it is an item with id "Money".
+
+Things to note about Traits:
+- The one added Trait is only needed if any character has that Trait.

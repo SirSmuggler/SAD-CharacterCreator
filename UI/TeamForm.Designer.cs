@@ -41,6 +41,7 @@ namespace SAD_Character_Creator
             btnShop = new Button();
             btnSaveTeam = new Button();
             btnLoadTeam = new Button();
+            btnExportMod = new Button();
             grpAttributes = new GroupBox();
             lvwAttributes = new ListView();
             colAttribute = new ColumnHeader();
@@ -123,6 +124,15 @@ namespace SAD_Character_Creator
             btnLoadTeam.TabIndex = 7;
             btnLoadTeam.Text = "Load team...";
             btnLoadTeam.Click += btnLoadTeam_Click;
+            // 
+            // btnExportMod
+            // 
+            btnExportMod.Location = new Point( 508, 372 );
+            btnExportMod.Name = "btnExportMod";
+            btnExportMod.Size = new Size( 112, 27 );
+            btnExportMod.TabIndex = 8;
+            btnExportMod.Text = "Export to mod...";
+            btnExportMod.Click += btnExportMod_Click;
             // 
             // grpMembers
             // 
@@ -211,6 +221,7 @@ namespace SAD_Character_Creator
             Controls.Add( btnShop );
             Controls.Add( btnSaveTeam );
             Controls.Add( btnLoadTeam );
+            Controls.Add( btnExportMod );
             Controls.Add( lblTreasury );
             Controls.Add( lblTreasuryValue );
             Controls.Add( grpMembers );
@@ -240,6 +251,7 @@ namespace SAD_Character_Creator
         private Button btnShop;
         private Button btnSaveTeam;
         private Button btnLoadTeam;
+        private Button btnExportMod;
         private GroupBox grpAttributes;
         private ListView lvwAttributes;
         private ColumnHeader colAttribute;

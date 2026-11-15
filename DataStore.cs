@@ -80,7 +80,18 @@ namespace SAD_Character_Creator
             return team;
         }
 
-        // Replaces saved trait copies with the loaded base data instances and adds missing attributes
+        public void ExportTeamToMod(string path, Team team)
+        {
+            string templatePath = Path.Combine(dataDirectory, "SAD_CC_CompanionMod", "items.lua");
+            string template = File.ReadAllText(templatePath);
+            string lua = ModExporter.Export(template, team, Attributes, Equipment);
+
+            string tempPath = path + ".tmp";
+            File.WriteAllText(tempPath, lua);
+            File.Move(tempPath, path, overwrite: true);
+        }
+
+        // Replaces saved trait copies
         private void ResolveCharacter(Character character)
         {
             character.Traits = character.Traits

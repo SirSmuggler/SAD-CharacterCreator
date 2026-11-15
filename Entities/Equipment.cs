@@ -11,5 +11,7 @@ namespace SAD_Character_Creator
         public string Description { get; set; } = "";
         public int Cost { get; set; }
         public EquipmentCategory Category { get; set; } = EquipmentCategory.Misc;
+        // Amount per unit in the game's loot tables. 0 means each unit is a separate loot entry
+        public int Multiplier { get; set; }
     }
 }
