@@ -39,6 +39,8 @@ namespace SAD_Character_Creator
             btnNewTeam = new Button();
             btnPlayYear = new Button();
             btnShop = new Button();
+            btnSaveTeam = new Button();
+            btnLoadTeam = new Button();
             grpAttributes = new GroupBox();
             lvwAttributes = new ListView();
             colAttribute = new ColumnHeader();
@@ -103,6 +105,24 @@ namespace SAD_Character_Creator
             btnShop.TabIndex = 4;
             btnShop.Text = "Equipment shop";
             btnShop.Click += btnShop_Click;
+            // 
+            // btnSaveTeam
+            // 
+            btnSaveTeam.Location = new Point( 630, 372 );
+            btnSaveTeam.Name = "btnSaveTeam";
+            btnSaveTeam.Size = new Size( 112, 27 );
+            btnSaveTeam.TabIndex = 6;
+            btnSaveTeam.Text = "Save team...";
+            btnSaveTeam.Click += btnSaveTeam_Click;
+            // 
+            // btnLoadTeam
+            // 
+            btnLoadTeam.Location = new Point( 752, 372 );
+            btnLoadTeam.Name = "btnLoadTeam";
+            btnLoadTeam.Size = new Size( 112, 27 );
+            btnLoadTeam.TabIndex = 7;
+            btnLoadTeam.Text = "Load team...";
+            btnLoadTeam.Click += btnLoadTeam_Click;
             // 
             // grpMembers
             // 
@@ -189,6 +209,8 @@ namespace SAD_Character_Creator
             Controls.Add( btnNewTeam );
             Controls.Add( btnPlayYear );
             Controls.Add( btnShop );
+            Controls.Add( btnSaveTeam );
+            Controls.Add( btnLoadTeam );
             Controls.Add( lblTreasury );
             Controls.Add( lblTreasuryValue );
             Controls.Add( grpMembers );
@@ -216,6 +238,8 @@ namespace SAD_Character_Creator
         private Button btnNewTeam;
         private Button btnPlayYear;
         private Button btnShop;
+        private Button btnSaveTeam;
+        private Button btnLoadTeam;
         private GroupBox grpAttributes;
         private ListView lvwAttributes;
         private ColumnHeader colAttribute;

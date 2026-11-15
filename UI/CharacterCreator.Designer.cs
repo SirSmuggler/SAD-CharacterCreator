@@ -30,7 +30,27 @@ namespace SAD_Character_Creator
         {
             btnEditCharacter = new Button();
             btnTeam = new Button();
+            btnSaveCharacter = new Button();
+            btnLoadCharacter = new Button();
             SuspendLayout();
+            // 
+            // btnSaveCharacter
+            // 
+            btnSaveCharacter.Location = new Point( 30, 130 );
+            btnSaveCharacter.Name = "btnSaveCharacter";
+            btnSaveCharacter.Size = new Size( 85, 30 );
+            btnSaveCharacter.TabIndex = 2;
+            btnSaveCharacter.Text = "Save...";
+            btnSaveCharacter.Click += btnSaveCharacter_Click;
+            // 
+            // btnLoadCharacter
+            // 
+            btnLoadCharacter.Location = new Point( 125, 130 );
+            btnLoadCharacter.Name = "btnLoadCharacter";
+            btnLoadCharacter.Size = new Size( 85, 30 );
+            btnLoadCharacter.TabIndex = 3;
+            btnLoadCharacter.Text = "Load...";
+            btnLoadCharacter.Click += btnLoadCharacter_Click;
             // 
             // btnEditCharacter
             // 
@@ -54,7 +74,9 @@ namespace SAD_Character_Creator
             // 
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size( 240, 150 );
+            ClientSize = new Size( 240, 180 );
+            Controls.Add( btnLoadCharacter );
+            Controls.Add( btnSaveCharacter );
             Controls.Add( btnTeam );
             Controls.Add( btnEditCharacter );
             Name = "CharacterCreator";
@@ -67,5 +89,7 @@ namespace SAD_Character_Creator
 
         private Button btnEditCharacter;
         private Button btnTeam;
+        private Button btnSaveCharacter;
+        private Button btnLoadCharacter;
     }
 }

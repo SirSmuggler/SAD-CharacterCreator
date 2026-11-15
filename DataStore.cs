@@ -53,11 +53,71 @@ namespace SAD_Character_Creator
             Save("Equipment.json", Equipment.Values);
         }
 
+        public void SaveCharacter(string path, Character character)
+        {
+            WriteJson(path, character);
+        }
+
+        public Character LoadCharacter(string path)
+        {
+            Character character = ReadJson<Character>(path);
+            ResolveCharacter(character);
+            return character;
+        }
+
+        public void SaveTeam(string path, Team team)
+        {
+            WriteJson(path, team);
+        }
+
+        public Team LoadTeam(string path)
+        {
+            Team team = ReadJson<Team>(path);
+            foreach (Character character in team.Characters)
+            {
+                ResolveCharacter(character);
+            }
+            return team;
+        }
+
+        // Replaces saved trait copies with the loaded base data instances and adds missing attributes
+        private void ResolveCharacter(Character character)
+        {
+            character.Traits = character.Traits
+                .Select(t => Traits.TryGetValue(t.Id, out Trait? trait) ? trait : t)
+                .ToList();
+
+            foreach (int attributeId in Attributes.Keys)
+            {
+                if (!character.AttributeValues.Any(a => a.AttributeId == attributeId))
+                {
+                    character.AttributeValues.Add(new AttributeValue { AttributeId = attributeId, Value = 0 });
+                }
+            }
+        }
+
+        private static T ReadJson<T>(string path) where T : new()
+        {
+            string json = File.ReadAllText(path);
+            try
+            {
+                return JsonSerializer.Deserialize<T>(json, Options) ?? new T();
+            }
+            catch (JsonException ex)
+            {
+                throw new InvalidDataException($"Invalid JSON in '{path}': {ex.Message}", ex);
+            }
+        }
+
         private void Save<T>(string fileName, IEnumerable<T> items)
         {
-            string path = Path.Combine(dataDirectory, fileName);
+            WriteJson(Path.Combine(dataDirectory, fileName), items.ToList());
+        }
+
+        private static void WriteJson<T>(string path, T value)
+        {
             string tempPath = path + ".tmp";
-            string json = JsonSerializer.Serialize(items.ToList(), SaveOptions);
+            string json = JsonSerializer.Serialize(value, SaveOptions);
 
             // Write to a temporary file first so a failed write does not corrupt the existing data
             File.WriteAllText(tempPath, json);

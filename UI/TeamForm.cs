@@ -136,6 +136,61 @@ namespace SAD_Character_Creator
             }
         }
 
+        private void btnSaveTeam_Click(object? sender, EventArgs e)
+        {
+            using SaveFileDialog dialog = new()
+            {
+                Filter = "Team files (*.json)|*.json|All files (*.*)|*.*",
+                FileName = "Team.json"
+            };
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            try
+            {
+                dataStore.SaveTeam(dialog.FileName, team);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show(this, ex.Message, "Failed to save team", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnLoadTeam_Click(object? sender, EventArgs e)
+        {
+            if (team.Characters.Count > 0
+                && MessageBox.Show(this, "Replace the current team?", "Load team", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            using OpenFileDialog dialog = new() { Filter = "Team files (*.json)|*.json|All files (*.*)|*.*" };
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            Team loaded;
+            try
+            {
+                loaded = dataStore.LoadTeam(dialog.FileName);
+            }
+            catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
+            {
+                MessageBox.Show(this, ex.Message, "Failed to load team", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            team.Characters = loaded.Characters;
+            team.Equipment = loaded.Equipment;
+            team.TeamTreasury = loaded.TeamTreasury;
+            team.PreparationYears = loaded.PreparationYears;
+            team.CurrentYear = loaded.CurrentYear;
+            RefreshTeam();
+        }
+
         private void btnShop_Click(object? sender, EventArgs e)
         {
             OpenShop();
