@@ -31,7 +31,10 @@ namespace SAD_Character_Creator
             lblTreasury = new Label();
             lblTreasuryValue = new Label();
             grpShop = new GroupBox();
-            lbxShop = new ListBox();
+            lvwShop = new ListView();
+            colCategory = new ColumnHeader();
+            colName = new ColumnHeader();
+            colCost = new ColumnHeader();
             btnBuy = new Button();
             grpDetails = new GroupBox();
             tbxDetails = new TextBox();
@@ -66,26 +69,47 @@ namespace SAD_Character_Creator
             // 
             // grpShop
             // 
-            grpShop.Controls.Add( lbxShop );
+            grpShop.Controls.Add( lvwShop );
             grpShop.Location = new Point( 12, 42 );
             grpShop.Name = "grpShop";
-            grpShop.Size = new Size( 260, 400 );
+            grpShop.Size = new Size( 420, 400 );
             grpShop.TabIndex = 0;
             grpShop.TabStop = false;
             grpShop.Text = "Equipment for sale";
             // 
-            // lbxShop
+            // lvwShop
             // 
-            lbxShop.Dock = DockStyle.Fill;
-            lbxShop.FormattingEnabled = true;
-            lbxShop.Name = "lbxShop";
-            lbxShop.TabIndex = 0;
+            lvwShop.Columns.AddRange( new ColumnHeader[] { colCategory, colName, colCost } );
+            lvwShop.Dock = DockStyle.Fill;
+            lvwShop.FullRowSelect = true;
+            lvwShop.HeaderStyle = ColumnHeaderStyle.Nonclickable;
+            lvwShop.HideSelection = false;
+            lvwShop.MultiSelect = false;
+            lvwShop.Name = "lvwShop";
+            lvwShop.TabIndex = 0;
+            lvwShop.View = View.Details;
+            // 
+            // colCategory
+            // 
+            colCategory.Text = "Category";
+            colCategory.Width = 90;
+            // 
+            // colName
+            // 
+            colName.Text = "Name";
+            colName.Width = 210;
+            // 
+            // colCost
+            // 
+            colCost.Text = "Cost";
+            colCost.TextAlign = HorizontalAlignment.Right;
+            colCost.Width = 85;
             // 
             // btnBuy
             // 
             btnBuy.Location = new Point( 12, 450 );
             btnBuy.Name = "btnBuy";
-            btnBuy.Size = new Size( 260, 27 );
+            btnBuy.Size = new Size( 420, 27 );
             btnBuy.TabIndex = 1;
             btnBuy.Text = "Buy";
             btnBuy.Click += btnBuy_Click;
@@ -93,7 +117,7 @@ namespace SAD_Character_Creator
             // grpDetails
             // 
             grpDetails.Controls.Add( tbxDetails );
-            grpDetails.Location = new Point( 284, 42 );
+            grpDetails.Location = new Point( 444, 42 );
             grpDetails.Name = "grpDetails";
             grpDetails.Size = new Size( 316, 400 );
             grpDetails.TabStop = false;
@@ -111,7 +135,7 @@ namespace SAD_Character_Creator
             // grpOwned
             // 
             grpOwned.Controls.Add( lbxOwned );
-            grpOwned.Location = new Point( 612, 42 );
+            grpOwned.Location = new Point( 772, 42 );
             grpOwned.Name = "grpOwned";
             grpOwned.Size = new Size( 260, 400 );
             grpOwned.TabIndex = 3;
@@ -127,7 +151,7 @@ namespace SAD_Character_Creator
             // 
             // btnReturn
             // 
-            btnReturn.Location = new Point( 612, 450 );
+            btnReturn.Location = new Point( 772, 450 );
             btnReturn.Name = "btnReturn";
             btnReturn.Size = new Size( 260, 27 );
             btnReturn.TabIndex = 4;
@@ -137,13 +161,13 @@ namespace SAD_Character_Creator
             // lblQuantity
             // 
             lblQuantity.AutoSize = true;
-            lblQuantity.Location = new Point( 284, 456 );
+            lblQuantity.Location = new Point( 444, 456 );
             lblQuantity.Name = "lblQuantity";
             lblQuantity.Text = "Quantity to buy or return:";
             // 
             // nudQuantity
             // 
-            nudQuantity.Location = new Point( 440, 452 );
+            nudQuantity.Location = new Point( 600, 452 );
             nudQuantity.Minimum = new decimal( new int[] { 1, 0, 0, 0 } );
             nudQuantity.Maximum = new decimal( new int[] { 10000, 0, 0, 0 } );
             nudQuantity.Value = new decimal( new int[] { 1, 0, 0, 0 } );
@@ -153,7 +177,7 @@ namespace SAD_Character_Creator
             // 
             // btnOk
             // 
-            btnOk.Location = new Point( 716, 492 );
+            btnOk.Location = new Point( 876, 492 );
             btnOk.Name = "btnOk";
             btnOk.Size = new Size( 75, 27 );
             btnOk.TabIndex = 5;
@@ -163,7 +187,7 @@ namespace SAD_Character_Creator
             // btnCancel
             // 
             btnCancel.DialogResult = DialogResult.Cancel;
-            btnCancel.Location = new Point( 797, 492 );
+            btnCancel.Location = new Point( 957, 492 );
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size( 75, 27 );
             btnCancel.TabIndex = 6;
@@ -175,7 +199,7 @@ namespace SAD_Character_Creator
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnCancel;
-            ClientSize = new Size( 884, 531 );
+            ClientSize = new Size( 1044, 531 );
             Controls.Add( lblTreasury );
             Controls.Add( lblTreasuryValue );
             Controls.Add( grpShop );
@@ -207,7 +231,10 @@ namespace SAD_Character_Creator
         private Label lblTreasury;
         private Label lblTreasuryValue;
         private GroupBox grpShop;
-        private ListBox lbxShop;
+        private ListView lvwShop;
+        private ColumnHeader colCategory;
+        private ColumnHeader colName;
+        private ColumnHeader colCost;
         private Button btnBuy;
         private GroupBox grpDetails;
         private TextBox tbxDetails;

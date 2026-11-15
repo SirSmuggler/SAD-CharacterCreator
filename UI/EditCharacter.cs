@@ -21,7 +21,7 @@ namespace SAD_Character_Creator
         }
 
         public EditCharacter(Character character, IReadOnlyDictionary<int, Attribute> attributes,
-            IReadOnlyDictionary<int, Activity> activities, IReadOnlyDictionary<int, Trait> traits) : this()
+            IReadOnlyDictionary<int, Activity> activities, IReadOnlyDictionary<int, Trait> traits, bool readOnly = false) : this()
         {
             this.character = character;
             this.attributes = attributes;
@@ -32,6 +32,16 @@ namespace SAD_Character_Creator
             tbxName.Text = character.Name;
             tbxDescription.Text = character.Description;
             RefreshCharacterData();
+
+            if (readOnly)
+            {
+                tbxName.ReadOnly = true;
+                tbxDescription.ReadOnly = true;
+                btnStartYear.Visible = false;
+                btnOk.Visible = false;
+                btnCancel.Text = "Close";
+                AcceptButton = btnCancel;
+            }
         }
 
         private void RefreshCharacterData()

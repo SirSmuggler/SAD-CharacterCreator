@@ -3,186 +3,217 @@
     "id": "Ranged_LaserBlaster",
     "name": "Laser Blaster",
     "description": "A ranged energy weapon firing concentrated laser bolts. Short range but decent rate of fire.",
-    "cost": 52500
+    "cost": 52500,
+    "category": "Weapons"
   },
   {
     "id": "Ranged_RailgunSniper",
     "name": "Railgun Sniper",
     "description": "A long-range rifle, excellent for hunting. Packs a good punch and has great range. Takes a long time to reload, though.",
-    "cost": 62500
+    "cost": 62500,
+    "category": "Weapons"
   },
   {
     "id": "MedKit",
     "name": "Med Kit",
     "description": "Basic medical supplies for treating injuries. Includes all you need to treat a wide range of ailments.",
-    "cost": 750
+    "cost": 750,
+    "category": "Misc"
   },
   {
     "id": "EmergencyRation",
     "name": "Emergency Ration",
     "description": "A compact, long-lasting food ration for emergencies. The taste is nothing to write home about, but it sure beats starving.",
-    "cost": 540
+    "cost": 540,
+    "category": "Misc"
   },
   {
     "id": "HarvestingTools",
     "name": "Harvesting Tools",
     "description": "Tools for gathering plants and resources.",
-    "cost": 2500
+    "cost": 2500,
+    "category": "Misc"
   },
   {
     "id": "RespiratorMask",
     "name": "Respirator Mask",
     "description": "Filters the air, protecting against toxic atmospheres.",
-    "cost": 8500
+    "cost": 8500,
+    "category": "Misc"
   },
   {
     "id": "GoodLuckCharm",
     "name": "Good Luck Charm",
     "description": "A small trinket said to bring good fortune.",
-    "cost": 550
+    "cost": 550,
+    "category": "Misc"
   },
   {
     "id": "LiquidFuel",
     "name": "Liquid Fuel",
     "description": "Fuel for generators, hot air balloons and tradepods. 50 units should be enough for a single launch of your tradepod.",
-    "cost": 200
+    "cost": 200,
+    "category": "Misc"
   },
   {
     "id": "Armor_Shoes_Leather",
     "name": "Hardened Leather Shoes",
     "description": "Sturdy leather footwear offering light protection as well as warmth.",
-    "cost": 8800
+    "cost": 8800,
+    "category": "Clothing"
   },
   {
     "id": "Armor_Hat_Leather",
     "name": "Leather Helmet",
     "description": "A leather helmet offering light head protection.",
-    "cost": 7200
+    "cost": 7200,
+    "category": "Clothing"
   },
   {
     "id": "Armor_Jacket_Leather",
     "name": "Leather Armor",
     "description": "A leather jacket offering light body protection.",
-    "cost": 15250
+    "cost": 15250,
+    "category": "Clothing"
   },
   {
     "id": "Armor_Pants_Leather",
     "name": "Leather Pants",
     "description": "Leather pants offering light leg protection.",
-    "cost": 10500
+    "cost": 10500,
+    "category": "Clothing"
   },
   {
     "id": "Shirt_Light_Crude",
     "name": "T-shirt",
     "description": "The trusty old T-shirt. Beats going naked but doesn\u0027t do much for warmth.",
-    "cost": 5200
+    "cost": 5200,
+    "category": "Clothing"
   },
   {
     "id": "Shoes_Light",
     "name": "Summer Shoes",
     "description": "Thin shoes that let your feet breathe.",
-    "cost": 3400
+    "cost": 3400,
+    "category": "Clothing"
   },
   {
     "id": "Shoes_Normal",
     "name": "Sneakers",
     "description": "Standard everyday shoes.",
-    "cost": 4400
+    "cost": 4400,
+    "category": "Clothing"
   },
   {
     "id": "Pants_Light_Crude",
     "name": "Summer Pants",
     "description": "Simple pants for warm summer days.",
-    "cost": 5250
+    "cost": 5250,
+    "category": "Clothing"
   },
   {
     "id": "ScrapMetal",
     "name": "Scrap Metal",
     "description": "A useful if a bit flimsy building material. About 30 pieces would probably do for a simple shelter for 3.",
-    "cost": 15
+    "cost": 15,
+    "category": "Misc"
   },
   {
     "id": "Cotton",
     "name": "Fabric",
     "description": "Could be used for crafting clothes or bandages. You could probably make a T-shirt with about 30 pieces.",
-    "cost": 100
+    "cost": 100,
+    "category": "Misc"
   },
   {
     "id": "Hat_Light_Good",
     "name": "Baseball Cap",
     "description": "Gives some relief from the blazing sun, probably also helps keep your noggin from freezing in early fall. Winter on the other hand...",
-    "cost": 2600
+    "cost": 2600,
+    "category": "Clothing"
   },
   {
     "id": "Melee_LaserPike",
     "name": "Laser Pike",
     "description": "Melee weapon. A long shaft with an energy blade at one end... Point that end at the enemy.",
-    "cost": 46000
+    "cost": 46000,
+    "category": "Weapons"
   },
   {
     "id": "Ranged_Crossbow",
     "name": "Crossbow",
     "description": "Your basic crossbow. Packs a fair punch for its price.",
-    "cost": 4700
+    "cost": 4700,
+    "category": "Weapons"
   },
   {
     "id": "Ranged_CarbonCrossbow",
     "name": "Carbon Crossbow",
     "description": "Fancy crossbow made with carbon fiber reinforcements. For when you want an upgrade from the standard crossbow but can\u0027t afford a Laser Blaster.",
-    "cost": 29000
+    "cost": 29000,
+    "category": "Weapons"
   },
   {
     "id": "Earplugs",
     "name": "Earplugs",
     "description": "When your bunkmate\u0027s snoring threatens to blow your shelter away.",
-    "cost": 550
+    "cost": 550,
+    "category": "Misc"
   },
   {
     "id": "MedAntibiotics",
     "name": "Antibiotics",
     "description": "Handy when you step on that old rusty nail... again.",
-    "cost": 300
+    "cost": 300,
+    "category": "Misc"
   },
   {
     "id": "MedBandages",
     "name": "Bandages",
     "description": "Stop that bleeding. No, really, stop it, it\u0027s not good for you.",
-    "cost": 400
+    "cost": 400,
+    "category": "Misc"
   },
   {
     "id": "Shirt_Heavy_Crude",
     "name": "Sweater",
     "description": "Warm and cozy. Probably too warm for high summer. But you have this nagging feeling that winter is coming.",
-    "cost": 6200
+    "cost": 6200,
+    "category": "Clothing"
   },
   {
     "id": "Shoes_Heavy",
     "name": "Boots",
     "description": "Sturdy leather boots. Keeps your feet warm in winter.",
-    "cost": 5400
+    "cost": 5400,
+    "category": "Clothing"
   },
   {
     "id": "Jacket_Light_Good",
     "name": "Jacket",
     "description": "A light jacket.",
-    "cost": 7800
+    "cost": 7800,
+    "category": "Clothing"
   },
   {
     "id": "Hat_Heavy_Crude",
     "name": "Beanie",
     "description": "Keeps your body heat from escaping through your balding scalp... or whatever kind of scalp you are blessed with.",
-    "cost": 3600
+    "cost": 3600,
+    "category": "Clothing"
   },
   {
     "id": "Shirt_Heavy_Good",
     "name": "Shirt",
     "description": "Doesn\u0027t come with a tie.",
-    "cost": 5200
+    "cost": 5200,
+    "category": "Clothing"
   },
   {
     "id": "Hat_Light_Straw",
     "name": "Straw Hat",
     "description": "Protects you from the sun on a hot summer\u0027s day. Devil fruit not included.",
-    "cost": 1700
+    "cost": 1700,
+    "category": "Clothing"
   }
 ]

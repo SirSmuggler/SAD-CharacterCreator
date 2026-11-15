@@ -36,6 +36,8 @@ namespace SAD_Character_Creator
             tbxDescription = new TextBox();
             lblCost = new Label();
             nudCost = new NumericUpDown();
+            lblCategory = new Label();
+            cbxCategory = new ComboBox();
             btnOk = new Button();
             btnCancel = new Button();
             ((System.ComponentModel.ISupportInitialize)nudCost).BeginInit();
@@ -101,22 +103,37 @@ namespace SAD_Character_Creator
             nudCost.TabIndex = 3;
             nudCost.ThousandsSeparator = true;
             // 
+            // lblCategory
+            // 
+            lblCategory.AutoSize = true;
+            lblCategory.Location = new Point( 12, 201 );
+            lblCategory.Name = "lblCategory";
+            lblCategory.Text = "Category";
+            // 
+            // cbxCategory
+            // 
+            cbxCategory.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxCategory.Location = new Point( 100, 198 );
+            cbxCategory.Name = "cbxCategory";
+            cbxCategory.Size = new Size( 120, 23 );
+            cbxCategory.TabIndex = 4;
+            // 
             // btnOk
             // 
-            btnOk.Location = new Point( 216, 207 );
+            btnOk.Location = new Point( 216, 236 );
             btnOk.Name = "btnOk";
             btnOk.Size = new Size( 75, 27 );
-            btnOk.TabIndex = 4;
+            btnOk.TabIndex = 5;
             btnOk.Text = "OK";
             btnOk.Click += btnOk_Click;
             // 
             // btnCancel
             // 
             btnCancel.DialogResult = DialogResult.Cancel;
-            btnCancel.Location = new Point( 297, 207 );
+            btnCancel.Location = new Point( 297, 236 );
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size( 75, 27 );
-            btnCancel.TabIndex = 5;
+            btnCancel.TabIndex = 6;
             btnCancel.Text = "Cancel";
             // 
             // EditEquipment
@@ -125,7 +142,7 @@ namespace SAD_Character_Creator
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnCancel;
-            ClientSize = new Size( 384, 246 );
+            ClientSize = new Size( 384, 275 );
             Controls.Add( lblId );
             Controls.Add( tbxId );
             Controls.Add( lblName );
@@ -134,6 +151,8 @@ namespace SAD_Character_Creator
             Controls.Add( tbxDescription );
             Controls.Add( lblCost );
             Controls.Add( nudCost );
+            Controls.Add( lblCategory );
+            Controls.Add( cbxCategory );
             Controls.Add( btnOk );
             Controls.Add( btnCancel );
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -157,6 +176,8 @@ namespace SAD_Character_Creator
         private TextBox tbxDescription;
         private Label lblCost;
         private NumericUpDown nudCost;
+        private Label lblCategory;
+        private ComboBox cbxCategory;
         private Button btnOk;
         private Button btnCancel;
     }

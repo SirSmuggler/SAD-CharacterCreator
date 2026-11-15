@@ -39,6 +39,12 @@ namespace SAD_Character_Creator
             btnNewTeam = new Button();
             btnPlayYear = new Button();
             btnShop = new Button();
+            grpAttributes = new GroupBox();
+            lvwAttributes = new ListView();
+            colAttribute = new ColumnHeader();
+            colBest = new ColumnHeader();
+            colMember = new ColumnHeader();
+            grpAttributes.SuspendLayout();
             grpMembers.SuspendLayout();
             grpEquipment.SuspendLayout();
             SuspendLayout();
@@ -134,11 +140,50 @@ namespace SAD_Character_Creator
             lbxEquipment.Size = new Size( 234, 289 );
             lbxEquipment.TabIndex = 0;
             // 
+            // grpAttributes
+            // 
+            grpAttributes.Controls.Add( lvwAttributes );
+            grpAttributes.Location = new Point( 544, 42 );
+            grpAttributes.Name = "grpAttributes";
+            grpAttributes.Size = new Size( 320, 320 );
+            grpAttributes.TabIndex = 5;
+            grpAttributes.TabStop = false;
+            grpAttributes.Text = "Best team attributes";
+            // 
+            // lvwAttributes
+            // 
+            lvwAttributes.Columns.AddRange( new ColumnHeader[] { colAttribute, colBest, colMember } );
+            lvwAttributes.FullRowSelect = true;
+            lvwAttributes.HeaderStyle = ColumnHeaderStyle.Nonclickable;
+            lvwAttributes.Location = new Point( 10, 22 );
+            lvwAttributes.Name = "lvwAttributes";
+            lvwAttributes.ShowItemToolTips = true;
+            lvwAttributes.Size = new Size( 300, 289 );
+            lvwAttributes.TabIndex = 0;
+            lvwAttributes.View = View.Details;
+            // 
+            // colAttribute
+            // 
+            colAttribute.Text = "Attribute";
+            colAttribute.Width = 120;
+            // 
+            // colBest
+            // 
+            colBest.Text = "Best";
+            colBest.TextAlign = HorizontalAlignment.Right;
+            colBest.Width = 50;
+            // 
+            // colMember
+            // 
+            colMember.Text = "Member";
+            colMember.Width = 105;
+            // 
             // TeamForm
             // 
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size( 544, 411 );
+            ClientSize = new Size( 876, 411 );
+            Controls.Add( grpAttributes );
             Controls.Add( lblYear );
             Controls.Add( lblYearValue );
             Controls.Add( btnNewTeam );
@@ -153,6 +198,7 @@ namespace SAD_Character_Creator
             Text = "Team";
             grpMembers.ResumeLayout( false );
             grpEquipment.ResumeLayout( false );
+            grpAttributes.ResumeLayout( false );
             ResumeLayout( false );
             PerformLayout();
         }
@@ -170,5 +216,10 @@ namespace SAD_Character_Creator
         private Button btnNewTeam;
         private Button btnPlayYear;
         private Button btnShop;
+        private GroupBox grpAttributes;
+        private ListView lvwAttributes;
+        private ColumnHeader colAttribute;
+        private ColumnHeader colBest;
+        private ColumnHeader colMember;
     }
 }

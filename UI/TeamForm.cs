@@ -12,6 +12,14 @@ namespace SAD_Character_Creator
             InitializeComponent();
 
             lbxMembers.DisplayMember = nameof(Character.Name);
+            lbxMembers.DoubleClick += (_, _) =>
+            {
+                if (lbxMembers.SelectedItem is Character member)
+                {
+                    using EditCharacter form = new(member, dataStore.Attributes, dataStore.Activities, dataStore.Traits, readOnly: true);
+                    form.ShowDialog(this);
+                }
+            };
             lbxEquipment.Format += (_, e) =>
             {
                 if (e.ListItem is EquipmentStack stack)
@@ -28,11 +36,29 @@ namespace SAD_Character_Creator
             lbxMembers.DataSource = team.Characters.ToList();
             lbxEquipment.DataSource = team.Equipment.ToList();
             lblTreasuryValue.Text = team.TeamTreasury.ToString("N0");
+            RefreshAttributes();
 
             bool hasTeam = team.Characters.Count > 0;
             lblYearValue.Text = hasTeam ? $"{team.CurrentYear} of {team.PreparationYears}" : "-";
             btnPlayYear.Enabled = hasTeam && team.CurrentYear < team.PreparationYears;
-            btnShop.Enabled = hasTeam && team.CurrentYear == team.PreparationYears;
+            btnShop.Enabled = hasTeam;
+        }
+
+        private void RefreshAttributes()
+        {
+            lvwAttributes.BeginUpdate();
+            lvwAttributes.Items.Clear();
+            foreach (Attribute attribute in dataStore.Attributes.Values.OrderBy(a => a.Name))
+            {
+                var best = team.Characters
+                    .Select(c => (Member: c, Value: c.AttributeValues.FirstOrDefault(v => v.AttributeId == attribute.Id)?.Value ?? 0))
+                    .OrderByDescending(x => x.Value)
+                    .FirstOrDefault();
+                string value = best.Member is null ? "-" : best.Value.ToString();
+                string member = best.Value > 0 ? best.Member?.Name ?? "" : "";
+                lvwAttributes.Items.Add(new ListViewItem([attribute.Name, value, member]) { ToolTipText = attribute.Description });
+            }
+            lvwAttributes.EndUpdate();
         }
 
         private void btnNewTeam_Click(object? sender, EventArgs e)

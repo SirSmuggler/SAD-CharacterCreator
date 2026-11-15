@@ -10,5 +10,6 @@ namespace SAD_Character_Creator
         public string Name { get; set; } = "";
         public string Description { get; set; } = "";
         public int Cost { get; set; }
+        public EquipmentCategory Category { get; set; } = EquipmentCategory.Misc;
     }
 }

@@ -20,29 +20,29 @@ namespace SAD_Character_Creator
             treasury = team.TeamTreasury;
             InitializeComponent();
 
-            lbxShop.Format += FormatEquipment;
             lbxOwned.Format += FormatStack;
-            lbxShop.DataSource = equipment.Values.OrderBy(e => e.Name).ToList();
-            lbxShop.SelectedIndexChanged += (_, _) => ShowDetails(lbxShop.SelectedItem as Equipment);
-            lbxShop.DoubleClick += (_, _) => Buy();
+            foreach (Equipment item in equipment.Values.OrderBy(e => e.Category).ThenBy(e => e.Name))
+            {
+                lvwShop.Items.Add(new ListViewItem([item.Category.ToString(), item.Name, item.Cost.ToString("N0")]) { Tag = item });
+            }
+            if (lvwShop.Items.Count > 0)
+            {
+                lvwShop.Items[0].Selected = true;
+            }
+            lvwShop.SelectedIndexChanged += (_, _) => ShowDetails(SelectedShopItem);
+            lvwShop.DoubleClick += (_, _) => Buy();
             lbxOwned.SelectedIndexChanged += (_, _) => ShowDetails(GetEquipment(lbxOwned.SelectedItem as EquipmentStack));
             lbxOwned.DoubleClick += (_, _) => Return();
 
             RefreshShop(null);
-            ShowDetails(lbxShop.SelectedItem as Equipment);
+            ShowDetails(SelectedShopItem);
         }
+
+        private Equipment? SelectedShopItem => lvwShop.SelectedItems.Count > 0 ? lvwShop.SelectedItems[0].Tag as Equipment : null;
 
         private Equipment? GetEquipment(EquipmentStack? stack)
         {
             return stack is not null && equipment.TryGetValue(stack.EquipmentId, out Equipment? item) ? item : null;
-        }
-
-        private static void FormatEquipment(object? sender, ListControlConvertEventArgs e)
-        {
-            if (e.ListItem is Equipment equipment)
-            {
-                e.Value = $"{equipment.Name} ({equipment.Cost:N0})";
-            }
         }
 
         private void FormatStack(object? sender, ListControlConvertEventArgs e)
@@ -62,7 +62,7 @@ namespace SAD_Character_Creator
                 lbxOwned.SelectedItem = select;
             }
             lblTreasuryValue.Text = treasury.ToString("N0");
-            btnBuy.Enabled = lbxShop.SelectedItem is Equipment;
+            btnBuy.Enabled = SelectedShopItem is not null;
             btnReturn.Enabled = owned.Count > 0;
         }
 
@@ -81,12 +81,12 @@ namespace SAD_Character_Creator
             text.AppendLine();
             text.AppendLine($"Cost: {equipment.Cost:N0}");
             tbxDetails.Text = text.ToString();
-            btnBuy.Enabled = lbxShop.SelectedItem is Equipment;
+            btnBuy.Enabled = SelectedShopItem is not null;
         }
 
         private void Buy()
         {
-            if (lbxShop.SelectedItem is not Equipment item)
+            if (SelectedShopItem is not Equipment item)
             {
                 return;
             }
