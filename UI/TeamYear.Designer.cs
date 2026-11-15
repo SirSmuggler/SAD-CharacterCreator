@@ -32,6 +32,8 @@ namespace SAD_Character_Creator
             lblCharacterDescription = new Label();
             grpStatus = new GroupBox();
             lbxStatus = new ListBox();
+            grpCompleted = new GroupBox();
+            lbxCompleted = new ListBox();
             grpActivities = new GroupBox();
             lbxActivities = new ListBox();
             grpDetails = new GroupBox();
@@ -46,6 +48,7 @@ namespace SAD_Character_Creator
             btnOk = new Button();
             btnCancel = new Button();
             grpStatus.SuspendLayout();
+            grpCompleted.SuspendLayout();
             grpActivities.SuspendLayout();
             grpDetails.SuspendLayout();
             SuspendLayout();
@@ -70,7 +73,7 @@ namespace SAD_Character_Creator
             grpStatus.Controls.Add( lbxStatus );
             grpStatus.Location = new Point( 12, 80 );
             grpStatus.Name = "grpStatus";
-            grpStatus.Size = new Size( 200, 400 );
+            grpStatus.Size = new Size( 200, 200 );
             grpStatus.TabStop = false;
             grpStatus.Text = "Current status";
             // 
@@ -79,6 +82,21 @@ namespace SAD_Character_Creator
             lbxStatus.Dock = DockStyle.Fill;
             lbxStatus.Name = "lbxStatus";
             lbxStatus.TabStop = false;
+            // 
+            // grpCompleted
+            // 
+            grpCompleted.Controls.Add( lbxCompleted );
+            grpCompleted.Location = new Point( 12, 288 );
+            grpCompleted.Name = "grpCompleted";
+            grpCompleted.Size = new Size( 200, 192 );
+            grpCompleted.TabStop = false;
+            grpCompleted.Text = "Completed activities";
+            // 
+            // lbxCompleted
+            // 
+            lbxCompleted.Dock = DockStyle.Fill;
+            lbxCompleted.Name = "lbxCompleted";
+            lbxCompleted.TabStop = false;
             // 
             // grpActivities
             // 
@@ -201,6 +219,7 @@ namespace SAD_Character_Creator
             Controls.Add( lblCharacter );
             Controls.Add( lblCharacterDescription );
             Controls.Add( grpStatus );
+            Controls.Add( grpCompleted );
             Controls.Add( grpActivities );
             Controls.Add( grpDetails );
             Controls.Add( btnAddActivity );
@@ -219,6 +238,7 @@ namespace SAD_Character_Creator
             StartPosition = FormStartPosition.CenterParent;
             Text = "Play year";
             grpStatus.ResumeLayout( false );
+            grpCompleted.ResumeLayout( false );
             grpActivities.ResumeLayout( false );
             grpDetails.ResumeLayout( false );
             grpDetails.PerformLayout();
@@ -232,6 +252,8 @@ namespace SAD_Character_Creator
         private Label lblCharacterDescription;
         private GroupBox grpStatus;
         private ListBox lbxStatus;
+        private GroupBox grpCompleted;
+        private ListBox lbxCompleted;
         private GroupBox grpActivities;
         private ListBox lbxActivities;
         private GroupBox grpDetails;

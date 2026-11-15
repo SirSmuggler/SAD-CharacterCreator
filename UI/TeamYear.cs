@@ -26,6 +26,7 @@ namespace SAD_Character_Creator
             lblCharacter.Text = $"{character.Name} - year {year} of {totalYears}";
             lblCharacterDescription.Text = character.Description;
             ShowCharacterStatus();
+            ShowCompletedActivities();
 
             lbxActivities.DisplayMember = nameof(Activity.Name);
             lbxActivities.SelectedIndexChanged += (_, _) => ShowDetails(lbxActivities.SelectedItem as Activity);
@@ -117,6 +118,23 @@ namespace SAD_Character_Creator
             {
                 lbxStatus.Items.Add($"Trait: {trait.Name}");
             }
+        }
+
+        private void ShowCompletedActivities()
+        {
+            lbxCompleted.Items.Clear();
+            foreach (int id in character.CompletedActivityIds)
+            {
+                lbxCompleted.Items.Add(activities.TryGetValue(id, out Activity? activity) ? activity : $"Unknown ({id})");
+            }
+            lbxCompleted.DisplayMember = nameof(Activity.Name);
+            lbxCompleted.SelectedIndexChanged += (_, _) =>
+            {
+                if (lbxCompleted.SelectedItem is Activity activity)
+                {
+                    ShowDetails(activity);
+                }
+            };
         }
 
         private List<Activity> GetAvailableActivities(ICollection<int> completed)

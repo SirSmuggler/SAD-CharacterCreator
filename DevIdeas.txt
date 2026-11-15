@@ -1,0 +1,35 @@
+Character:
+- Add more of the missing character data from the lua file.
+  - Simple things:
+    - Last name
+    - nickname
+    - headline
+    - Age
+    - height, weight and ideal weight
+    - gender
+    - perceived gender
+  - Slightly more complicated:
+    - SkillInclinations
+    - Favorite food and relaxation items/activities
+    - portrait, big and small
+  - Rough:
+    - Relations, siblings, children, spouses.
+  - Completely out of scope (for now):
+    - Character model and animations.
+
+Equipment shop:
+- Generally still clunky to purchase more than one item at a time.
+- Add more of the items from game, mainly clothing.
+- Updated equipment names to match the names they actually have in game.
+- Better descriptions and/or actual data fields for things like clothing. Temperature modifiers and protection values f.ex.
+
+Team creation process:
+- Easier overview of team members and their stats.
+- Generally more fun to use:
+  - Random events each year?
+  - include skillinclinations and favorite food/relaxation items in team creation process.
+- Select scenario and difficulty. Currently it is pretty much assumed the team is intended for Trading outpost scenario at hard difficulty.
+  - SAD has 4 built in scenarios (including the DLC one).
+
+Thoughts:
+Many of the simple items in character data could easily be added and they ARE in the game, but it kind of feels like I just creating boring busy work for the user if they are forced to fill it all in for every new character.
