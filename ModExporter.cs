@@ -17,7 +17,8 @@ namespace SAD_Character_Creator
             List<string> blocks = SplitBlocks(template);
 
             List<string> placeholders = blocks.Where(b => b.StartsWith("PlaceObj('ModItemCharacterDef'")).ToList();
-            string? lootBlock = blocks.FirstOrDefault(b => b.StartsWith("PlaceObj('ModItemLootDef'"));
+            List<string> lootBlocks = blocks.Where(b => b.StartsWith("PlaceObj('ModItemLootDef'")).ToList();
+            string? lootBlock = lootBlocks.FirstOrDefault(b => BlockId(b) == "Trading_StartingLoot_Hard") ?? lootBlocks.FirstOrDefault();
             List<string> traitBlocks = blocks.Where(b => b.StartsWith("PlaceObj('ModItemTrait'")).ToList();
 
             if (placeholders.Count == 0)
@@ -25,28 +26,41 @@ namespace SAD_Character_Creator
             if (lootBlock is null)
                 throw new InvalidDataException("The mod template contains no starting loot definition.");
 
+            Dictionary<Gender, List<string>> placeholdersByGender = placeholders
+                .GroupBy(PlaceholderGender)
+                .ToDictionary(g => g.Key, g => g.ToList());
+            foreach (Gender gender in team.Characters.Select(c => c.Gender).Distinct())
+            {
+                if (!placeholdersByGender.ContainsKey(gender))
+                    throw new InvalidDataException($"The mod template contains no {gender.ToString().ToLower()} placeholder characters.");
+            }
+
             StringBuilder result = new();
             result.Append("return {\n");
 
             HashSet<string> usedIds = [];
             HashSet<string> usedTraitIds = [];
-            for (int i = 0; i < team.Characters.Count; i++)
+            Dictionary<Gender, int> nextPlaceholder = [];
+            foreach (Character character in team.Characters)
             {
-                Character character = team.Characters[i];
                 string id = CreateCharacterId(character.Name, usedIds);
                 foreach (Trait trait in character.Traits)
                 {
                     usedTraitIds.Add(TraitId(trait));
                 }
-                result.Append(BuildCharacter(placeholders[i % placeholders.Count], id, character, attributes)).Append('\n');
+
+                List<string> candidates = placeholdersByGender[character.Gender];
+                int index = nextPlaceholder.GetValueOrDefault(character.Gender);
+                nextPlaceholder[character.Gender] = index + 1;
+                result.Append(BuildCharacter(candidates[index % candidates.Count], id, character, attributes)).Append('\n');
             }
 
             result.Append(BuildLoot(lootBlock, team, equipment)).Append('\n');
 
             foreach (string traitBlock in traitBlocks)
             {
-                Match idMatch = Regex.Match(traitBlock, "(?m)^\\tid = \"(.*?)\",$");
-                if (idMatch.Success && usedTraitIds.Contains(idMatch.Groups[1].Value))
+                string? traitId = BlockId(traitBlock);
+                if (traitId is not null && usedTraitIds.Contains(traitId))
                 {
                     result.Append(traitBlock).Append('\n');
                 }
@@ -56,7 +70,24 @@ namespace SAD_Character_Creator
             return result.ToString();
         }
 
-        // Splits the top level "PlaceObj(...)," entries of the returned table
+        private static string? BlockId(string block)
+        {
+            Match match = Regex.Match(block, "(?m)^\\tid = \"(.*?)\",$");
+            return match.Success ? match.Groups[1].Value : null;
+        }
+
+        // Female placeholders may only define PerceivedGender, so that is checked first
+        private static Gender PlaceholderGender(string block)
+        {
+            Match match = Regex.Match(block, "(?m)^\\tPerceivedGender = \"(.*?)\",$");
+            if (!match.Success)
+            {
+                match = Regex.Match(block, "(?m)^\\tGender = \"(.*?)\",$");
+            }
+            return match.Success && Enum.TryParse(match.Groups[1].Value, out Gender gender) ? gender : Gender.Male;
+        }
+
+        // Splits the top level
         private static List<string> SplitBlocks(string template)
         {
             List<string> blocks = [];
@@ -141,6 +172,7 @@ namespace SAD_Character_Creator
                 });
 
             block = ReplaceTable(block, "Equipment", []);
+            block = Regex.Replace(block, "(?ms)^\\tRelationships = \\{.*?^\\t\\},\\n", "");
 
             List<string> skills = character.AttributeValues
                 .Where(a => a.Value > 0 && attributes.ContainsKey(a.AttributeId))
