@@ -5,8 +5,6 @@ Character:
     - nickname
     - headline
     - height, weight and ideal weight
-    - gender
-    - perceived gender
   - Slightly more complicated:
     - SkillInclinations
     - Favorite food and relaxation items/activities
