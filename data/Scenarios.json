@@ -10,13 +10,23 @@
     "lootIdPrefix": "Trading_StartingLoot"
   },
   {
-    "id": "Guardians",
+    "id": "Robots",
     "name": "Guardians",
-    "description": "The team is sent to guard and maintain a remote installation.",
+    "description": "A small group of rebels rescues the first sentient android named Hope from a ruthless robot manufacturing consortium.\r\n\r\nUp to 3 team members seek refuge on an uncharted planet within the Outer Worlds. This is the story of their rebellion...\r\n\r\nTheir mission: Safeguard Hope until she achieves full sentience.",
     "defaultMembers": 3,
     "defaultTreasury": 100000,
     "defaultPreparationYears": 5,
-    "shopHint": "Expect trouble. Weapons, medical supplies and repair parts will be in demand.",
+    "shopHint": "Expect trouble. Weapons, medical supplies and repair parts will be in demand.\r\nSilicaEnergel is androids food and Spare Parts are android first aid kits.",
     "lootIdPrefix": "Guardians_StartingLoot"
+  },
+  {
+    "id": "MilitaryOutpost",
+    "name": "Military Outpost",
+    "description": "A team of adventurers, scientists and soldiers is sent to a heavily infested planet where they must construct and defend a core communication relay which will enable interstellar communication in the sector.\r\n\r\nUp to 6 team members are dropped on the unexplored world, far from the civilized galaxy. This is the story of their struggle...\r\n\r\nTheir mission: Build Ansible Relay #499 and establish communications.",
+    "defaultMembers": 6,
+    "defaultTreasury": 100000,
+    "defaultPreparationYears": 4,
+    "shopHint": "Where you are going money has no value. Might as well spend it all while you can.",
+    "lootIdPrefix": "MilitaryOutpost_StartingLoot"
   }
 ]
