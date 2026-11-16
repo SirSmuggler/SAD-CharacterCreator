@@ -121,6 +121,8 @@ namespace SAD_Character_Creator
             string block = placeholder;
 
             block = Regex.Replace(block, "(?m)^\\tid = \".*?\",$", $"\tid = \"{id}\",");
+            block = Regex.Replace(block, "(?m)^\\tAge = \\d+,$", $"\tAge = {character.Age},");
+            block = Regex.Replace(block, "(?m)^\\t(Gender|PerceivedGender) = \".*?\",$", m => $"\t{m.Groups[1].Value} = \"{character.Gender}\",");
             block = Regex.Replace(block, "(?m)^\\tLastName = T\\(.*\\),\\n", "");
 
             // Give every translated text a new id so copies of the same placeholder do not collide

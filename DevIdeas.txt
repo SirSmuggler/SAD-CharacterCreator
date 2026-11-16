@@ -4,15 +4,14 @@ Character:
     - Last name
     - nickname
     - headline
-    - Age
     - height, weight and ideal weight
     - gender
     - perceived gender
   - Slightly more complicated:
     - SkillInclinations
     - Favorite food and relaxation items/activities
-    - portrait, big and small
   - Rough:
+    - portrait, big and small (easy enough to let the user provide images, but need to figure out how to packege images into mod)
     - Relations, siblings, children, spouses.
   - Completely out of scope (for now):
     - Character model and animations.
@@ -30,6 +29,7 @@ Team creation process:
   - include skillinclinations and favorite food/relaxation items in team creation process.
 - Select scenario and difficulty. Currently it is pretty much assumed the team is intended for Trading outpost scenario at hard difficulty.
   - SAD has 4 built in scenarios (including the DLC one).
+- Journey phase after prep. Could be more driven by random events.
 
 Thoughts:
 Many of the simple items in character data could easily be added and they ARE in the game, but it kind of feels like I just creating boring busy work for the user if they are forced to fill it all in for every new character.

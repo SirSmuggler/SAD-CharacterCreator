@@ -32,8 +32,13 @@ namespace SAD_Character_Creator
             tbxName = new TextBox();
             lblDescription = new Label();
             tbxDescription = new TextBox();
+            lblAge = new Label();
+            nudAge = new NumericUpDown();
+            lblGender = new Label();
+            cbxGender = new ComboBox();
             btnOk = new Button();
             btnCancel = new Button();
+            ((System.ComponentModel.ISupportInitialize)nudAge).BeginInit();
             SuspendLayout();
             // 
             // lblName
@@ -66,22 +71,51 @@ namespace SAD_Character_Creator
             tbxDescription.Size = new Size( 322, 150 );
             tbxDescription.TabIndex = 1;
             // 
+            // lblAge
+            // 
+            lblAge.AutoSize = true;
+            lblAge.Location = new Point( 12, 203 );
+            lblAge.Name = "lblAge";
+            lblAge.Text = "Age";
+            // 
+            // nudAge
+            // 
+            nudAge.Location = new Point( 100, 200 );
+            nudAge.Name = "nudAge";
+            nudAge.Size = new Size( 80, 23 );
+            nudAge.TabIndex = 2;
+            // 
+            // lblGender
+            // 
+            lblGender.AutoSize = true;
+            lblGender.Location = new Point( 200, 203 );
+            lblGender.Name = "lblGender";
+            lblGender.Text = "Gender";
+            // 
+            // cbxGender
+            // 
+            cbxGender.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxGender.Location = new Point( 260, 200 );
+            cbxGender.Name = "cbxGender";
+            cbxGender.Size = new Size( 100, 23 );
+            cbxGender.TabIndex = 3;
+            // 
             // btnOk
             // 
-            btnOk.Location = new Point( 266, 203 );
+            btnOk.Location = new Point( 266, 235 );
             btnOk.Name = "btnOk";
             btnOk.Size = new Size( 75, 27 );
-            btnOk.TabIndex = 2;
+            btnOk.TabIndex = 3;
             btnOk.Text = "OK";
             btnOk.Click += btnOk_Click;
             // 
             // btnCancel
             // 
             btnCancel.DialogResult = DialogResult.Cancel;
-            btnCancel.Location = new Point( 347, 203 );
+            btnCancel.Location = new Point( 347, 235 );
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size( 75, 27 );
-            btnCancel.TabIndex = 3;
+            btnCancel.TabIndex = 4;
             btnCancel.Text = "Cancel";
             // 
             // CharacterDetails
@@ -90,11 +124,15 @@ namespace SAD_Character_Creator
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnCancel;
-            ClientSize = new Size( 434, 242 );
+            ClientSize = new Size( 434, 274 );
             Controls.Add( lblName );
             Controls.Add( tbxName );
             Controls.Add( lblDescription );
             Controls.Add( tbxDescription );
+            Controls.Add( lblAge );
+            Controls.Add( nudAge );
+            Controls.Add( lblGender );
+            Controls.Add( cbxGender );
             Controls.Add( btnOk );
             Controls.Add( btnCancel );
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -103,6 +141,7 @@ namespace SAD_Character_Creator
             Name = "CharacterDetails";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Character";
+            ((System.ComponentModel.ISupportInitialize)nudAge).EndInit();
             ResumeLayout( false );
             PerformLayout();
         }
@@ -113,6 +152,10 @@ namespace SAD_Character_Creator
         private TextBox tbxName;
         private Label lblDescription;
         private TextBox tbxDescription;
+        private Label lblAge;
+        private NumericUpDown nudAge;
+        private Label lblGender;
+        private ComboBox cbxGender;
         private Button btnOk;
         private Button btnCancel;
     }

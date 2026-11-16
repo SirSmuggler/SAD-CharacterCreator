@@ -34,6 +34,10 @@
             tbxDescription = new TextBox();
             lblCash = new Label();
             tbxCash = new TextBox();
+            lblAge = new Label();
+            tbxAge = new TextBox();
+            lblGender = new Label();
+            tbxGender = new TextBox();
             lblAttributeValues = new Label();
             lbxAttributeValues = new ListBox();
             lblCompletedActivities = new Label();
@@ -99,6 +103,38 @@
             tbxCash.Size = new Size( 100, 23 );
             tbxCash.TabIndex = 7;
             // 
+            // lblAge
+            // 
+            lblAge.AutoSize = true;
+            lblAge.Location = new Point( 210, 173 );
+            lblAge.Name = "lblAge";
+            lblAge.Font = new Font( Font, FontStyle.Bold );
+            lblAge.Text = "Age";
+            // 
+            // tbxAge
+            // 
+            tbxAge.Location = new Point( 272, 170 );
+            tbxAge.Name = "tbxAge";
+            tbxAge.ReadOnly = true;
+            tbxAge.Size = new Size( 100, 23 );
+            tbxAge.TabStop = false;
+            // 
+            // lblGender
+            // 
+            lblGender.AutoSize = true;
+            lblGender.Location = new Point( 12, 448 );
+            lblGender.Name = "lblGender";
+            lblGender.Font = new Font( Font, FontStyle.Bold );
+            lblGender.Text = "Gender";
+            // 
+            // tbxGender
+            // 
+            tbxGender.Location = new Point( 90, 445 );
+            tbxGender.Name = "tbxGender";
+            tbxGender.ReadOnly = true;
+            tbxGender.Size = new Size( 100, 23 );
+            tbxGender.TabStop = false;
+            // 
             // lblAttributeValues
             // 
             lblAttributeValues.AutoSize = true;
@@ -156,7 +192,7 @@
             // 
             // btnStartYear
             // 
-            btnStartYear.Location = new Point( 12, 445 );
+            btnStartYear.Location = new Point( 12, 480 );
             btnStartYear.Name = "btnStartYear";
             btnStartYear.Size = new Size( 112, 27 );
             btnStartYear.TabIndex = 14;
@@ -165,7 +201,7 @@
             // 
             // btnOk
             // 
-            btnOk.Location = new Point( 516, 445 );
+            btnOk.Location = new Point( 516, 480 );
             btnOk.Name = "btnOk";
             btnOk.Size = new Size( 75, 27 );
             btnOk.TabIndex = 4;
@@ -175,7 +211,7 @@
             // btnCancel
             // 
             btnCancel.DialogResult = DialogResult.Cancel;
-            btnCancel.Location = new Point( 597, 445 );
+            btnCancel.Location = new Point( 597, 480 );
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size( 75, 27 );
             btnCancel.TabIndex = 5;
@@ -187,7 +223,7 @@
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnCancel;
-            ClientSize = new Size( 684, 484 );
+            ClientSize = new Size( 684, 519 );
             Controls.Add( btnStartYear );
             Controls.Add( lbxTraits );
             Controls.Add( lblTraits );
@@ -197,6 +233,10 @@
             Controls.Add( lblAttributeValues );
             Controls.Add( tbxCash );
             Controls.Add( lblCash );
+            Controls.Add( lblAge );
+            Controls.Add( tbxAge );
+            Controls.Add( lblGender );
+            Controls.Add( tbxGender );
             Controls.Add( btnCancel );
             Controls.Add( btnOk );
             Controls.Add( tbxDescription );
@@ -221,6 +261,10 @@
         private TextBox tbxDescription;
         private Label lblCash;
         private TextBox tbxCash;
+        private Label lblAge;
+        private TextBox tbxAge;
+        private Label lblGender;
+        private TextBox tbxGender;
         private Label lblAttributeValues;
         private ListBox lbxAttributeValues;
         private Label lblCompletedActivities;

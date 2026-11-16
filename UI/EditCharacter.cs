@@ -52,6 +52,8 @@ namespace SAD_Character_Creator
             }
 
             tbxCash.Text = character.Cash.ToString();
+            tbxAge.Text = character.Age.ToString();
+            tbxGender.Text = character.Gender.ToString();
 
             lbxAttributeValues.Items.Clear();
             foreach (AttributeValue attributeValue in character.AttributeValues)
@@ -94,6 +96,7 @@ namespace SAD_Character_Creator
             {
                 ApplyActivity(activity);
             }
+            character.Age++;
 
             RefreshCharacterData();
         }

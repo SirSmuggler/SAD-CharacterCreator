@@ -125,6 +125,7 @@ namespace SAD_Character_Creator
                     member.ApplyActivity(activity, dataStore.Traits);
                     team.TeamTreasury += activity.Reward.Cash;
                 }
+                member.Age++;
             }
 
             team.CurrentYear = year;
