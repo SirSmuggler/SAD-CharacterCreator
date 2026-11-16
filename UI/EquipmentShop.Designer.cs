@@ -30,6 +30,7 @@ namespace SAD_Character_Creator
         {
             lblTreasury = new Label();
             lblTreasuryValue = new Label();
+            lblHint = new Label();
             grpShop = new GroupBox();
             lvwShop = new ListView();
             colCategory = new ColumnHeader();
@@ -66,6 +67,14 @@ namespace SAD_Character_Creator
             lblTreasuryValue.Location = new Point( 115, 15 );
             lblTreasuryValue.Name = "lblTreasuryValue";
             lblTreasuryValue.Text = "0";
+            // 
+            // lblHint
+            // 
+            lblHint.AutoEllipsis = true;
+            lblHint.Font = new Font( Font, FontStyle.Italic );
+            lblHint.Location = new Point( 220, 8 );
+            lblHint.Name = "lblHint";
+            lblHint.Size = new Size( 812, 32 );
             // 
             // grpShop
             // 
@@ -202,6 +211,7 @@ namespace SAD_Character_Creator
             ClientSize = new Size( 1044, 531 );
             Controls.Add( lblTreasury );
             Controls.Add( lblTreasuryValue );
+            Controls.Add( lblHint );
             Controls.Add( grpShop );
             Controls.Add( btnBuy );
             Controls.Add( grpDetails );
@@ -229,6 +239,7 @@ namespace SAD_Character_Creator
         #endregion
 
         private Label lblTreasury;
+        private Label lblHint;
         private Label lblTreasuryValue;
         private GroupBox grpShop;
         private ListView lvwShop;

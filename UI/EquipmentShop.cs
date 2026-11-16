@@ -10,7 +10,7 @@ namespace SAD_Character_Creator
         private readonly List<EquipmentStack> owned;
         private int treasury;
 
-        public EquipmentShop(Team team, IReadOnlyDictionary<string, Equipment> equipment)
+        public EquipmentShop(Team team, IReadOnlyDictionary<string, Equipment> equipment, string hint = "")
         {
             this.team = team;
             this.equipment = equipment;
@@ -19,6 +19,9 @@ namespace SAD_Character_Creator
                 .ToList();
             treasury = team.TeamTreasury;
             InitializeComponent();
+
+            lblHint.Text = hint;
+            new ToolTip().SetToolTip(lblHint, hint);
 
             lbxOwned.Format += FormatStack;
             foreach (Equipment item in equipment.Values.OrderBy(e => e.Category).ThenBy(e => e.Name))

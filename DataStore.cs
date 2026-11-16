@@ -23,10 +23,15 @@ namespace SAD_Character_Creator
 
         private readonly string dataDirectory;
 
+        public const string DefaultScenarioId = "Trading";
+        public const string DefaultDifficultyId = "Hard";
+
         public Dictionary<int, Attribute> Attributes { get; private set; } = [];
         public Dictionary<int, Trait> Traits { get; private set; } = [];
         public Dictionary<int, Activity> Activities { get; private set; } = [];
         public Dictionary<string, Equipment> Equipment { get; private set; } = [];
+        public Dictionary<string, Scenario> Scenarios { get; private set; } = [];
+        public Dictionary<string, Difficulty> Difficulties { get; private set; } = [];
 
         public DataStore(string? dataDirectory = null)
         {
@@ -39,6 +44,8 @@ namespace SAD_Character_Creator
             Traits = LoadById<Trait>("Traits.json", p => p.Id);
             Activities = LoadById<Activity>("Activities.json", c => c.Id);
             Equipment = LoadById<Equipment, string>("Equipment.json", e => e.Id);
+            Scenarios = LoadById<Scenario, string>("Scenarios.json", s => s.Id);
+            Difficulties = LoadById<Difficulty, string>("Difficulties.json", d => d.Id);
             Validate();
         }
 
@@ -51,6 +58,16 @@ namespace SAD_Character_Creator
         public void SaveEquipment()
         {
             Save("Equipment.json", Equipment.Values);
+        }
+
+        public void SaveScenarios()
+        {
+            Save("Scenarios.json", Scenarios.Values);
+        }
+
+        public void SaveDifficulties()
+        {
+            Save("Difficulties.json", Difficulties.Values);
         }
 
         public void SaveCharacter(string path, Character character)
@@ -84,14 +101,27 @@ namespace SAD_Character_Creator
         {
             string templatePath = Path.Combine(dataDirectory, "SAD_CC_CompanionMod", "items.lua");
             string template = File.ReadAllText(templatePath);
-            string lua = ModExporter.Export(template, team, Attributes, Equipment);
+            (Scenario scenario, Difficulty difficulty) = ResolveScenario(team);
+            string lua = ModExporter.Export(template, team, scenario.GetLootId(difficulty), Attributes, Equipment);
 
             string tempPath = path + ".tmp";
             File.WriteAllText(tempPath, lua);
             File.Move(tempPath, path, overwrite: true);
         }
 
-        // Replaces saved trait copies
+        // Teams saved before scenarios existed have no ids, so they fall back to the defaults
+        public (Scenario Scenario, Difficulty Difficulty) ResolveScenario(Team team)
+        {
+            Scenario? scenario = Scenarios.GetValueOrDefault(team.ScenarioId ?? DefaultScenarioId);
+            Difficulty? difficulty = Difficulties.GetValueOrDefault(team.DifficultyId ?? DefaultDifficultyId);
+            if (scenario is null)
+                throw new InvalidDataException($"Unknown scenario '{team.ScenarioId ?? DefaultScenarioId}'.");
+            if (difficulty is null)
+                throw new InvalidDataException($"Unknown difficulty '{team.DifficultyId ?? DefaultDifficultyId}'.");
+            return (scenario, difficulty);
+        }
+
+        // Replaces saved trait copies with the loaded base data instances and adds missing attributes
         private void ResolveCharacter(Character character)
         {
             character.Traits = character.Traits

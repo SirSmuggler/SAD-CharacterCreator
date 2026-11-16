@@ -84,6 +84,7 @@ namespace SAD_Character_Creator
             // tbxDescription
             // 
             tbxDescription.Location = new Point( 100, 70 );
+            tbxDescription.AcceptsReturn = true;
             tbxDescription.Multiline = true;
             tbxDescription.Name = "tbxDescription";
             tbxDescription.ScrollBars = ScrollBars.Vertical;

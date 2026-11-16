@@ -1,7 +1,7 @@
 return {
 PlaceObj('ModItemCharacterDef', {
 	Age = 65,
-	Bio = T(383218535679, --[[ModItemCharacterDef SAD_CC_Character_1 Bio]] "Daniel is brilliant, most caring and passionate - the type of person who would give his own life for someone he doesn't even know.\n\nHe wanted to help people so much that it tore him apart when he could no more make a difference."),
+	Bio = T(179686421738, --[[ModItemCharacterDef SAD_CC_Character_1 Bio]] "Daniel is brilliant, most caring and passionate - the type of person who would give his own life for someone he doesn't even know.\n\nHe wanted to help people so much that it tore him apart when he could no more make a difference."),
 	Equipment = {
 		"Jacket_Light_Good",
 		"Shirt_Heavy_Good",
@@ -15,7 +15,7 @@ PlaceObj('ModItemCharacterDef', {
 	FavoriteRelaxation = {
 		"PleasureWalk",
 	},
-	FirstName = T(331729519329, --[[ModItemCharacterDef SAD_CC_Character_1 FirstName]] "Daniel"),
+	FirstName = T(787945019616, --[[ModItemCharacterDef SAD_CC_Character_1 FirstName]] "Daniel"),
 	Gender = "Male",
 	Hair = "Hair_Irvin",
 	HairColor1 = 4283320130,
@@ -25,11 +25,11 @@ PlaceObj('ModItemCharacterDef', {
 	HairParam7 = 211,
 	HairRoughness = 23,
 	Head = "Head_Daniel",
-	Headline = T(484453661237, --[[ModItemCharacterDef SAD_CC_Character_1 Headline]] "Space archeologist"),
+	Headline = T(768561462184, --[[ModItemCharacterDef SAD_CC_Character_1 Headline]] "Space archeologist"),
 	Height = 1830,
 	IdealWeight = 73000,
-	LastName = T(277921355227, --[[ModItemCharacterDef SAD_CC_Character_1 LastName]] "Shanks"),
-	NickName = T(529702308895, --[[ModItemCharacterDef SAD_CC_Character_1 NickName]] "the Linguist"),
+	LastName = T(664161077596, --[[ModItemCharacterDef SAD_CC_Character_1 LastName]] "Shanks"),
+	NickName = T(832358454037, --[[ModItemCharacterDef SAD_CC_Character_1 NickName]] "the Linguist"),
 	Payment = 45000000,
 	PerceivedGender = "Male",
 	Portrait = "UI/Portraits/Daniel_small",
@@ -60,7 +60,7 @@ PlaceObj('ModItemCharacterDef', {
 PlaceObj('ModItemCharacterDef', {
 	Age = 45,
 	Beard = "Beard_Edmund",
-	Bio = T(845254011537, --[[ModItemCharacterDef SAD_CC_Character_2 Bio]] "Edmund never did back down from a fight as a kid, no matter the size of the bully or how bad they would mess him up.\n\nIn his ongoing stand against the bully he became an investigative journalist, exposing people who others avoid writing about out of fear for their own lives. Attempts to silence him are nothing new, and each one adds an inspirational story to the journal of his life."),
+	Bio = T(882863251273, --[[ModItemCharacterDef SAD_CC_Character_2 Bio]] "Edmund never did back down from a fight as a kid, no matter the size of the bully or how bad they would mess him up.\n\nIn his ongoing stand against the bully he became an investigative journalist, exposing people who others avoid writing about out of fear for their own lives. Attempts to silence him are nothing new, and each one adds an inspirational story to the journal of his life."),
 	Equipment = {
 		"Shoes_Normal",
 		"Shirt_Heavy_Crude",
@@ -73,7 +73,7 @@ PlaceObj('ModItemCharacterDef', {
 	FavoriteRelaxation = {
 		"Smoking",
 	},
-	FirstName = T(807221709856, --[[ModItemCharacterDef SAD_CC_Character_2 FirstName]] "Edmund"),
+	FirstName = T(773496329412, --[[ModItemCharacterDef SAD_CC_Character_2 FirstName]] "Edmund"),
 	Gender = "Male",
 	Hair = "Hair_Atticus",
 	HairColor1 = 4279768855,
@@ -84,8 +84,8 @@ PlaceObj('ModItemCharacterDef', {
 	HairParam3 = 127,
 	HairRoughness = -8,
 	Head = "Head_Edmund",
-	Headline = T(972513818111, --[[ModItemCharacterDef SAD_CC_Character_2 Headline]] "Reckless journalist"),
-	LastName = T(131168828899, --[[ModItemCharacterDef SAD_CC_Character_2 LastName]] "Grodre"),
+	Headline = T(756555862699, --[[ModItemCharacterDef SAD_CC_Character_2 Headline]] "Reckless journalist"),
+	LastName = T(150368118633, --[[ModItemCharacterDef SAD_CC_Character_2 LastName]] "Grodre"),
 	Payment = 45000000,
 	PerceivedGender = "Male",
 	Portrait = "UI/Portraits/Edmund_small",
@@ -118,7 +118,7 @@ PlaceObj('ModItemCharacterDef', {
 PlaceObj('ModItemCharacterDef', {
 	Age = 33,
 	Beard = "Beard_Isaac",
-	Bio = T(267974672364, --[[ModItemCharacterDef SAD_CC_Character_3 Bio]] "Back on Earth Simon was a street magician whose ultimate trick was to make your wallet disappear, and to do so while you applaud him.\nOnce he robbed some suit that spectated one of his shows - only to find them later waiting for him at his place. Turns out he was a big shot in a major pharmaceutical company who wanted to make him the offer of a lifetime.\n\nNow, with 5 years in the corporate spying biz, Simon is heading back to Earth - to HQ - for the first time since then. Circulating in his bloodstream - an experimental vaccine he stole from a competitor."),
+	Bio = T(895656513599, --[[ModItemCharacterDef SAD_CC_Character_3 Bio]] "Back on Earth Simon was a street magician whose ultimate trick was to make your wallet disappear, and to do so while you applaud him.\nOnce he robbed some suit that spectated one of his shows - only to find them later waiting for him at his place. Turns out he was a big shot in a major pharmaceutical company who wanted to make him the offer of a lifetime.\n\nNow, with 5 years in the corporate spying biz, Simon is heading back to Earth - to HQ - for the first time since then. Circulating in his bloodstream - an experimental vaccine he stole from a competitor."),
 	Equipment = {
 		"Shoes_Normal",
 		"Shirt_Light_Crude",
@@ -132,7 +132,7 @@ PlaceObj('ModItemCharacterDef', {
 	FavoriteRelaxation = {
 		"Smoking",
 	},
-	FirstName = T(294432771447, --[[ModItemCharacterDef SAD_CC_Character_3 FirstName]] "Simon"),
+	FirstName = T(295696095892, --[[ModItemCharacterDef SAD_CC_Character_3 FirstName]] "Simon"),
 	Gender = "Male",
 	Hair = "Hair_Isaac",
 	HairColor1 = 4284570716,
@@ -142,9 +142,9 @@ PlaceObj('ModItemCharacterDef', {
 	HairParam3 = 127,
 	HairRoughness = 20,
 	Head = "Head_Simon",
-	Headline = T(481127679799, --[[ModItemCharacterDef SAD_CC_Character_3 Headline]] "Corporate spy"),
+	Headline = T(971954472087, --[[ModItemCharacterDef SAD_CC_Character_3 Headline]] "Corporate spy"),
 	Height = 1780,
-	LastName = T(534952255866, --[[ModItemCharacterDef SAD_CC_Character_3 LastName]] "Frummos"),
+	LastName = T(362429711545, --[[ModItemCharacterDef SAD_CC_Character_3 LastName]] "Frummos"),
 	Payment = 60000000,
 	PerceivedGender = "Male",
 	Portrait = "UI/Portraits/Simon_small",
@@ -184,7 +184,7 @@ PlaceObj('ModItemCharacterDef', {
 }),
 PlaceObj('ModItemCharacterDef', {
 	Age = 26,
-	Bio = T(821538695232, --[[ModItemCharacterDef SAD_CC_Character_4 Bio]] 'After making her mark online as a so-called "positive hacker," Krista was hired straight out of college by the federal intelligence agency. She quickly became disillusioned by the agency\'s questionable ethics however, and began using her skills to siphon modest agency resources toward righting the wrongs of her employers. Eventually she became too brazen and when a conspicuously large "anonymous donation" landed in her sister\'s holistic health non-profit, the agency got on her tail, and Krista jumped on the first ship leaving the planet.'),
+	Bio = T(949577776881, --[[ModItemCharacterDef SAD_CC_Character_4 Bio]] 'After making her mark online as a so-called "positive hacker," Krista was hired straight out of college by the federal intelligence agency. She quickly became disillusioned by the agency\'s questionable ethics however, and began using her skills to siphon modest agency resources toward righting the wrongs of her employers. Eventually she became too brazen and when a conspicuously large "anonymous donation" landed in her sister\'s holistic health non-profit, the agency got on her tail, and Krista jumped on the first ship leaving the planet.'),
 	Equipment = {
 		"Shoes_Normal",
 		"Shirt_Light_Crude",
@@ -198,7 +198,7 @@ PlaceObj('ModItemCharacterDef', {
 	FavoriteRelaxation = {
 		"SnowFight",
 	},
-	FirstName = T(379838404594, --[[ModItemCharacterDef SAD_CC_Character_4 FirstName]] "Krista"),
+	FirstName = T(374462874891, --[[ModItemCharacterDef SAD_CC_Character_4 FirstName]] "Krista"),
 	Hair = "Hair_Krista",
 	HairColor1 = 4282721298,
 	HairColor2 = 4279110925,
@@ -209,10 +209,10 @@ PlaceObj('ModItemCharacterDef', {
 	HairParam8 = 383,
 	HairRoughness = 27,
 	Head = "Head_Krista",
-	Headline = T(584167211820, --[[ModItemCharacterDef SAD_CC_Character_4 Headline]] "Cyber security analyst"),
+	Headline = T(397832596798, --[[ModItemCharacterDef SAD_CC_Character_4 Headline]] "Cyber security analyst"),
 	Height = 1640,
 	IdealWeight = 51000,
-	LastName = T(495176848256, --[[ModItemCharacterDef SAD_CC_Character_4 LastName]] "Yul"),
+	LastName = T(689760232700, --[[ModItemCharacterDef SAD_CC_Character_4 LastName]] "Yul"),
 	Payment = 75000000,
 	PerceivedGender = "Female",
 	Portrait = "UI/Portraits/Krista_small",
@@ -263,7 +263,7 @@ PlaceObj('ModItemCharacterDef', {
 }),
 PlaceObj('ModItemCharacterDef', {
 	Age = 37,
-	Bio = T(241567847163, --[[ModItemCharacterDef SAD_CC_Character_5 Bio]] "The eldest and least favorite of three daughters, Paulette left home early and married a wealthy but domineering lawyer who always put work first. After years of feeling lonely and neglected, one day she simply decided to take off. Her family never understood why she left a man who provided for her financially, and did not welcome her back home. Now she is always on the move, driven by the need to support herself and a desire to escape the ghosts of her past."),
+	Bio = T(980893817664, --[[ModItemCharacterDef SAD_CC_Character_5 Bio]] "The eldest and least favorite of three daughters, Paulette left home early and married a wealthy but domineering lawyer who always put work first. After years of feeling lonely and neglected, one day she simply decided to take off. Her family never understood why she left a man who provided for her financially, and did not welcome her back home. Now she is always on the move, driven by the need to support herself and a desire to escape the ghosts of her past."),
 	Equipment = {
 		"Pants_Heavy_Good",
 		"Shirt_Heavy_Good",
@@ -274,7 +274,7 @@ PlaceObj('ModItemCharacterDef', {
 	FavoriteRelaxation = {
 		"Smoking",
 	},
-	FirstName = T(490915418945, --[[ModItemCharacterDef SAD_CC_Character_5 FirstName]] "Paulette"),
+	FirstName = T(892704279783, --[[ModItemCharacterDef SAD_CC_Character_5 FirstName]] "Paulette"),
 	Hair = "Hair_Odette",
 	HairColor1 = 4281276950,
 	HairColor2 = 4280092162,
@@ -283,10 +283,10 @@ PlaceObj('ModItemCharacterDef', {
 	HairParam7 = 166,
 	HairRoughness = 31,
 	Head = "Head_Paulette",
-	Headline = T(796356022489, --[[ModItemCharacterDef SAD_CC_Character_5 Headline]] "Runaway housewife"),
+	Headline = T(228813801108, --[[ModItemCharacterDef SAD_CC_Character_5 Headline]] "Runaway housewife"),
 	Height = 1680,
 	IdealWeight = 62000,
-	LastName = T(902153800135, --[[ModItemCharacterDef SAD_CC_Character_5 LastName]] "Marota"),
+	LastName = T(529286560416, --[[ModItemCharacterDef SAD_CC_Character_5 LastName]] "Marota"),
 	Payment = 45000000,
 	PerceivedGender = "Female",
 	Portrait = "UI/Portraits/Paulette_small",
@@ -375,6 +375,7 @@ PlaceObj('ModItemLootDef', {
 	}),
 }),
 PlaceObj('ModItemLootDef', {
+	group = "Initial",
 	id = "Guardians_StartingLoot_Hard",
 	loot = "all",
 	PlaceObj('LootEntryResource', {
@@ -402,8 +403,8 @@ PlaceObj('ModItemLootDef', {
 	}),
 }),
 PlaceObj('ModItemTrait', {
-	Description = T(745101667162, --[[ModItemTrait ElectronicsEngineer Description]] "2x work speed when crafting stuff from electronics or CPUs."),
-	DisplayName = T(401931181737, --[[ModItemTrait ElectronicsEngineer DisplayName |gender-variants]] "Electronics Engineer"),
+	Description = T(481373306651, --[[ModItemTrait ElectronicsEngineer Description]] "2x work speed when crafting stuff from electronics or CPUs."),
+	DisplayName = T(497374282875, --[[ModItemTrait ElectronicsEngineer DisplayName |gender-variants]] "Electronics Engineer"),
 	group = "NEW",
 	id = "ElectronicsEngineer",
 	unit_reactions = {

@@ -79,6 +79,7 @@
             // tbxDescription
             // 
             tbxDescription.Location = new Point( 90, 41 );
+            tbxDescription.AcceptsReturn = true;
             tbxDescription.Multiline = true;
             tbxDescription.Name = "tbxDescription";
             tbxDescription.ScrollBars = ScrollBars.Vertical;

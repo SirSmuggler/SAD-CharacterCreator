@@ -17,6 +17,147 @@ namespace SAD_Character_Creator
             lbxEquipment.DisplayMember = nameof(Equipment.Name);
             lbxEquipment.DataSource = dataStore.Equipment.Values.ToList();
             lbxEquipment.DoubleClick += LbxEquipment_DoubleClick;
+
+            lbxScenarios.DisplayMember = nameof(Scenario.Name);
+            lbxScenarios.DataSource = dataStore.Scenarios.Values.ToList();
+            lbxScenarios.DoubleClick += LbxScenarios_DoubleClick;
+
+            lbxDifficulties.DisplayMember = nameof(Difficulty.Name);
+            lbxDifficulties.DataSource = dataStore.Difficulties.Values.ToList();
+            lbxDifficulties.DoubleClick += LbxDifficulties_DoubleClick;
+        }
+
+        private void LbxScenarios_DoubleClick(object? sender, EventArgs e)
+        {
+            if (lbxScenarios.SelectedItem is not Scenario scenario)
+            {
+                return;
+            }
+
+            string originalId = scenario.Id;
+            using EditScenario form = new(scenario, dataStore.Scenarios);
+            if (form.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            if (scenario.Id != originalId)
+            {
+                dataStore.Scenarios.Remove(originalId);
+                dataStore.Scenarios.Add(scenario.Id, scenario);
+            }
+
+            SaveBaseData(dataStore.SaveScenarios);
+            RefreshList(lbxScenarios, dataStore.Scenarios.Values, scenario);
+        }
+
+        private void btnAddScenario_Click(object? sender, EventArgs e)
+        {
+            Scenario scenario = new() { Name = "New scenario" };
+
+            using EditScenario form = new(scenario, dataStore.Scenarios);
+            if (form.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            dataStore.Scenarios.Add(scenario.Id, scenario);
+            SaveBaseData(dataStore.SaveScenarios);
+            RefreshList(lbxScenarios, dataStore.Scenarios.Values, scenario);
+        }
+
+        private void btnRemoveScenario_Click(object? sender, EventArgs e)
+        {
+            if (lbxScenarios.SelectedItem is not Scenario scenario)
+            {
+                return;
+            }
+
+            if (MessageBox.Show(this, $"Remove '{scenario.Name}'?", "Remove scenario", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            dataStore.Scenarios.Remove(scenario.Id);
+            SaveBaseData(dataStore.SaveScenarios);
+            RefreshList(lbxScenarios, dataStore.Scenarios.Values, null);
+        }
+
+        private void LbxDifficulties_DoubleClick(object? sender, EventArgs e)
+        {
+            if (lbxDifficulties.SelectedItem is not Difficulty difficulty)
+            {
+                return;
+            }
+
+            string originalId = difficulty.Id;
+            using EditDifficulty form = new(difficulty, dataStore.Difficulties);
+            if (form.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            if (difficulty.Id != originalId)
+            {
+                dataStore.Difficulties.Remove(originalId);
+                dataStore.Difficulties.Add(difficulty.Id, difficulty);
+            }
+
+            SaveBaseData(dataStore.SaveDifficulties);
+            RefreshList(lbxDifficulties, dataStore.Difficulties.Values, difficulty);
+        }
+
+        private void btnAddDifficulty_Click(object? sender, EventArgs e)
+        {
+            Difficulty difficulty = new() { Name = "New difficulty" };
+
+            using EditDifficulty form = new(difficulty, dataStore.Difficulties);
+            if (form.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            dataStore.Difficulties.Add(difficulty.Id, difficulty);
+            SaveBaseData(dataStore.SaveDifficulties);
+            RefreshList(lbxDifficulties, dataStore.Difficulties.Values, difficulty);
+        }
+
+        private void btnRemoveDifficulty_Click(object? sender, EventArgs e)
+        {
+            if (lbxDifficulties.SelectedItem is not Difficulty difficulty)
+            {
+                return;
+            }
+
+            if (MessageBox.Show(this, $"Remove '{difficulty.Name}'?", "Remove difficulty", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            dataStore.Difficulties.Remove(difficulty.Id);
+            SaveBaseData(dataStore.SaveDifficulties);
+            RefreshList(lbxDifficulties, dataStore.Difficulties.Values, null);
+        }
+
+        private void SaveBaseData(Action save)
+        {
+            try
+            {
+                save();
+            }
+            catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
+            {
+                MessageBox.Show(this, ex.Message, "Failed to save data", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static void RefreshList<T>(ListBox listBox, IEnumerable<T> items, T? select) where T : class
+        {
+            listBox.DataSource = items.ToList();
+            if (select is not null)
+            {
+                listBox.SelectedItem = select;
+            }
         }
 
         private void LbxEquipment_DoubleClick(object? sender, EventArgs e)

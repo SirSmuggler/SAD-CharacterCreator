@@ -25,8 +25,8 @@ Team creation process:
 - Generally more fun to use:
   - Random events each year?
   - include skillinclinations and favorite food/relaxation items in team creation process.
-- Select scenario and difficulty. Currently it is pretty much assumed the team is intended for Trading outpost scenario at hard difficulty.
-  - SAD has 4 built in scenarios (including the DLC one).
+- Select scenario and difficulty. (implemnted)
+  - Add the 4 built in scenarios to the json file.
 - Journey phase after prep. Could be more driven by random events.
 
 Thoughts:

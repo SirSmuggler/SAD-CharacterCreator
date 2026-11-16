@@ -70,7 +70,7 @@ namespace SAD_Character_Creator
                 return;
             }
 
-            using NewTeam setup = new();
+            using NewTeam setup = new(dataStore.Scenarios.Values, dataStore.Difficulties.Values);
             if (setup.ShowDialog(this) != DialogResult.OK)
             {
                 return;
@@ -95,6 +95,8 @@ namespace SAD_Character_Creator
             }
 
             team.Characters = members;
+            team.ScenarioId = setup.SelectedScenario?.Id;
+            team.DifficultyId = setup.SelectedDifficulty?.Id;
             team.Equipment = [];
             team.TeamTreasury = setup.StartingTreasury;
             team.PreparationYears = setup.PreparationYears;
@@ -186,6 +188,8 @@ namespace SAD_Character_Creator
             }
 
             team.Characters = loaded.Characters;
+            team.ScenarioId = loaded.ScenarioId;
+            team.DifficultyId = loaded.DifficultyId;
             team.Equipment = loaded.Equipment;
             team.TeamTreasury = loaded.TeamTreasury;
             team.PreparationYears = loaded.PreparationYears;
@@ -225,7 +229,10 @@ namespace SAD_Character_Creator
 
         private void OpenShop()
         {
-            using EquipmentShop shop = new(team, dataStore.Equipment);
+            string hint = team.ScenarioId is not null && dataStore.Scenarios.TryGetValue(team.ScenarioId, out Scenario? scenario)
+                ? scenario.ShopHint
+                : "";
+            using EquipmentShop shop = new(team, dataStore.Equipment, hint);
             if (shop.ShowDialog(this) == DialogResult.OK)
             {
                 RefreshTeam();

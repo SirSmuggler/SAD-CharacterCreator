@@ -1,0 +1,17 @@
+[
+  {
+    "id": "Easy",
+    "name": "Easy",
+    "treasuryMultiplier": 1.25
+  },
+  {
+    "id": "Normal",
+    "name": "Normal",
+    "treasuryMultiplier": 1.0
+  },
+  {
+    "id": "Hard",
+    "name": "Hard",
+    "treasuryMultiplier": 0.75
+  }
+]

@@ -10,21 +10,17 @@ namespace SAD_Character_Creator
         private const int MoneyMultiplier = 1000;
         private const string StringPattern = "\"(?:[^\"\\\\]|\\\\.)*\"";
 
-        public static string Export(string template, Team team, IReadOnlyDictionary<int, Attribute> attributes,
+        public static string Export(string template, Team team, string lootId, IReadOnlyDictionary<int, Attribute> attributes,
             IReadOnlyDictionary<string, Equipment> equipment)
         {
             template = template.Replace("\r\n", "\n");
             List<string> blocks = SplitBlocks(template);
 
             List<string> placeholders = blocks.Where(b => b.StartsWith("PlaceObj('ModItemCharacterDef'")).ToList();
-            List<string> lootBlocks = blocks.Where(b => b.StartsWith("PlaceObj('ModItemLootDef'")).ToList();
-            string? lootBlock = lootBlocks.FirstOrDefault(b => BlockId(b) == "Trading_StartingLoot_Hard") ?? lootBlocks.FirstOrDefault();
             List<string> traitBlocks = blocks.Where(b => b.StartsWith("PlaceObj('ModItemTrait'")).ToList();
 
             if (placeholders.Count == 0)
                 throw new InvalidDataException("The mod template contains no placeholder characters.");
-            if (lootBlock is null)
-                throw new InvalidDataException("The mod template contains no starting loot definition.");
 
             Dictionary<Gender, List<string>> placeholdersByGender = placeholders
                 .GroupBy(PlaceholderGender)
@@ -55,7 +51,7 @@ namespace SAD_Character_Creator
                 result.Append(BuildCharacter(candidates[index % candidates.Count], id, character, attributes)).Append('\n');
             }
 
-            result.Append(BuildLoot(lootBlock, team, equipment)).Append('\n');
+            result.Append(BuildLoot(lootId, team, equipment)).Append('\n');
 
             foreach (string traitBlock in traitBlocks)
             {
@@ -204,14 +200,12 @@ namespace SAD_Character_Creator
             return Regex.Replace(block, "(?m)^\\tid = ", m => replacement + "\n" + m.Value);
         }
 
-        private static string BuildLoot(string lootBlock, Team team, IReadOnlyDictionary<string, Equipment> equipment)
+        private static string BuildLoot(string lootId, Team team, IReadOnlyDictionary<string, Equipment> equipment)
         {
-            int entriesStart = lootBlock.IndexOf("\tPlaceObj('LootEntryResource'", StringComparison.Ordinal);
-            string header = entriesStart >= 0
-                ? lootBlock[..entriesStart]
-                : lootBlock[..(lootBlock.LastIndexOf('}'))];
-
-            StringBuilder result = new(header);
+            StringBuilder result = new("PlaceObj('ModItemLootDef', {\n");
+            result.Append("\tgroup = \"Initial\",\n");
+            result.Append($"\tid = {LuaString(lootId)},\n");
+            result.Append("\tloot = \"all\",\n");
             foreach (EquipmentStack stack in team.Equipment.Where(s => s.Quantity > 0))
             {
                 int multiplier = equipment.TryGetValue(stack.EquipmentId, out Equipment? item) ? item.Multiplier : 0;
