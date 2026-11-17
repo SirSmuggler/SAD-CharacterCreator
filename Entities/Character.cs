@@ -29,11 +29,18 @@ namespace SAD_Character_Creator
                 AttributeValue? existing = AttributeValues.FirstOrDefault(a => a.AttributeId == reward.AttributeId);
                 if (existing is null)
                 {
-                    AttributeValues.Add(new AttributeValue { AttributeId = reward.AttributeId, Value = reward.Value });
+                    AttributeValues.Add(new AttributeValue { AttributeId = reward.AttributeId, Value = reward.Value, Inclination = reward.Inclination });
                 }
                 else
                 {
                     existing.Value += reward.Value;
+                    // An opposite inclination cancels the existing one back to neutral
+                    if (reward.Inclination is not null)
+                    {
+                        existing.Inclination = existing.Inclination is null || existing.Inclination == reward.Inclination
+                            ? reward.Inclination
+                            : null;
+                    }
                 }
             }
 

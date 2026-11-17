@@ -61,7 +61,7 @@ namespace SAD_Character_Creator
                 string name = attributes.TryGetValue(attributeValue.AttributeId, out Attribute? attribute)
                     ? attribute.Name
                     : $"Unknown ({attributeValue.AttributeId})";
-                lbxAttributeValues.Items.Add($"{name}: {attributeValue.Value}");
+                lbxAttributeValues.Items.Add($"{name}: {attributeValue.Value}{(attributeValue.Inclination is null ? "" : $" ({attributeValue.Inclination})")}");
             }
 
             lbxCompletedActivities.Items.Clear();

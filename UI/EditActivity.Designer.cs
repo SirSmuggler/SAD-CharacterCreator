@@ -48,6 +48,7 @@
             dgvAttributes = new DataGridView();
             colAttribute = new DataGridViewComboBoxColumn();
             colValue = new DataGridViewTextBoxColumn();
+            colInclination = new DataGridViewComboBoxColumn();
             lblTraits = new Label();
             clbTraits = new TintedCheckedListBox();
             ((System.ComponentModel.ISupportInitialize)nudCash).BeginInit();
@@ -204,7 +205,7 @@
             dgvAttributes.AllowUserToResizeRows = false;
             dgvAttributes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvAttributes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvAttributes.Columns.AddRange( new DataGridViewColumn[] { colAttribute, colValue } );
+            dgvAttributes.Columns.AddRange( new DataGridViewColumn[] { colAttribute, colValue, colInclination } );
             dgvAttributes.Location = new Point( 29, 475 );
             dgvAttributes.Name = "dgvAttributes";
             dgvAttributes.RowHeadersWidth = 25;
@@ -224,6 +225,13 @@
             colValue.HeaderText = "Value";
             colValue.Name = "colValue";
             colValue.ValueType = typeof( int );
+            // 
+            // colInclination
+            // 
+            colInclination.FillWeight = 40F;
+            colInclination.HeaderText = "Inclination";
+            colInclination.Name = "colInclination";
+            colInclination.Items.AddRange( new object[] { "", "Interested", "Indifferent" } );
             // 
             // lblTraits
             // 
@@ -310,6 +318,7 @@
         private DataGridView dgvAttributes;
         private DataGridViewComboBoxColumn colAttribute;
         private DataGridViewTextBoxColumn colValue;
+        private DataGridViewComboBoxColumn colInclination;
         private Label lblTraits;
         private TintedCheckedListBox clbTraits;
     }

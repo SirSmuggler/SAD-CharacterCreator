@@ -178,6 +178,16 @@ namespace SAD_Character_Creator
                 .ToList();
             block = ReplaceTable(block, "Skills", skills);
 
+            List<string> inclinations = character.AttributeValues
+                .Where(a => a.Inclination is not null && attributes.ContainsKey(a.AttributeId))
+                .Select(a => (Name: attributes[a.AttributeId].Name.Replace(" ", ""), Inclination: a.Inclination))
+                .OrderBy(s => s.Name, StringComparer.Ordinal)
+                .Select(s => $"{s.Name} = \"{s.Inclination}\",")
+                .ToList();
+            block = inclinations.Count > 0
+                ? ReplaceTable(block, "SkillInclinations", inclinations)
+                : Regex.Replace(block, "(?ms)^\\tSkillInclinations = \\{.*?^\\t\\},\\n", "");
+
             List<string> traits = character.Traits.Select(t => $"{LuaString(TraitId(t))},").ToList();
             block = ReplaceTable(block, "Traits", traits);
 

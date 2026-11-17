@@ -112,7 +112,7 @@ namespace SAD_Character_Creator
                 string name = attributes.TryGetValue(attributeValue.AttributeId, out Attribute? attribute)
                     ? attribute.Name
                     : $"Unknown ({attributeValue.AttributeId})";
-                lbxStatus.Items.Add($"{name}: {attributeValue.Value}");
+                lbxStatus.Items.Add($"{name}: {attributeValue.Value}{(attributeValue.Inclination is null ? "" : $" ({attributeValue.Inclination})")}");
             }
             foreach (Trait trait in character.Traits)
             {
@@ -166,7 +166,7 @@ namespace SAD_Character_Creator
             foreach (AttributeValue value in activity.Reward.AttributeValues)
             {
                 string name = attributes.TryGetValue(value.AttributeId, out Attribute? attribute) ? attribute.Name : $"Unknown ({value.AttributeId})";
-                text.AppendLine($"  {name} {value.Value:+#;-#;0}");
+                text.AppendLine($"  {name} {value.Value:+#;-#;0}{(value.Inclination is null ? "" : $" ({value.Inclination})")}");
             }
             foreach (int traitId in activity.Reward.TraitIds)
             {

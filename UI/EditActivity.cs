@@ -83,7 +83,7 @@ namespace SAD_Character_Creator
             colAttribute.DataSource = attributes.Values.OrderBy(a => a.Name).ToList();
             foreach (AttributeValue attributeValue in reward.AttributeValues)
             {
-                dgvAttributes.Rows.Add(attributeValue.AttributeId, attributeValue.Value);
+                dgvAttributes.Rows.Add(attributeValue.AttributeId, attributeValue.Value, attributeValue.Inclination?.ToString() ?? "");
             }
 
             dgvAttributes.EditMode = DataGridViewEditMode.EditOnEnter;
@@ -126,9 +126,17 @@ namespace SAD_Character_Creator
 
                 if (row.Cells[colValue.Index].Value is not int value)
                 {
-                    ShowInvalid("Every attribute reward row must have a whole number value.");
-                    return null;
+                    value = 0;
+                    if (row.Cells[colValue.Index].Value is not null)
+                    {
+                        ShowInvalid("Every attribute reward row must have a whole number value.");
+                        return null;
+                    }
                 }
+
+                Inclination? inclination = Enum.TryParse(row.Cells[colInclination.Index].Value as string, out Inclination parsed)
+                    ? parsed
+                    : null;
 
                 if (result.Any(a => a.AttributeId == attributeId))
                 {
@@ -136,7 +144,7 @@ namespace SAD_Character_Creator
                     return null;
                 }
 
-                result.Add(new AttributeValue { AttributeId = attributeId, Value = value });
+                result.Add(new AttributeValue { AttributeId = attributeId, Value = value, Inclination = inclination });
             }
             return result;
         }
