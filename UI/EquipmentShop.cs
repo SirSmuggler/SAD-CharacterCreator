@@ -33,9 +33,9 @@ namespace SAD_Character_Creator
                 lvwShop.Items[0].Selected = true;
             }
             lvwShop.SelectedIndexChanged += (_, _) => ShowDetails(SelectedShopItem);
-            lvwShop.DoubleClick += (_, _) => Buy();
+            lvwShop.DoubleClick += (_, _) => Buy(1);
             lbxOwned.SelectedIndexChanged += (_, _) => ShowDetails(GetEquipment(lbxOwned.SelectedItem as EquipmentStack));
-            lbxOwned.DoubleClick += (_, _) => Return();
+            lbxOwned.DoubleClick += (_, _) => Return(1);
 
             RefreshShop(null);
             ShowDetails(SelectedShopItem);
@@ -87,14 +87,13 @@ namespace SAD_Character_Creator
             btnBuy.Enabled = SelectedShopItem is not null;
         }
 
-        private void Buy()
+        private void Buy(int quantity)
         {
             if (SelectedShopItem is not Equipment item)
             {
                 return;
             }
 
-            int quantity = (int)nudQuantity.Value;
             long total = (long)item.Cost * quantity;
             if (total > treasury)
             {
@@ -115,14 +114,14 @@ namespace SAD_Character_Creator
             RefreshShop(stack);
         }
 
-        private void Return()
+        private void Return(int requested)
         {
             if (lbxOwned.SelectedItem is not EquipmentStack stack)
             {
                 return;
             }
 
-            int quantity = Math.Min((int)nudQuantity.Value, stack.Quantity);
+            int quantity = Math.Min(requested, stack.Quantity);
             stack.Quantity -= quantity;
             treasury += (GetEquipment(stack)?.Cost ?? 0) * quantity;
             if (stack.Quantity == 0)
@@ -134,12 +133,12 @@ namespace SAD_Character_Creator
 
         private void btnBuy_Click(object? sender, EventArgs e)
         {
-            Buy();
+            Buy((int)nudQuantity.Value);
         }
 
         private void btnReturn_Click(object? sender, EventArgs e)
         {
-            Return();
+            Return((int)nudQuantity.Value);
         }
 
         private void btnOk_Click(object? sender, EventArgs e)

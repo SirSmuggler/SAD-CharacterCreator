@@ -120,7 +120,7 @@ namespace SAD_Character_Creator
             btnBuy.Name = "btnBuy";
             btnBuy.Size = new Size( 420, 27 );
             btnBuy.TabIndex = 1;
-            btnBuy.Text = "Buy";
+            btnBuy.Text = "Bulk buy (quantity)";
             btnBuy.Click += btnBuy_Click;
             // 
             // grpDetails
@@ -164,7 +164,7 @@ namespace SAD_Character_Creator
             btnReturn.Name = "btnReturn";
             btnReturn.Size = new Size( 260, 27 );
             btnReturn.TabIndex = 4;
-            btnReturn.Text = "Return (full refund)";
+            btnReturn.Text = "Bulk return (quantity, full refund)";
             btnReturn.Click += btnReturn_Click;
             // 
             // lblQuantity
