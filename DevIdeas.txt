@@ -15,7 +15,6 @@ Character:
     - Character model and animations.
 
 Equipment shop:
-- Generally still clunky to purchase more than one item at a time.
 - Add more of the items from game, mainly clothing.
 - Updated equipment names to match the names they actually have in game.
 - Better descriptions and/or actual data fields for things like clothing. Temperature modifiers and protection values f.ex.
