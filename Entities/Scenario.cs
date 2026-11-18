@@ -13,6 +13,10 @@ namespace SAD_Character_Creator
         public string ShopHint { get; set; } = "";
         // First part of the game's starting loot id, the difficulty id is appended, e.g. "Trading_StartingLoot" + "_Hard"
         public string LootIdPrefix { get; set; } = "";
+        // Number of events of each classification played during the journey
+        public int JourneyPositiveEvents { get; set; } = 2;
+        public int JourneyNeutralEvents { get; set; } = 2;
+        public int JourneyNegativeEvents { get; set; } = 2;
 
         public string GetLootId(Difficulty difficulty) => $"{LootIdPrefix}_{difficulty.Id}";
     }

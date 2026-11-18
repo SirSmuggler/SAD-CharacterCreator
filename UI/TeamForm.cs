@@ -39,9 +39,30 @@ namespace SAD_Character_Creator
             RefreshAttributes();
 
             bool hasTeam = team.Characters.Count > 0;
-            lblYearValue.Text = hasTeam ? $"{team.CurrentYear} of {team.PreparationYears}" : "-";
-            btnPlayYear.Enabled = hasTeam && team.CurrentYear < team.PreparationYears;
-            btnShop.Enabled = hasTeam;
+            switch (team.Phase)
+            {
+                case TeamPhase.Journey:
+                    lblYear.Text = "Journey event:";
+                    lblYearValue.Text = $"{team.JourneyIndex} of {team.JourneyEventIds.Count}";
+                    btnPlayYear.Text = "Next event";
+                    btnPlayYear.Enabled = hasTeam;
+                    break;
+                case TeamPhase.Done:
+                    lblYear.Text = "Journey event:";
+                    lblYearValue.Text = "Arrived";
+                    btnPlayYear.Text = "Arrived";
+                    btnPlayYear.Enabled = false;
+                    break;
+                default:
+                    bool yearsLeft = team.CurrentYear < team.PreparationYears;
+                    lblYear.Text = "Preparation year:";
+                    lblYearValue.Text = hasTeam ? $"{team.CurrentYear} of {team.PreparationYears}" : "-";
+                    btnPlayYear.Text = yearsLeft || !hasTeam ? "Play next year" : "Start journey";
+                    btnPlayYear.Enabled = hasTeam;
+                    break;
+            }
+            // The shop is only open during the preparation, the journey starts after the last chance to buy
+            btnShop.Enabled = hasTeam && team.Phase == TeamPhase.Preparation;
             btnExportMod.Enabled = hasTeam;
         }
 
@@ -101,10 +122,30 @@ namespace SAD_Character_Creator
             team.TeamTreasury = setup.StartingTreasury;
             team.PreparationYears = setup.PreparationYears;
             team.CurrentYear = 0;
+            team.Phase = TeamPhase.Preparation;
+            team.EventHistory = [];
+            team.JourneyEventIds = [];
+            team.JourneyIndex = 0;
             RefreshTeam();
         }
 
         private void btnPlayYear_Click(object? sender, EventArgs e)
+        {
+            if (team.Phase == TeamPhase.Journey)
+            {
+                PlayJourneyEvent();
+            }
+            else if (team.CurrentYear >= team.PreparationYears)
+            {
+                StartJourney();
+            }
+            else
+            {
+                PlayYear();
+            }
+        }
+
+        private void PlayYear()
         {
             int year = team.CurrentYear + 1;
 
@@ -133,11 +174,66 @@ namespace SAD_Character_Creator
             team.CurrentYear = year;
             RefreshTeam();
 
+            EventRunner runner = new(this, dataStore, team);
+            if (runner.Engine.SelectEndOfYearEvent(team) is GameEvent yearEvent)
+            {
+                runner.Run(yearEvent, $"End of year {year}", journey: false);
+                RefreshTeam();
+            }
+
             if (team.CurrentYear == team.PreparationYears)
             {
-                MessageBox.Show(this, "All preparation years have been played. The team can now spend its treasury on equipment.", "Team ready", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "All preparation years have been played. The team can now spend its treasury on equipment. This is the last chance to shop before the journey starts.", "Team ready", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 OpenShop();
             }
+        }
+
+        private void StartJourney()
+        {
+            if (MessageBox.Show(this, "Start the journey? The equipment shop will no longer be available.", "Start journey", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                team.JourneyEventIds = new EventEngine(dataStore).SelectJourneyEvents(team);
+            }
+            catch (InvalidDataException ex)
+            {
+                MessageBox.Show(this, ex.Message, "Start journey", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            team.JourneyIndex = 0;
+            team.Phase = team.JourneyEventIds.Count > 0 ? TeamPhase.Journey : TeamPhase.Done;
+            RefreshTeam();
+            if (team.Phase == TeamPhase.Done)
+            {
+                MessageBox.Show(this, "The journey was uneventful. The team has arrived.", "Journey", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void PlayJourneyEvent()
+        {
+            EventRunner runner = new(this, dataStore, team);
+            // Events whose conditions are no longer met when their turn comes are skipped
+            while (team.JourneyIndex < team.JourneyEventIds.Count)
+            {
+                int index = team.JourneyIndex++;
+                if (dataStore.Events.TryGetValue(team.JourneyEventIds[index], out GameEvent? journeyEvent)
+                    && runner.Engine.IsAvailable(journeyEvent, team, journey: true))
+                {
+                    runner.Run(journeyEvent, $"Journey event {index + 1} of {team.JourneyEventIds.Count}", journey: true);
+                    break;
+                }
+            }
+
+            if (team.JourneyIndex >= team.JourneyEventIds.Count)
+            {
+                team.Phase = TeamPhase.Done;
+                MessageBox.Show(this, "The team has arrived at the planet and is ready to be exported.", "Journey complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            RefreshTeam();
         }
 
         private void btnSaveTeam_Click(object? sender, EventArgs e)
@@ -194,6 +290,10 @@ namespace SAD_Character_Creator
             team.TeamTreasury = loaded.TeamTreasury;
             team.PreparationYears = loaded.PreparationYears;
             team.CurrentYear = loaded.CurrentYear;
+            team.Phase = loaded.Phase;
+            team.EventHistory = loaded.EventHistory;
+            team.JourneyEventIds = loaded.JourneyEventIds;
+            team.JourneyIndex = loaded.JourneyIndex;
             RefreshTeam();
         }
 

@@ -9,11 +9,29 @@ namespace SAD_Character_Creator
         // Purchases are made on copies so Cancel leaves the team untouched
         private readonly List<EquipmentStack> owned;
         private int treasury;
+        // Black market: limited stock, marked up prices and only items bought here can be returned
+        private readonly bool blackMarket;
+        private readonly int markupPercent;
+        private readonly Dictionary<string, int> boughtHere = [];
 
         public EquipmentShop(Team team, IReadOnlyDictionary<string, Equipment> equipment, string hint = "")
+            : this(team, equipment, equipment.Values, hint, false, 0)
+        {
+        }
+
+        public static EquipmentShop CreateBlackMarket(Team team, IReadOnlyDictionary<string, Equipment> equipment, IEnumerable<Equipment> stock, string name, int markupPercent)
+        {
+            EquipmentShop shop = new(team, equipment, stock, $"Prices are {markupPercent}% above normal. The dealer does not buy anything.", true, markupPercent);
+            shop.Text = name;
+            return shop;
+        }
+
+        private EquipmentShop(Team team, IReadOnlyDictionary<string, Equipment> equipment, IEnumerable<Equipment> stock, string hint, bool blackMarket, int markupPercent)
         {
             this.team = team;
             this.equipment = equipment;
+            this.blackMarket = blackMarket;
+            this.markupPercent = markupPercent;
             owned = team.Equipment
                 .Select(s => new EquipmentStack { EquipmentId = s.EquipmentId, Quantity = s.Quantity })
                 .ToList();
@@ -24,9 +42,9 @@ namespace SAD_Character_Creator
             new ToolTip().SetToolTip(lblHint, hint);
 
             lbxOwned.Format += FormatStack;
-            foreach (Equipment item in equipment.Values.OrderBy(e => e.Category).ThenBy(e => e.Name))
+            foreach (Equipment item in stock.OrderBy(e => e.Category).ThenBy(e => e.Name))
             {
-                lvwShop.Items.Add(new ListViewItem([item.Category.ToString(), item.Name, item.Cost.ToString("N0")]) { Tag = item });
+                lvwShop.Items.Add(new ListViewItem([item.Category.ToString(), item.Name, Price(item).ToString("N0")]) { Tag = item });
             }
             if (lvwShop.Items.Count > 0)
             {
@@ -42,6 +60,9 @@ namespace SAD_Character_Creator
         }
 
         private Equipment? SelectedShopItem => lvwShop.SelectedItems.Count > 0 ? lvwShop.SelectedItems[0].Tag as Equipment : null;
+
+        private int Price(Equipment item) =>
+            blackMarket ? (int)Math.Round(item.Cost * (100 + markupPercent) / 100m, MidpointRounding.AwayFromZero) : item.Cost;
 
         private Equipment? GetEquipment(EquipmentStack? stack)
         {
@@ -82,7 +103,7 @@ namespace SAD_Character_Creator
             text.AppendLine();
             text.AppendLine(equipment.Description);
             text.AppendLine();
-            text.AppendLine($"Cost: {equipment.Cost:N0}");
+            text.AppendLine($"Cost: {Price(equipment):N0}");
             tbxDetails.Text = text.ToString();
             btnBuy.Enabled = SelectedShopItem is not null;
         }
@@ -94,10 +115,11 @@ namespace SAD_Character_Creator
                 return;
             }
 
-            long total = (long)item.Cost * quantity;
+            int price = Price(item);
+            long total = (long)price * quantity;
             if (total > treasury)
             {
-                int affordable = item.Cost == 0 ? quantity : treasury / item.Cost;
+                int affordable = price == 0 ? quantity : treasury / price;
                 MessageBox.Show(this, $"The team cannot afford {quantity} x {item.Name} ({total:N0}). It can afford {affordable}.",
                     "Equipment shop", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
@@ -111,6 +133,7 @@ namespace SAD_Character_Creator
             }
             stack.Quantity += quantity;
             treasury -= (int)total;
+            boughtHere[item.Id] = boughtHere.GetValueOrDefault(item.Id) + quantity;
             RefreshShop(stack);
         }
 
@@ -122,8 +145,19 @@ namespace SAD_Character_Creator
             }
 
             int quantity = Math.Min(requested, stack.Quantity);
+            Equipment? item = GetEquipment(stack);
+            if (blackMarket)
+            {
+                quantity = Math.Min(quantity, boughtHere.GetValueOrDefault(stack.EquipmentId));
+                if (quantity == 0)
+                {
+                    MessageBox.Show(this, "The dealer only takes back items bought here.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+            }
+            boughtHere[stack.EquipmentId] = Math.Max(0, boughtHere.GetValueOrDefault(stack.EquipmentId) - quantity);
             stack.Quantity -= quantity;
-            treasury += (GetEquipment(stack)?.Cost ?? 0) * quantity;
+            treasury += (item is null ? 0 : Price(item)) * quantity;
             if (stack.Quantity == 0)
             {
                 owned.Remove(stack);

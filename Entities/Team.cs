@@ -15,5 +15,18 @@ namespace SAD_Character_Creator
         public int PreparationYears { get; set; }
         // Number of preparation years that have been played so far
         public int CurrentYear { get; set; }
+        public TeamPhase Phase { get; set; } = TeamPhase.Preparation;
+        public List<EventRecord> EventHistory { get; set; } = new();
+        // Events selected for the journey and the number already played
+        public List<int> JourneyEventIds { get; set; } = new();
+        public int JourneyIndex { get; set; }
+    }
+
+    [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
+    internal enum TeamPhase
+    {
+        Preparation,
+        Journey,
+        Done
     }
 }

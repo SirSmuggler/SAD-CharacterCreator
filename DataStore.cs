@@ -32,6 +32,7 @@ namespace SAD_Character_Creator
         public Dictionary<string, Equipment> Equipment { get; private set; } = [];
         public Dictionary<string, Scenario> Scenarios { get; private set; } = [];
         public Dictionary<string, Difficulty> Difficulties { get; private set; } = [];
+        public Dictionary<int, GameEvent> Events { get; private set; } = [];
 
         public DataStore(string? dataDirectory = null)
         {
@@ -46,7 +47,14 @@ namespace SAD_Character_Creator
             Equipment = LoadById<Equipment, string>("Equipment.json", e => e.Id);
             Scenarios = LoadById<Scenario, string>("Scenarios.json", s => s.Id);
             Difficulties = LoadById<Difficulty, string>("Difficulties.json", d => d.Id);
+            Events = LoadById<GameEvent>("Events.json", e => e.Id);
             Validate();
+        }
+
+        public void SaveEvents()
+        {
+            Validate();
+            Save("Events.json", Events.Values.OrderBy(e => e.Id));
         }
 
         public void SaveActivities()
@@ -219,6 +227,28 @@ namespace SAD_Character_Creator
                         if (!Activities.ContainsKey(requiredId))
                             throw new InvalidDataException($"Activity {activity.Id} has unknown prerequisite Activity id {requiredId}.");
                     }
+                }
+            }
+
+            foreach (GameEvent gameEvent in Events.Values)
+            {
+                if (gameEvent.Options.Count == 0)
+                    throw new InvalidDataException($"Event {gameEvent.Id} has no options.");
+
+                List<(int? AttributeId, int? TraitId, string? EquipmentId)> references =
+                [
+                    (gameEvent.Target.AttributeId, gameEvent.Target.TraitId, null),
+                    .. gameEvent.Conditions.Select(c => (c.AttributeId, c.TraitId, (string?)null)),
+                    .. gameEvent.Options.SelectMany(o => o.Effects).Select(f => (f.AttributeId, f.TraitId, f.EquipmentId))
+                ];
+                foreach ((int? attributeId, int? traitId, string? equipmentId) in references)
+                {
+                    if (attributeId is int a && !Attributes.ContainsKey(a))
+                        throw new InvalidDataException($"Event {gameEvent.Id} references unknown Attribute id {a}.");
+                    if (traitId is int t && !Traits.ContainsKey(t))
+                        throw new InvalidDataException($"Event {gameEvent.Id} references unknown Trait id {t}.");
+                    if (!string.IsNullOrEmpty(equipmentId) && !Equipment.ContainsKey(equipmentId))
+                        throw new InvalidDataException($"Event {gameEvent.Id} references unknown Equipment id '{equipmentId}'.");
                 }
             }
         }

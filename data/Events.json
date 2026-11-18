@@ -1,0 +1,101 @@
+[
+  {
+    "id": 1,
+    "name": "Anonymous donor",
+    "description": "The team receives a donation from an anonymous benefactor.",
+    "classification": "Positive",
+    "repeatable": false,
+    "endOfYear": true,
+    "journey": true,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": { "type": "Team", "count": 1 },
+    "conditions": [],
+    "options": [
+      {
+        "label": "OK",
+        "cost": 0,
+        "effects": [
+          { "type": "Credits", "value": 1000 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Vivid nightmare",
+    "description": "<Character> wakes up in a cold sweat after a vivid nightmare about the mission. What specific aspect does <Character> fear the most?",
+    "classification": "Negative",
+    "repeatable": true,
+    "endOfYear": true,
+    "journey": true,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": { "type": "RandomMembers", "count": 1 },
+    "conditions": [],
+    "options": [
+      {
+        "label": "OK",
+        "cost": 0,
+        "effects": [
+          { "type": "SetInclination", "inclination": "Indifferent" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "VR simulator time",
+    "description": "The team has an opportunity to rent a timeslot in the ships training VR simulator. It will cost a pretty penny and there is only one timeslot available.",
+    "classification": "Positive",
+    "repeatable": true,
+    "endOfYear": false,
+    "journey": true,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": { "type": "Team", "count": 1 },
+    "conditions": [],
+    "options": [
+      {
+        "label": "Rent the timeslot",
+        "cost": 1000,
+        "effects": [
+          { "type": "SelectMember" },
+          { "type": "Attribute", "value": 1 }
+        ]
+      },
+      {
+        "label": "Decline",
+        "cost": 0,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Black Market Encounter",
+    "description": "While exploring a sparsely trafficked part of the ship, the team encounters a black market dealer offering some off the books trade.",
+    "classification": "Neutral",
+    "repeatable": false,
+    "endOfYear": false,
+    "journey": true,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": { "type": "Team", "count": 1 },
+    "conditions": [],
+    "options": [
+      {
+        "label": "Browse the goods",
+        "cost": 0,
+        "effects": [
+          { "type": "BlackMarket", "markupPercent": 5, "itemsPerCategory": 2 }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "cost": 0,
+        "effects": []
+      }
+    ]
+  }
+]

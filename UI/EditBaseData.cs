@@ -25,6 +25,116 @@ namespace SAD_Character_Creator
             lbxDifficulties.DisplayMember = nameof(Difficulty.Name);
             lbxDifficulties.DataSource = dataStore.Difficulties.Values.ToList();
             lbxDifficulties.DoubleClick += LbxDifficulties_DoubleClick;
+
+            AddEventsTab();
+        }
+
+        private readonly ListView lvwEvents = new()
+        {
+            View = View.Details,
+            FullRowSelect = true,
+            MultiSelect = false,
+            HideSelection = false,
+            ShowItemToolTips = true,
+            Location = new Point(10, 22),
+            Size = new Size(234, 322)
+        };
+
+        // Events are listed with their classification and availability so the list doubles as an overview
+        private void AddEventsTab()
+        {
+            lvwEvents.Columns.Add("Name", 110);
+            lvwEvents.Columns.Add("Type", 60);
+            lvwEvents.Columns.Add("When", 60);
+            lvwEvents.DoubleClick += (_, _) => EditSelectedEvent();
+
+            Button btnAdd = new() { Text = "Add", Location = new Point(10, 352), Size = new Size(112, 27) };
+            Button btnRemove = new() { Text = "Remove", Location = new Point(132, 352), Size = new Size(112, 27) };
+            btnAdd.Click += (_, _) => AddEvent();
+            btnRemove.Click += (_, _) => RemoveEvent();
+
+            GroupBox group = new() { Text = "Events", Location = new Point(6, 6), Size = new Size(254, 390) };
+            group.Controls.AddRange([lvwEvents, btnAdd, btnRemove]);
+            TabPage page = new("Events") { UseVisualStyleBackColor = true };
+            page.Controls.Add(group);
+            tabBaseData.TabPages.Add(page);
+
+            RefreshEvents(null);
+        }
+
+        private GameEvent? SelectedEvent => lvwEvents.SelectedItems.Count > 0 ? lvwEvents.SelectedItems[0].Tag as GameEvent : null;
+
+        private void RefreshEvents(GameEvent? select)
+        {
+            lvwEvents.BeginUpdate();
+            lvwEvents.Items.Clear();
+            foreach (GameEvent gameEvent in dataStore.Events.Values.OrderBy(e => e.Classification).ThenBy(e => e.Name))
+            {
+                string when = (gameEvent.EndOfYear, gameEvent.Journey) switch
+                {
+                    (true, true) => "Both",
+                    (true, false) => "Year",
+                    _ => "Journey"
+                };
+                ListViewItem item = new([gameEvent.Name, gameEvent.Classification.ToString(), when]) { Tag = gameEvent, ToolTipText = gameEvent.Description };
+                lvwEvents.Items.Add(item);
+                item.Selected = gameEvent == select;
+            }
+            lvwEvents.EndUpdate();
+        }
+
+        private void EditSelectedEvent()
+        {
+            if (SelectedEvent is not GameEvent gameEvent)
+            {
+                return;
+            }
+
+            using EditEvent form = new(gameEvent, dataStore);
+            if (form.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            SaveBaseData(dataStore.SaveEvents);
+            RefreshEvents(gameEvent);
+        }
+
+        private void AddEvent()
+        {
+            GameEvent gameEvent = new()
+            {
+                Id = dataStore.Events.Count == 0 ? 1 : dataStore.Events.Keys.Max() + 1,
+                Name = "New event",
+                Options = [new EventOption()]
+            };
+
+            using EditEvent form = new(gameEvent, dataStore);
+            if (form.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            dataStore.Events.Add(gameEvent.Id, gameEvent);
+            SaveBaseData(dataStore.SaveEvents);
+            RefreshEvents(gameEvent);
+        }
+
+        private void RemoveEvent()
+        {
+            if (SelectedEvent is not GameEvent gameEvent)
+            {
+                return;
+            }
+
+            if (MessageBox.Show(this, $"Remove '{gameEvent.Name}'?", "Remove event", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            dataStore.Events.Remove(gameEvent.Id);
+            SaveBaseData(dataStore.SaveEvents);
+            RefreshEvents(null);
         }
 
         private void LbxScenarios_DoubleClick(object? sender, EventArgs e)

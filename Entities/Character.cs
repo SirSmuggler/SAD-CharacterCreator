@@ -26,22 +26,7 @@ namespace SAD_Character_Creator
 
             foreach (AttributeValue reward in activity.Reward.AttributeValues)
             {
-                AttributeValue? existing = AttributeValues.FirstOrDefault(a => a.AttributeId == reward.AttributeId);
-                if (existing is null)
-                {
-                    AttributeValues.Add(new AttributeValue { AttributeId = reward.AttributeId, Value = reward.Value, Inclination = reward.Inclination });
-                }
-                else
-                {
-                    existing.Value += reward.Value;
-                    // An opposite inclination cancels the existing one back to neutral
-                    if (reward.Inclination is not null)
-                    {
-                        existing.Inclination = existing.Inclination is null || existing.Inclination == reward.Inclination
-                            ? reward.Inclination
-                            : null;
-                    }
-                }
+                ApplyAttribute(reward.AttributeId, reward.Value, reward.Inclination);
             }
 
             foreach (int traitId in activity.Reward.TraitIds)
@@ -52,5 +37,28 @@ namespace SAD_Character_Creator
                 }
             }
         }
+
+        public void ApplyAttribute(int attributeId, int value, Inclination? inclination)
+        {
+            AttributeValue? existing = AttributeValues.FirstOrDefault(a => a.AttributeId == attributeId);
+            if (existing is null)
+            {
+                AttributeValues.Add(new AttributeValue { AttributeId = attributeId, Value = value, Inclination = inclination });
+            }
+            else
+            {
+                existing.Value += value;
+                // An opposite inclination cancels the existing one back to neutral
+                if (inclination is not null)
+                {
+                    existing.Inclination = existing.Inclination is null || existing.Inclination == inclination
+                        ? inclination
+                        : null;
+                }
+            }
+        }
+
+        public int GetAttribute(int attributeId) =>
+            AttributeValues.FirstOrDefault(a => a.AttributeId == attributeId)?.Value ?? 0;
     }
 }

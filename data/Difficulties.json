@@ -2,16 +2,25 @@
   {
     "id": "Easy",
     "name": "Easy",
-    "treasuryMultiplier": 1.25
+    "treasuryMultiplier": 1.25,
+    "journeyPositiveModifier": 20,
+    "journeyNeutralModifier": 0,
+    "journeyNegativeModifier": -20
   },
   {
     "id": "Normal",
     "name": "Normal",
-    "treasuryMultiplier": 1.0
+    "treasuryMultiplier": 1.0,
+    "journeyPositiveModifier": 0,
+    "journeyNeutralModifier": 0,
+    "journeyNegativeModifier": 0
   },
   {
     "id": "Hard",
     "name": "Hard",
-    "treasuryMultiplier": 0.75
+    "treasuryMultiplier": 0.75,
+    "journeyPositiveModifier": -20,
+    "journeyNeutralModifier": 0,
+    "journeyNegativeModifier": 20
   }
 ]
