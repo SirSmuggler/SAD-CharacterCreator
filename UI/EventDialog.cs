@@ -89,7 +89,7 @@ namespace SAD_Character_Creator
     // A small dialog that forces the user to pick one of the given items
     internal class SelectionDialog<T> : Form where T : class
     {
-        private readonly ListBox list = new() { Dock = DockStyle.Fill, IntegralHeight = false };
+        private readonly ListBox list = new() { Dock = DockStyle.Fill, IntegralHeight = false, FormattingEnabled = true };
 
         public T? SelectedItem => list.SelectedItem as T;
 

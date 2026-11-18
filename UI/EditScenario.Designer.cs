@@ -40,6 +40,12 @@ namespace SAD_Character_Creator
             nudYears = new NumericUpDown();
             lblTreasury = new Label();
             nudTreasury = new NumericUpDown();
+            lblJourneyPositive = new Label();
+            nudJourneyPositive = new NumericUpDown();
+            lblJourneyNeutral = new Label();
+            nudJourneyNeutral = new NumericUpDown();
+            lblJourneyNegative = new Label();
+            nudJourneyNegative = new NumericUpDown();
             lblShopHint = new Label();
             tbxShopHint = new TextBox();
             lblLootIdPrefix = new Label();
@@ -49,6 +55,9 @@ namespace SAD_Character_Creator
             ((System.ComponentModel.ISupportInitialize)nudMembers).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudYears).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudTreasury).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudJourneyPositive).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudJourneyNeutral).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudJourneyNegative).BeginInit();
             SuspendLayout();
             // 
             // lblId
@@ -144,6 +153,51 @@ namespace SAD_Character_Creator
             nudTreasury.TabIndex = 5;
             nudTreasury.ThousandsSeparator = true;
             // 
+            // lblJourneyPositive
+            // 
+            lblJourneyPositive.AutoSize = true;
+            lblJourneyPositive.Location = new Point( 270, 231 );
+            lblJourneyPositive.Name = "lblJourneyPositive";
+            lblJourneyPositive.Text = "Journey positive events";
+            // 
+            // nudJourneyPositive
+            // 
+            nudJourneyPositive.Location = new Point( 442, 228 );
+            nudJourneyPositive.Maximum = new decimal( new int[] { 100, 0, 0, 0 } );
+            nudJourneyPositive.Name = "nudJourneyPositive";
+            nudJourneyPositive.Size = new Size( 80, 23 );
+            nudJourneyPositive.TabIndex = 10;
+            // 
+            // lblJourneyNeutral
+            // 
+            lblJourneyNeutral.AutoSize = true;
+            lblJourneyNeutral.Location = new Point( 270, 260 );
+            lblJourneyNeutral.Name = "lblJourneyNeutral";
+            lblJourneyNeutral.Text = "Journey neutral events";
+            // 
+            // nudJourneyNeutral
+            // 
+            nudJourneyNeutral.Location = new Point( 442, 257 );
+            nudJourneyNeutral.Maximum = new decimal( new int[] { 100, 0, 0, 0 } );
+            nudJourneyNeutral.Name = "nudJourneyNeutral";
+            nudJourneyNeutral.Size = new Size( 80, 23 );
+            nudJourneyNeutral.TabIndex = 11;
+            // 
+            // lblJourneyNegative
+            // 
+            lblJourneyNegative.AutoSize = true;
+            lblJourneyNegative.Location = new Point( 270, 289 );
+            lblJourneyNegative.Name = "lblJourneyNegative";
+            lblJourneyNegative.Text = "Journey negative events";
+            // 
+            // nudJourneyNegative
+            // 
+            nudJourneyNegative.Location = new Point( 442, 286 );
+            nudJourneyNegative.Maximum = new decimal( new int[] { 100, 0, 0, 0 } );
+            nudJourneyNegative.Name = "nudJourneyNegative";
+            nudJourneyNegative.Size = new Size( 80, 23 );
+            nudJourneyNegative.TabIndex = 12;
+            // 
             // lblShopHint
             // 
             lblShopHint.AutoSize = true;
@@ -213,6 +267,12 @@ namespace SAD_Character_Creator
             Controls.Add( nudYears );
             Controls.Add( lblTreasury );
             Controls.Add( nudTreasury );
+            Controls.Add( lblJourneyPositive );
+            Controls.Add( nudJourneyPositive );
+            Controls.Add( lblJourneyNeutral );
+            Controls.Add( nudJourneyNeutral );
+            Controls.Add( lblJourneyNegative );
+            Controls.Add( nudJourneyNegative );
             Controls.Add( lblShopHint );
             Controls.Add( tbxShopHint );
             Controls.Add( lblLootIdPrefix );
@@ -228,6 +288,9 @@ namespace SAD_Character_Creator
             ((System.ComponentModel.ISupportInitialize)nudMembers).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudYears).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudTreasury).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudJourneyPositive).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudJourneyNeutral).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudJourneyNegative).EndInit();
             ResumeLayout( false );
             PerformLayout();
         }
@@ -246,6 +309,12 @@ namespace SAD_Character_Creator
         private NumericUpDown nudYears;
         private Label lblTreasury;
         private NumericUpDown nudTreasury;
+        private Label lblJourneyPositive;
+        private NumericUpDown nudJourneyPositive;
+        private Label lblJourneyNeutral;
+        private NumericUpDown nudJourneyNeutral;
+        private Label lblJourneyNegative;
+        private NumericUpDown nudJourneyNegative;
         private Label lblShopHint;
         private TextBox tbxShopHint;
         private Label lblLootIdPrefix;

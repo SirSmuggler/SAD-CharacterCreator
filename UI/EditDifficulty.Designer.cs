@@ -34,9 +34,18 @@ namespace SAD_Character_Creator
             tbxName = new TextBox();
             lblMultiplier = new Label();
             nudMultiplier = new NumericUpDown();
+            lblPositive = new Label();
+            nudPositive = new NumericUpDown();
+            lblNeutral = new Label();
+            nudNeutral = new NumericUpDown();
+            lblNegative = new Label();
+            nudNegative = new NumericUpDown();
             btnOk = new Button();
             btnCancel = new Button();
             ((System.ComponentModel.ISupportInitialize)nudMultiplier).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudPositive).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudNeutral).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudNegative).BeginInit();
             SuspendLayout();
             // 
             // lblId
@@ -84,22 +93,70 @@ namespace SAD_Character_Creator
             nudMultiplier.Size = new Size( 80, 23 );
             nudMultiplier.TabIndex = 2;
             // 
+            // lblPositive
+            // 
+            lblPositive.AutoSize = true;
+            lblPositive.Location = new Point( 12, 102 );
+            lblPositive.Name = "lblPositive";
+            lblPositive.Text = "Positive events %";
+            // 
+            // nudPositive
+            // 
+            nudPositive.Location = new Point( 130, 99 );
+            nudPositive.Maximum = new decimal( new int[] { 500, 0, 0, 0 } );
+            nudPositive.Minimum = new decimal( new int[] { 100, 0, 0, int.MinValue } );
+            nudPositive.Name = "nudPositive";
+            nudPositive.Size = new Size( 80, 23 );
+            nudPositive.TabIndex = 3;
+            // 
+            // lblNeutral
+            // 
+            lblNeutral.AutoSize = true;
+            lblNeutral.Location = new Point( 12, 131 );
+            lblNeutral.Name = "lblNeutral";
+            lblNeutral.Text = "Neutral events %";
+            // 
+            // nudNeutral
+            // 
+            nudNeutral.Location = new Point( 130, 128 );
+            nudNeutral.Maximum = new decimal( new int[] { 500, 0, 0, 0 } );
+            nudNeutral.Minimum = new decimal( new int[] { 100, 0, 0, int.MinValue } );
+            nudNeutral.Name = "nudNeutral";
+            nudNeutral.Size = new Size( 80, 23 );
+            nudNeutral.TabIndex = 4;
+            // 
+            // lblNegative
+            // 
+            lblNegative.AutoSize = true;
+            lblNegative.Location = new Point( 12, 160 );
+            lblNegative.Name = "lblNegative";
+            lblNegative.Text = "Negative events %";
+            // 
+            // nudNegative
+            // 
+            nudNegative.Location = new Point( 130, 157 );
+            nudNegative.Maximum = new decimal( new int[] { 500, 0, 0, 0 } );
+            nudNegative.Minimum = new decimal( new int[] { 100, 0, 0, int.MinValue } );
+            nudNegative.Name = "nudNegative";
+            nudNegative.Size = new Size( 80, 23 );
+            nudNegative.TabIndex = 5;
+            // 
             // btnOk
             // 
-            btnOk.Location = new Point( 166, 108 );
+            btnOk.Location = new Point( 166, 195 );
             btnOk.Name = "btnOk";
             btnOk.Size = new Size( 75, 27 );
-            btnOk.TabIndex = 3;
+            btnOk.TabIndex = 6;
             btnOk.Text = "OK";
             btnOk.Click += btnOk_Click;
             // 
             // btnCancel
             // 
             btnCancel.DialogResult = DialogResult.Cancel;
-            btnCancel.Location = new Point( 247, 108 );
+            btnCancel.Location = new Point( 247, 195 );
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size( 75, 27 );
-            btnCancel.TabIndex = 4;
+            btnCancel.TabIndex = 7;
             btnCancel.Text = "Cancel";
             // 
             // EditDifficulty
@@ -108,13 +165,19 @@ namespace SAD_Character_Creator
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnCancel;
-            ClientSize = new Size( 334, 147 );
+            ClientSize = new Size( 334, 234 );
             Controls.Add( lblId );
             Controls.Add( tbxId );
             Controls.Add( lblName );
             Controls.Add( tbxName );
             Controls.Add( lblMultiplier );
             Controls.Add( nudMultiplier );
+            Controls.Add( lblPositive );
+            Controls.Add( nudPositive );
+            Controls.Add( lblNeutral );
+            Controls.Add( nudNeutral );
+            Controls.Add( lblNegative );
+            Controls.Add( nudNegative );
             Controls.Add( btnOk );
             Controls.Add( btnCancel );
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -124,6 +187,9 @@ namespace SAD_Character_Creator
             StartPosition = FormStartPosition.CenterParent;
             Text = "Edit difficulty";
             ((System.ComponentModel.ISupportInitialize)nudMultiplier).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudPositive).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudNeutral).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudNegative).EndInit();
             ResumeLayout( false );
             PerformLayout();
         }
@@ -136,6 +202,12 @@ namespace SAD_Character_Creator
         private TextBox tbxName;
         private Label lblMultiplier;
         private NumericUpDown nudMultiplier;
+        private Label lblPositive;
+        private NumericUpDown nudPositive;
+        private Label lblNeutral;
+        private NumericUpDown nudNeutral;
+        private Label lblNegative;
+        private NumericUpDown nudNegative;
         private Button btnOk;
         private Button btnCancel;
     }

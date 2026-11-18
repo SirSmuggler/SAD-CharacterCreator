@@ -23,6 +23,9 @@ namespace SAD_Character_Creator
             nudTreasury.Value = Math.Clamp(scenario.DefaultTreasury, (int)nudTreasury.Minimum, (int)nudTreasury.Maximum);
             tbxShopHint.Text = scenario.ShopHint;
             tbxLootIdPrefix.Text = scenario.LootIdPrefix;
+            nudJourneyPositive.Value = Math.Clamp(scenario.JourneyPositiveEvents, (int)nudJourneyPositive.Minimum, (int)nudJourneyPositive.Maximum);
+            nudJourneyNeutral.Value = Math.Clamp(scenario.JourneyNeutralEvents, (int)nudJourneyNeutral.Minimum, (int)nudJourneyNeutral.Maximum);
+            nudJourneyNegative.Value = Math.Clamp(scenario.JourneyNegativeEvents, (int)nudJourneyNegative.Minimum, (int)nudJourneyNegative.Maximum);
         }
 
         private void btnOk_Click(object? sender, EventArgs e)
@@ -60,6 +63,9 @@ namespace SAD_Character_Creator
             scenario.DefaultTreasury = (int)nudTreasury.Value;
             scenario.ShopHint = tbxShopHint.Text;
             scenario.LootIdPrefix = tbxLootIdPrefix.Text.Trim();
+            scenario.JourneyPositiveEvents = (int)nudJourneyPositive.Value;
+            scenario.JourneyNeutralEvents = (int)nudJourneyNeutral.Value;
+            scenario.JourneyNegativeEvents = (int)nudJourneyNegative.Value;
 
             DialogResult = DialogResult.OK;
             Close();

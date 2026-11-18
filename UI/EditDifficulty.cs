@@ -18,6 +18,12 @@ namespace SAD_Character_Creator
             tbxId.Text = difficulty.Id;
             tbxName.Text = difficulty.Name;
             nudMultiplier.Value = Math.Clamp(difficulty.TreasuryMultiplier, nudMultiplier.Minimum, nudMultiplier.Maximum);
+            nudPositive.Value = Math.Clamp(difficulty.JourneyPositiveModifier, nudPositive.Minimum, nudPositive.Maximum);
+            nudNeutral.Value = Math.Clamp(difficulty.JourneyNeutralModifier, nudNeutral.Minimum, nudNeutral.Maximum);
+            nudNegative.Value = Math.Clamp(difficulty.JourneyNegativeModifier, nudNegative.Minimum, nudNegative.Maximum);
+            new ToolTip().SetToolTip(nudPositive, "Percent adjustment to the scenario's number of positive journey events.");
+            new ToolTip().SetToolTip(nudNeutral, "Percent adjustment to the scenario's number of neutral journey events.");
+            new ToolTip().SetToolTip(nudNegative, "Percent adjustment to the scenario's number of negative journey events.");
         }
 
         private void btnOk_Click(object? sender, EventArgs e)
@@ -44,6 +50,9 @@ namespace SAD_Character_Creator
             difficulty.Id = id;
             difficulty.Name = tbxName.Text.Trim();
             difficulty.TreasuryMultiplier = nudMultiplier.Value;
+            difficulty.JourneyPositiveModifier = (int)nudPositive.Value;
+            difficulty.JourneyNeutralModifier = (int)nudNeutral.Value;
+            difficulty.JourneyNegativeModifier = (int)nudNegative.Value;
 
             DialogResult = DialogResult.OK;
             Close();
