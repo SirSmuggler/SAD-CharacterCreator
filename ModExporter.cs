@@ -191,6 +191,11 @@ namespace SAD_Character_Creator
             List<string> traits = character.Traits.Select(t => $"{LuaString(TraitId(t))},").ToList();
             block = ReplaceTable(block, "Traits", traits);
 
+            List<string> foods = character.FavoriteFoodIds.Distinct().Select(f => $"{LuaString(f)},").ToList();
+            block = foods.Count > 0
+                ? ReplaceTable(block, "FavoriteFood", foods)
+                : Regex.Replace(block, "(?ms)^\\tFavoriteFood = \\{.*?^\\t\\},\\n", "");
+
             return block;
         }
 

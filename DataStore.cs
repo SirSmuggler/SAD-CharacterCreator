@@ -33,6 +33,7 @@ namespace SAD_Character_Creator
         public Dictionary<string, Scenario> Scenarios { get; private set; } = [];
         public Dictionary<string, Difficulty> Difficulties { get; private set; } = [];
         public Dictionary<int, GameEvent> Events { get; private set; } = [];
+        public Dictionary<string, Food> Foods { get; private set; } = [];
 
         public DataStore(string? dataDirectory = null)
         {
@@ -48,6 +49,7 @@ namespace SAD_Character_Creator
             Scenarios = LoadById<Scenario, string>("Scenarios.json", s => s.Id);
             Difficulties = LoadById<Difficulty, string>("Difficulties.json", d => d.Id);
             Events = LoadById<GameEvent>("Events.json", e => e.Id);
+            Foods = LoadById<Food, string>("Foods.json", f => f.Id);
             Validate();
         }
 
@@ -249,6 +251,11 @@ namespace SAD_Character_Creator
                         throw new InvalidDataException($"Event {gameEvent.Id} references unknown Trait id {t}.");
                     if (!string.IsNullOrEmpty(equipmentId) && !Equipment.ContainsKey(equipmentId))
                         throw new InvalidDataException($"Event {gameEvent.Id} references unknown Equipment id '{equipmentId}'.");
+                }
+                foreach (string foodId in gameEvent.Options.SelectMany(o => o.Effects).Select(f => f.FoodId).OfType<string>())
+                {
+                    if (foodId.Length > 0 && foodId != EventEffect.UserSelectsFood && foodId != EventEffect.RandomFood && !Foods.ContainsKey(foodId))
+                        throw new InvalidDataException($"Event {gameEvent.Id} references unknown Food id '{foodId}'.");
                 }
             }
         }

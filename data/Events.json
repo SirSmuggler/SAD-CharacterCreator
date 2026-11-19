@@ -9,14 +9,29 @@
     "journey": true,
     "scenarioIds": [],
     "difficultyIds": [],
-    "target": { "type": "Team", "count": 1 },
+    "target": {
+      "type": "Team",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
     "conditions": [],
     "options": [
       {
         "label": "OK",
         "cost": 0,
         "effects": [
-          { "type": "Credits", "value": 1000 }
+          {
+            "type": "Credits",
+            "value": 1000,
+            "attributeId": null,
+            "inclination": null,
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": null,
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          }
         ]
       }
     ]
@@ -24,21 +39,36 @@
   {
     "id": 2,
     "name": "Vivid nightmare",
-    "description": "<Character> wakes up in a cold sweat after a vivid nightmare about the mission. What specific aspect does <Character> fear the most?",
+    "description": "\u003CCharacter\u003E wakes up in a cold sweat after a vivid nightmare about the mission. What specific aspect does \u003CCharacter\u003E fear the most?",
     "classification": "Negative",
     "repeatable": true,
     "endOfYear": true,
     "journey": true,
     "scenarioIds": [],
     "difficultyIds": [],
-    "target": { "type": "RandomMembers", "count": 1 },
+    "target": {
+      "type": "RandomMembers",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
     "conditions": [],
     "options": [
       {
         "label": "OK",
         "cost": 0,
         "effects": [
-          { "type": "SetInclination", "inclination": "Indifferent" }
+          {
+            "type": "SetInclination",
+            "value": 0,
+            "attributeId": null,
+            "inclination": "Indifferent",
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": null,
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          }
         ]
       }
     ]
@@ -53,15 +83,40 @@
     "journey": true,
     "scenarioIds": [],
     "difficultyIds": [],
-    "target": { "type": "Team", "count": 1 },
+    "target": {
+      "type": "Team",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
     "conditions": [],
     "options": [
       {
         "label": "Rent the timeslot",
         "cost": 1000,
         "effects": [
-          { "type": "SelectMember" },
-          { "type": "Attribute", "value": 1 }
+          {
+            "type": "SelectMember",
+            "value": 0,
+            "attributeId": null,
+            "inclination": null,
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": null,
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          },
+          {
+            "type": "Attribute",
+            "value": 1,
+            "attributeId": null,
+            "inclination": null,
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": null,
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          }
         ]
       },
       {
@@ -81,18 +136,132 @@
     "journey": true,
     "scenarioIds": [],
     "difficultyIds": [],
-    "target": { "type": "Team", "count": 1 },
+    "target": {
+      "type": "Team",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
     "conditions": [],
     "options": [
       {
         "label": "Browse the goods",
         "cost": 0,
         "effects": [
-          { "type": "BlackMarket", "markupPercent": 5, "itemsPerCategory": 2 }
+          {
+            "type": "BlackMarket",
+            "value": 0,
+            "attributeId": null,
+            "inclination": null,
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": null,
+            "markupPercent": 5,
+            "itemsPerCategory": 2
+          }
         ]
       },
       {
         "label": "Walk away",
+        "cost": 0,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "New cusine",
+    "description": "\u003CCharacter\u003E has realy taken to this orange colored pie the local bakery self each fall for some reason.",
+    "classification": "Neutral",
+    "repeatable": false,
+    "endOfYear": true,
+    "journey": false,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": {
+      "type": "RandomMembers",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
+    "conditions": [],
+    "options": [
+      {
+        "label": "OK",
+        "cost": 0,
+        "effects": [
+          {
+            "type": "AddFavoriteFood",
+            "value": 0,
+            "attributeId": null,
+            "inclination": null,
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": "PiePumpkin",
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "A new favorite",
+    "description": "\u003CCharacter\u003E seems to have found a new culinary love.",
+    "classification": "Positive",
+    "repeatable": true,
+    "endOfYear": true,
+    "journey": true,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": {
+      "type": "RandomMembers",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
+    "conditions": [],
+    "options": [
+      {
+        "label": "OK",
+        "cost": 0,
+        "effects": [
+          {
+            "type": "AddFavoriteFood",
+            "value": 0,
+            "attributeId": null,
+            "inclination": null,
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": "*Random",
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Time flys",
+    "description": "Have you ever noticed how litle things change despite time flying by at semingly ludicrus speeds?",
+    "classification": "Neutral",
+    "repeatable": true,
+    "endOfYear": true,
+    "journey": true,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": {
+      "type": "Team",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
+    "conditions": [],
+    "options": [
+      {
+        "label": "OK",
         "cost": 0,
         "effects": []
       }

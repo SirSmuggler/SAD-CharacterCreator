@@ -17,6 +17,7 @@ namespace SAD_Character_Creator
         public List<int> CompletedActivityIds { get; set; } = new();
         public List<AttributeValue> AttributeValues { get; set; } = new();
         public List<Trait> Traits { get; set; } = new();
+        public List<string> FavoriteFoodIds { get; set; } = new();
 
         // Records the Activity as completed and adds its attribute and trait rewards.
         // Cash is left to the caller since it may go to the character or to a team treasury.

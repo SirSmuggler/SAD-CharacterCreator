@@ -6,7 +6,6 @@ Character:
     - headline
     - height, weight and ideal weight
   - Slightly more complicated:
-    - SkillInclinations
     - Favorite food and relaxation items/activities
   - Rough:
     - portrait, big and small (easy enough to let the user provide images, but need to figure out how to packege images into mod)
@@ -15,17 +14,13 @@ Character:
     - Character model and animations.
 
 Equipment shop:
-- Add more of the items from game, mainly clothing.
-- Updated equipment names to match the names they actually have in game.
+- Add more of the items from game.
 - Better descriptions and/or actual data fields for things like clothing. Temperature modifiers and protection values f.ex.
 
 Team creation process:
 - Easier overview of team members and their stats.
-- Generally more fun to use:
-  - Random events each year?
-  - include skillinclinations and favorite food/relaxation items in team creation process.
-- Select scenario and difficulty. (implemnted)
-  - Add the 4 built in scenarios to the json file.
+- Add more events.
+  - favorite food/relaxation items as event rewards.
 - Journey phase after prep. Could be more driven by random events.
 
 Thoughts:

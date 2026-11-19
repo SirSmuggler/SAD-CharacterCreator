@@ -1,0 +1,22 @@
+[
+  {
+    "id": "SoupVegetable",
+    "name": "Vegetable Soup",
+    "description": "A warm soup made from vegetables."
+  },
+  {
+    "id": "StewVegetable",
+    "name": "Vegetable Stew",
+    "description": "A thick, hearty stew of vegetables."
+  },
+  {
+    "id": "PiePumpkin",
+    "name": "Pumpkin Pie",
+    "description": "A sweet pie with pumpkin filling."
+  },
+  {
+    "id": "PieMeat",
+    "name": "Meat Pie",
+    "description": "A savory pie filled with meat."
+  }
+]

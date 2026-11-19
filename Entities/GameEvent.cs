@@ -46,6 +46,7 @@ namespace SAD_Character_Creator
         GainEquipment,
         LoseEquipment,
         BlackMarket,
+        AddFavoriteFood,
         // The user picks one of the current targets, following effects only apply to that member
         SelectMember
     }
@@ -110,6 +111,11 @@ namespace SAD_Character_Creator
         public Inclination? Inclination { get; set; }
         public int? TraitId { get; set; }
         public string? EquipmentId { get; set; }
+        // AddFavoriteFood: a food id, or UserSelectsFood / RandomFood
+        public string? FoodId { get; set; }
+
+        public const string UserSelectsFood = "*UserSelects";
+        public const string RandomFood = "*Random";
         // BlackMarket: price increase in percent
         public int MarkupPercent { get; set; }
         // BlackMarket: number of random items offered per category

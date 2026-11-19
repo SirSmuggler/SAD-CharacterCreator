@@ -5,6 +5,7 @@ namespace SAD_Character_Creator
     {
         Character SelectMember(GameEvent gameEvent, IReadOnlyList<Character> candidates);
         int SelectAttribute(GameEvent gameEvent, Character member, EventEffect effect);
+        Food? SelectFood(GameEvent gameEvent, Character member, IReadOnlyList<Food> foods);
         void OpenBlackMarket(GameEvent gameEvent, IReadOnlyList<Equipment> items, int markupPercent);
     }
 
@@ -298,6 +299,29 @@ namespace SAD_Character_Creator
                             .SelectMany(g => g.OrderBy(_ => random.Next()).Take(effect.ItemsPerCategory))
                             .ToList();
                         interaction.OpenBlackMarket(gameEvent, items, effect.MarkupPercent);
+                        break;
+
+                    case EventEffectType.AddFavoriteFood:
+                        if (string.IsNullOrEmpty(effect.FoodId))
+                            break;
+                        foreach (Character member in current)
+                        {
+                            List<Food> available = dataStore.Foods.Values
+                                .Where(f => !member.FavoriteFoodIds.Contains(f.Id))
+                                .OrderBy(f => f.Name)
+                                .ToList();
+                            Food? food = effect.FoodId switch
+                            {
+                                EventEffect.RandomFood => available.Count > 0 ? available[random.Next(available.Count)] : null,
+                                EventEffect.UserSelectsFood => available.Count > 0 ? interaction.SelectFood(gameEvent, member, available) : null,
+                                _ => available.FirstOrDefault(f => f.Id == effect.FoodId)
+                            };
+                            if (food is not null)
+                            {
+                                member.FavoriteFoodIds.Add(food.Id);
+                                log.Add($"{member.Name} now has {food.Name} as a favorite food.");
+                            }
+                        }
                         break;
 
                     case EventEffectType.SelectMember:

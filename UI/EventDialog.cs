@@ -186,6 +186,13 @@ namespace SAD_Character_Creator
             return (dialog.SelectedItem ?? attributes[0]).Id;
         }
 
+        public Food? SelectFood(GameEvent gameEvent, Character member, IReadOnlyList<Food> foods)
+        {
+            using SelectionDialog<Food> dialog = new(gameEvent.Name, $"Select a new favorite food for {member.Name}.", foods.ToList(), f => f.Name);
+            dialog.ShowDialog(owner);
+            return dialog.SelectedItem ?? foods[0];
+        }
+
         private static string FormatInclination(Character member, int attributeId)
         {
             Inclination? inclination = member.AttributeValues.FirstOrDefault(v => v.AttributeId == attributeId)?.Inclination;
