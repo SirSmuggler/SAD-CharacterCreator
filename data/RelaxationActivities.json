@@ -1,17 +1,23 @@
 [
-  {
-    "id": "PleasureWalk",
-    "name": "Pleasure Walk",
-    "description": "A calm walk to clear the mind."
-  },
-  {
-    "id": "Smoking",
-    "name": "Smoking",
-    "description": "Taking a break for a smoke."
-  },
-  {
-    "id": "SnowFight",
-    "name": "Snowball Fight",
-    "description": "A playful snowball fight."
-  }
+  {"id":"AppreciatingDecoration","name":"Appreciating Decoration","description":"Enjoying the details of a pleasant decoration."},
+  {"id":"BenchPressing","name":"Bench Pressing","description":"Lifting weights on a bench to exercise and unwind."},
+  {"id":"Drinking","name":"Drinking","description":"Enjoying a drink during a relaxing break."},
+  {"id":"DrinkingBeverage","name":"Drinking a Beverage","description":"Sipping a refreshing beverage at a leisurely pace."},
+  {"id":"PlayingArcadeGame","name":"Playing an Arcade Game","description":"Having fun with a quick arcade game."},
+  {"id":"PlayingDarts","name":"Playing Darts","description":"Throwing darts for a friendly game."},
+  {"id":"PlayingMusic","name":"Playing Music","description":"Making music to relax and express creativity."},
+  {"id":"PlayingVRSet","name":"Playing with a VR Set","description":"Exploring a virtual world for entertainment."},
+  {"id":"PlayingWithAnimal","name":"Playing with an Animal","description":"Spending playful time with an animal."},
+  {"id":"PleasureWalk","name":"Pleasure Walk","description":"A calm walk to clear the mind."},
+  {"id":"Praying","name":"Praying","description":"Taking a quiet moment for prayer and reflection."},
+  {"id":"PunchingPole","name":"Punching a Pole","description":"Practicing punches on a training pole."},
+  {"id":"Reading","name":"Reading","description":"Relaxing with a book or a favorite story."},
+  {"id":"Sitting","name":"Sitting","description":"Taking a peaceful break while sitting."},
+  {"id":"SittingArmchair","name":"Sitting in an Armchair","description":"Resting comfortably in an armchair."},
+  {"id":"Smoking","name":"Smoking","description":"Taking a break for a smoke."},
+  {"id":"SnowFight","name":"Snowball Fight","description":"A playful snowball fight."},
+  {"id":"SnowmanMaking","name":"Making a Snowman","description":"Building a snowman for some winter fun."},
+  {"id":"TargetPractice","name":"Target Practice","description":"Practicing aim by focusing on a target."},
+  {"id":"VisitAnimal","name":"Visiting an Animal","description":"Visiting an animal and enjoying its company."},
+  {"id":"WriteShortStory","name":"Writing a Short Story","description":"Writing a short story to explore creative ideas."}
 ]

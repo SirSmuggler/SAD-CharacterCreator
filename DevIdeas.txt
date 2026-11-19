@@ -5,23 +5,26 @@ Character:
     - nickname
     - headline
     - height, weight and ideal weight
-  - Slightly more complicated:
-    - Favorite food and relaxation items/activities
   - Rough:
+    - Relations, siblings, children, spouses. It comes with a value for how much the character likes the other character as well. Could, be worked into events/activities.
     - portrait, big and small (easy enough to let the user provide images, but need to figure out how to packege images into mod)
-    - Relations, siblings, children, spouses.
   - Completely out of scope (for now):
     - Character model and animations.
 
 Equipment shop:
-- Add more of the items from game.
-- Better descriptions and/or actual data fields for things like clothing. Temperature modifiers and protection values f.ex.
+- How should BlackMarket work? Now it adds a markup to items, but does that make any sense? Should it instead be cheaper then the normal shop?
 
 Team creation process:
 - Easier overview of team members and their stats.
-- Add more events.
-  - favorite food/relaxation items as event rewards.
-- Journey phase after prep. Could be more driven by random events.
 
 Thoughts:
 Many of the simple items in character data could easily be added and they ARE in the game, but it kind of feels like I just creating boring busy work for the user if they are forced to fill it all in for every new character.
+
+
+Monkey work:
+- Add more of the items from game.
+- Better descriptions and/or actual data fields for things like clothing. Temperature modifiers and protection values f.ex.
+
+Crative work:
+- Add more events.
+- Add more activities.

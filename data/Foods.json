@@ -18,5 +18,75 @@
     "id": "PieMeat",
     "name": "Meat Pie",
     "description": "A savory pie filled with meat."
+  },
+  {
+    "id": "Bread",
+    "name": "Bread",
+    "description": "A simple loaf of baked bread."
+  },
+  {
+    "id": "Cake",
+    "name": "Fruitcake",
+    "description": "A sweet cake filled with fruit."
+  },
+  {
+    "id": "ChefsSteak",
+    "name": "Chef's steak",
+    "description": "A hearty serving of cooked steak."
+  },
+  {
+    "id": "FruitsFlambe",
+    "name": "Fruits flambe",
+    "description": "A warm fruit dessert finished with a brief flame."
+  },
+  {
+    "id": "HaySausage",
+    "name": "Hay sausages",
+    "description": "A savory dish of hay sausages."
+  },
+  {
+    "id": "HoneyBites",
+    "name": "Sweet meat bites",
+    "description": "Small bites of meat with a sweet coating."
+  },
+  {
+    "id": "Kimchi",
+    "name": "Kimchi",
+    "description": "A tangy dish of fermented vegetables."
+  },
+  {
+    "id": "MushroomCroquettes",
+    "name": "Mushroom croquettes",
+    "description": "Crisp croquettes with a savory mushroom filling."
+  },
+  {
+    "id": "PizzaVegetable",
+    "name": "Veggie pizza",
+    "description": "A baked pizza topped with vegetables."
+  },
+  {
+    "id": "Porridge",
+    "name": "Grain porridge",
+    "description": "A warm, thick porridge made from grains."
+  },
+  {
+    "id": "Rattatouilles",
+    "name": "Rattatouilles",
+    "description": "A rustic dish of gently cooked vegetables."
+  },
+  {
+    "id": "SoupMeat",
+    "name": "Meat soup",
+    "description": "A warm soup made with meat."
+  },
+  {
+    "id": "SpaghettiInsect",
+    "name": "Monster spaghetti",
+    "description": "A hearty spaghetti dish with insects."
+  },
+  {
+    "id": "StewMeat",
+    "name": "Meat stew",
+    "description": "A thick, hearty stew made with meat."
   }
 ]
