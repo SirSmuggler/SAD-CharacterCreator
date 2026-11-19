@@ -481,3 +481,4 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 /scenario and difficulty.txt
+/SAD CC.zip
