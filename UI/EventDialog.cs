@@ -193,6 +193,13 @@ namespace SAD_Character_Creator
             return dialog.SelectedItem ?? foods[0];
         }
 
+        public RelaxationActivity? SelectRelaxation(GameEvent gameEvent, Character member, IReadOnlyList<RelaxationActivity> activities)
+        {
+            using SelectionDialog<RelaxationActivity> dialog = new(gameEvent.Name, $"Select a new favorite relaxation for {member.Name}.", activities.ToList(), r => r.Name);
+            dialog.ShowDialog(owner);
+            return dialog.SelectedItem ?? activities[0];
+        }
+
         private static string FormatInclination(Character member, int attributeId)
         {
             Inclination? inclination = member.AttributeValues.FirstOrDefault(v => v.AttributeId == attributeId)?.Inclination;

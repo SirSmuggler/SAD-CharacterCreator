@@ -6,6 +6,7 @@ namespace SAD_Character_Creator
         Character SelectMember(GameEvent gameEvent, IReadOnlyList<Character> candidates);
         int SelectAttribute(GameEvent gameEvent, Character member, EventEffect effect);
         Food? SelectFood(GameEvent gameEvent, Character member, IReadOnlyList<Food> foods);
+        RelaxationActivity? SelectRelaxation(GameEvent gameEvent, Character member, IReadOnlyList<RelaxationActivity> activities);
         void OpenBlackMarket(GameEvent gameEvent, IReadOnlyList<Equipment> items, int markupPercent);
     }
 
@@ -320,6 +321,29 @@ namespace SAD_Character_Creator
                             {
                                 member.FavoriteFoodIds.Add(food.Id);
                                 log.Add($"{member.Name} now has {food.Name} as a favorite food.");
+                            }
+                        }
+                        break;
+
+                    case EventEffectType.AddFavoriteRelaxation:
+                        if (string.IsNullOrEmpty(effect.RelaxationId))
+                            break;
+                        foreach (Character member in current)
+                        {
+                            List<RelaxationActivity> available = dataStore.RelaxationActivities.Values
+                                .Where(r => !member.FavoriteRelaxationIds.Contains(r.Id))
+                                .OrderBy(r => r.Name)
+                                .ToList();
+                            RelaxationActivity? relaxation = effect.RelaxationId switch
+                            {
+                                EventEffect.RandomRelaxation => available.Count > 0 ? available[random.Next(available.Count)] : null,
+                                EventEffect.UserSelectsRelaxation => available.Count > 0 ? interaction.SelectRelaxation(gameEvent, member, available) : null,
+                                _ => available.FirstOrDefault(r => r.Id == effect.RelaxationId)
+                            };
+                            if (relaxation is not null)
+                            {
+                                member.FavoriteRelaxationIds.Add(relaxation.Id);
+                                log.Add($"{member.Name} now has {relaxation.Name} as a favorite relaxation.");
                             }
                         }
                         break;

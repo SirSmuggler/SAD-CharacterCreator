@@ -29,6 +29,7 @@
             "traitId": null,
             "equipmentId": null,
             "foodId": null,
+            "relaxationId": null,
             "markupPercent": 0,
             "itemsPerCategory": 2
           }
@@ -66,6 +67,7 @@
             "traitId": null,
             "equipmentId": null,
             "foodId": null,
+            "relaxationId": null,
             "markupPercent": 0,
             "itemsPerCategory": 2
           }
@@ -103,6 +105,7 @@
             "traitId": null,
             "equipmentId": null,
             "foodId": null,
+            "relaxationId": null,
             "markupPercent": 0,
             "itemsPerCategory": 2
           },
@@ -114,6 +117,7 @@
             "traitId": null,
             "equipmentId": null,
             "foodId": null,
+            "relaxationId": null,
             "markupPercent": 0,
             "itemsPerCategory": 2
           }
@@ -156,6 +160,7 @@
             "traitId": null,
             "equipmentId": null,
             "foodId": null,
+            "relaxationId": null,
             "markupPercent": 5,
             "itemsPerCategory": 2
           }
@@ -198,6 +203,7 @@
             "traitId": null,
             "equipmentId": null,
             "foodId": "PiePumpkin",
+            "relaxationId": null,
             "markupPercent": 0,
             "itemsPerCategory": 2
           }
@@ -235,6 +241,7 @@
             "traitId": null,
             "equipmentId": null,
             "foodId": "*Random",
+            "relaxationId": null,
             "markupPercent": 0,
             "itemsPerCategory": 2
           }
@@ -264,6 +271,69 @@
         "label": "OK",
         "cost": 0,
         "effects": []
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "The taxman",
+    "description": "Seems your book keeping is not what it should be, atleast acording to the local taxoffice. Time to pay up.",
+    "classification": "Negative",
+    "repeatable": true,
+    "endOfYear": true,
+    "journey": false,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": {
+      "type": "Team",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
+    "conditions": [],
+    "options": [
+      {
+        "label": "OK",
+        "cost": 500,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "A bad habbit",
+    "description": "Some times the stress realy gets to \u003CCharacter\u003E, the glowing mouthsticks seem to help though...",
+    "classification": "Negative",
+    "repeatable": false,
+    "endOfYear": true,
+    "journey": true,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": {
+      "type": "RandomMembers",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
+    "conditions": [],
+    "options": [
+      {
+        "label": "OK",
+        "cost": 0,
+        "effects": [
+          {
+            "type": "AddFavoriteRelaxation",
+            "value": 0,
+            "attributeId": null,
+            "inclination": null,
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": null,
+            "relaxationId": "Smoking",
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          }
+        ]
       }
     ]
   }

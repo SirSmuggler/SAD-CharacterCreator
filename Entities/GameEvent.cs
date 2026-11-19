@@ -47,6 +47,7 @@ namespace SAD_Character_Creator
         LoseEquipment,
         BlackMarket,
         AddFavoriteFood,
+        AddFavoriteRelaxation,
         // The user picks one of the current targets, following effects only apply to that member
         SelectMember
     }
@@ -116,6 +117,12 @@ namespace SAD_Character_Creator
 
         public const string UserSelectsFood = "*UserSelects";
         public const string RandomFood = "*Random";
+
+        // AddFavoriteRelaxation: a relaxation activity id, or UserSelectsRelaxation / RandomRelaxation
+        public string? RelaxationId { get; set; }
+
+        public const string UserSelectsRelaxation = "*UserSelects";
+        public const string RandomRelaxation = "*Random";
         // BlackMarket: price increase in percent
         public int MarkupPercent { get; set; }
         // BlackMarket: number of random items offered per category

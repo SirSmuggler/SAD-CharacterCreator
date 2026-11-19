@@ -16,6 +16,7 @@ namespace SAD_Character_Creator
         private readonly List<Choice> traitChoices;
         private readonly List<Choice> equipmentChoices;
         private readonly List<Choice> foodChoices;
+        private readonly List<Choice> relaxationChoices;
 
         private readonly TextBox tbxName = new() { Dock = DockStyle.Fill };
         private readonly TextBox tbxDescription = new() { Dock = DockStyle.Fill, Multiline = true, ScrollBars = ScrollBars.Vertical, Height = 70 };
@@ -47,6 +48,8 @@ namespace SAD_Character_Creator
             equipmentChoices = [new(None, "(none)"), .. dataStore.Equipment.Values.OrderBy(e => e.Name).Select(e => new Choice(e.Id, e.Name))];
             foodChoices = [new(None, "(none)"), new(EventEffect.UserSelectsFood, "(user selects)"), new(EventEffect.RandomFood, "(random)"),
                 .. dataStore.Foods.Values.OrderBy(f => f.Name).Select(f => new Choice(f.Id, f.Name))];
+            relaxationChoices = [new(None, "(none)"), new(EventEffect.UserSelectsRelaxation, "(user selects)"), new(EventEffect.RandomRelaxation, "(random)"),
+                .. dataStore.RelaxationActivities.Values.OrderBy(r => r.Name).Select(r => new Choice(r.Id, r.Name))];
 
             Text = $"Edit event {work.Id}";
             StartPosition = FormStartPosition.CenterParent;
@@ -148,6 +151,7 @@ namespace SAD_Character_Creator
             dgvEffects.Columns.Add(ComboColumn("Trait", "Trait", traitChoices));
             dgvEffects.Columns.Add(ComboColumn("Equipment", "Equipment", equipmentChoices));
             dgvEffects.Columns.Add(ComboColumn("Food", "Food", foodChoices));
+            dgvEffects.Columns.Add(ComboColumn("Relaxation", "Relaxation", relaxationChoices));
             dgvEffects.Columns.Add(IntColumn("Markup", "Markup %"));
             dgvEffects.Columns.Add(IntColumn("Items", "Items/category"));
             dgvEffects.DataError += (_, e) => e.ThrowException = false;
@@ -280,7 +284,7 @@ namespace SAD_Character_Creator
             foreach (EventEffect effect in option.Effects)
             {
                 dgvEffects.Rows.Add(effect.Type.ToString(), effect.Value, Key(effect.AttributeId), effect.Inclination?.ToString() ?? None,
-                    Key(effect.TraitId), effect.EquipmentId ?? None, effect.FoodId ?? None, effect.MarkupPercent, effect.ItemsPerCategory);
+                    Key(effect.TraitId), effect.EquipmentId ?? None, effect.FoodId ?? None, effect.RelaxationId ?? None, effect.MarkupPercent, effect.ItemsPerCategory);
             }
         }
 
@@ -304,6 +308,7 @@ namespace SAD_Character_Creator
                     TraitId = ParseId(r.Cells["Trait"].Value),
                     EquipmentId = r.Cells["Equipment"].Value is string id && id != None ? id : null,
                     FoodId = r.Cells["Food"].Value is string foodId && foodId != None ? foodId : null,
+                    RelaxationId = r.Cells["Relaxation"].Value is string relaxationId && relaxationId != None ? relaxationId : null,
                     MarkupPercent = ParseInt(r.Cells["Markup"].Value),
                     ItemsPerCategory = r.Cells["Items"].Value is null ? 2 : ParseInt(r.Cells["Items"].Value)
                 })

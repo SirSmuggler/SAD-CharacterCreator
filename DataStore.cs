@@ -34,6 +34,7 @@ namespace SAD_Character_Creator
         public Dictionary<string, Difficulty> Difficulties { get; private set; } = [];
         public Dictionary<int, GameEvent> Events { get; private set; } = [];
         public Dictionary<string, Food> Foods { get; private set; } = [];
+        public Dictionary<string, RelaxationActivity> RelaxationActivities { get; private set; } = [];
 
         public DataStore(string? dataDirectory = null)
         {
@@ -50,6 +51,7 @@ namespace SAD_Character_Creator
             Difficulties = LoadById<Difficulty, string>("Difficulties.json", d => d.Id);
             Events = LoadById<GameEvent>("Events.json", e => e.Id);
             Foods = LoadById<Food, string>("Foods.json", f => f.Id);
+            RelaxationActivities = LoadById<RelaxationActivity, string>("RelaxationActivities.json", r => r.Id);
             Validate();
         }
 
@@ -256,6 +258,11 @@ namespace SAD_Character_Creator
                 {
                     if (foodId.Length > 0 && foodId != EventEffect.UserSelectsFood && foodId != EventEffect.RandomFood && !Foods.ContainsKey(foodId))
                         throw new InvalidDataException($"Event {gameEvent.Id} references unknown Food id '{foodId}'.");
+                }
+                foreach (string relaxationId in gameEvent.Options.SelectMany(o => o.Effects).Select(f => f.RelaxationId).OfType<string>())
+                {
+                    if (relaxationId.Length > 0 && relaxationId != EventEffect.UserSelectsRelaxation && relaxationId != EventEffect.RandomRelaxation && !RelaxationActivities.ContainsKey(relaxationId))
+                        throw new InvalidDataException($"Event {gameEvent.Id} references unknown Relaxation activity id '{relaxationId}'.");
                 }
             }
         }

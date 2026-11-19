@@ -196,6 +196,11 @@ namespace SAD_Character_Creator
                 ? ReplaceTable(block, "FavoriteFood", foods)
                 : Regex.Replace(block, "(?ms)^\\tFavoriteFood = \\{.*?^\\t\\},\\n", "");
 
+            List<string> relaxations = character.FavoriteRelaxationIds.Distinct().Select(r => $"{LuaString(r)},").ToList();
+            block = relaxations.Count > 0
+                ? ReplaceTable(block, "FavoriteRelaxation", relaxations)
+                : Regex.Replace(block, "(?ms)^\\tFavoriteRelaxation = \\{.*?^\\t\\},\\n", "");
+
             return block;
         }
 

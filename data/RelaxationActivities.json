@@ -1,0 +1,17 @@
+[
+  {
+    "id": "PleasureWalk",
+    "name": "Pleasure Walk",
+    "description": "A calm walk to clear the mind."
+  },
+  {
+    "id": "Smoking",
+    "name": "Smoking",
+    "description": "Taking a break for a smoke."
+  },
+  {
+    "id": "SnowFight",
+    "name": "Snowball Fight",
+    "description": "A playful snowball fight."
+  }
+]
