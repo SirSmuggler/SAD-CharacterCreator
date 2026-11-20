@@ -10,6 +10,8 @@ namespace SAD_Character_Creator
         public const int MinStartingAge = 16;
         public const int MaxStartingAge = 80;
 
+        // Stable identity used by relations between team members
+        public Guid Id { get; set; } = Guid.NewGuid();
         public string FirstName { get; set; } = "";
         public string LastName { get; set; } = "";
 
@@ -27,6 +29,7 @@ namespace SAD_Character_Creator
         public List<Trait> Traits { get; set; } = new();
         public List<string> FavoriteFoodIds { get; set; } = new();
         public List<string> FavoriteRelaxationIds { get; set; } = new();
+        public List<CharacterRelation> Relations { get; set; } = new();
 
         // Records the Activity as completed and adds its attribute and trait rewards.
         // Cash is left to the caller since it may go to the character or to a team treasury.

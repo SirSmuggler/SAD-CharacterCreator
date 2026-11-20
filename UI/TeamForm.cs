@@ -125,6 +125,13 @@ namespace SAD_Character_Creator
                 members.Add(member);
             }
 
+            // Relations are optional, cancelling leaves the new team without relations
+            if (members.Count > 1)
+            {
+                using RelationsDialog relations = new(members);
+                relations.ShowDialog(this);
+            }
+
             team.Characters = members;
             team.ScenarioId = setup.SelectedScenario?.Id;
             team.DifficultyId = setup.SelectedDifficulty?.Id;

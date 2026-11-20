@@ -37,9 +37,11 @@ namespace SAD_Character_Creator
             HashSet<string> usedIds = [];
             HashSet<string> usedTraitIds = [];
             Dictionary<Gender, int> nextPlaceholder = [];
+            // Ids are created up front so relations can reference members exported later
+            Dictionary<Guid, string> characterIds = team.Characters.ToDictionary(c => c.Id, c => CreateCharacterId(c.FirstName + c.LastName, usedIds));
             foreach (Character character in team.Characters)
             {
-                string id = CreateCharacterId(character.FirstName + character.LastName, usedIds);
+                string id = characterIds[character.Id];
                 foreach (Trait trait in character.Traits)
                 {
                     usedTraitIds.Add(TraitId(trait));
@@ -48,7 +50,7 @@ namespace SAD_Character_Creator
                 List<string> candidates = placeholdersByGender[character.Gender];
                 int index = nextPlaceholder.GetValueOrDefault(character.Gender);
                 nextPlaceholder[character.Gender] = index + 1;
-                result.Append(BuildCharacter(candidates[index % candidates.Count], id, character, attributes)).Append('\n');
+                result.Append(BuildCharacter(candidates[index % candidates.Count], id, character, attributes, characterIds)).Append('\n');
             }
 
             result.Append(BuildLoot(lootId, team, equipment)).Append('\n');
@@ -143,7 +145,7 @@ namespace SAD_Character_Creator
         }
 
         private static string BuildCharacter(string placeholder, string id, Character character,
-            IReadOnlyDictionary<int, Attribute> attributes)
+            IReadOnlyDictionary<int, Attribute> attributes, IReadOnlyDictionary<Guid, string> characterIds)
         {
             string block = placeholder;
 
@@ -182,7 +184,17 @@ namespace SAD_Character_Creator
                 });
 
             block = ReplaceTable(block, "Equipment", []);
-            block = Regex.Replace(block, "(?ms)^\\tRelationships = \\{.*?^\\t\\},\\n", "");
+            List<string> relations = character.Relations
+                .Where(r => characterIds.ContainsKey(r.CharacterId))
+                .Select(r => "PlaceObj('CharacterRelationship', {\n"
+                    + $"\t\t\tCharacter = {LuaString(characterIds[r.CharacterId])},\n"
+                    + $"\t\t\tOpinion = {r.Opinion},\n"
+                    + $"\t\t\tRelationship = {LuaString(r.Relationship)},\n"
+                    + "\t\t}),")
+                .ToList();
+            block = relations.Count > 0
+                ? ReplaceTable(block, "Relationships", relations)
+                : Regex.Replace(block, "(?ms)^\\tRelationships = \\{.*?^\\t\\},\\n", "");
 
             List<string> skills = character.AttributeValues
                 .Where(a => a.Value > 0 && attributes.ContainsKey(a.AttributeId))
