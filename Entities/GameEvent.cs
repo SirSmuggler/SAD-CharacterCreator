@@ -19,6 +19,7 @@ namespace SAD_Character_Creator
         HighestAttribute,
         LowestAttribute,
         HasTrait,
+        HasNegativeTrait,
         Oldest,
         Youngest,
         UserChoice

@@ -37,15 +37,15 @@ namespace SAD_Character_Creator
             HideSelection = false,
             ShowItemToolTips = true,
             Location = new Point(10, 22),
-            Size = new Size(234, 322)
+            Size = new Size(534, 322)
         };
 
         // Events are listed with their classification and availability so the list doubles as an overview
         private void AddEventsTab()
         {
-            lvwEvents.Columns.Add("Name", 110);
-            lvwEvents.Columns.Add("Type", 60);
-            lvwEvents.Columns.Add("When", 60);
+            lvwEvents.Columns.Add("Name", 300);
+            lvwEvents.Columns.Add("Type", 100);
+            lvwEvents.Columns.Add("When", 100);
             lvwEvents.DoubleClick += (_, _) => EditSelectedEvent();
 
             Button btnAdd = new() { Text = "Add", Location = new Point(10, 352), Size = new Size(112, 27) };
@@ -53,7 +53,7 @@ namespace SAD_Character_Creator
             btnAdd.Click += (_, _) => AddEvent();
             btnRemove.Click += (_, _) => RemoveEvent();
 
-            GroupBox group = new() { Text = "Events", Location = new Point(6, 6), Size = new Size(254, 390) };
+            GroupBox group = new() { Text = "Events", Location = new Point(6, 6), Size = new Size(554, 390) };
             group.Controls.AddRange([lvwEvents, btnAdd, btnRemove]);
             TabPage page = new("Events") { UseVisualStyleBackColor = true };
             page.Controls.Add(group);

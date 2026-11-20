@@ -65,7 +65,7 @@ namespace SAD_Character_Creator
             grpActivities.Controls.Add( btnRemoveActivity );
             grpActivities.Location = new Point( 6, 6 );
             grpActivities.Name = "grpActivities";
-            grpActivities.Size = new Size( 254, 390 );
+            grpActivities.Size = new Size( 554, 390 );
             grpActivities.TabIndex = 0;
             grpActivities.TabStop = false;
             grpActivities.Text = "Activities";
@@ -77,7 +77,7 @@ namespace SAD_Character_Creator
             grpEquipment.Controls.Add( btnRemoveEquipment );
             grpEquipment.Location = new Point( 6, 6 );
             grpEquipment.Name = "grpEquipment";
-            grpEquipment.Size = new Size( 254, 390 );
+            grpEquipment.Size = new Size( 554, 390 );
             grpEquipment.TabIndex = 1;
             grpEquipment.TabStop = false;
             grpEquipment.Text = "Equipment";
@@ -96,7 +96,7 @@ namespace SAD_Character_Creator
             lbxActivities.FormattingEnabled = true;
             lbxActivities.Location = new Point( 10, 55 );
             lbxActivities.Name = "lbxActivities";
-            lbxActivities.Size = new Size( 234, 289 );
+            lbxActivities.Size = new Size( 534, 289 );
             lbxActivities.TabIndex = 1;
             // 
             // btnAddActivity
@@ -122,7 +122,7 @@ namespace SAD_Character_Creator
             lbxEquipment.FormattingEnabled = true;
             lbxEquipment.Location = new Point( 10, 55 );
             lbxEquipment.Name = "lbxEquipment";
-            lbxEquipment.Size = new Size( 234, 289 );
+            lbxEquipment.Size = new Size( 534, 289 );
             lbxEquipment.TabIndex = 0;
             // 
             // btnAddEquipment
@@ -150,7 +150,7 @@ namespace SAD_Character_Creator
             grpScenarios.Controls.Add( btnRemoveScenario );
             grpScenarios.Location = new Point( 6, 6 );
             grpScenarios.Name = "grpScenarios";
-            grpScenarios.Size = new Size( 254, 390 );
+            grpScenarios.Size = new Size( 554, 390 );
             grpScenarios.TabIndex = 0;
             grpScenarios.TabStop = false;
             grpScenarios.Text = "Scenarios";
@@ -160,7 +160,7 @@ namespace SAD_Character_Creator
             lbxScenarios.FormattingEnabled = true;
             lbxScenarios.Location = new Point( 10, 55 );
             lbxScenarios.Name = "lbxScenarios";
-            lbxScenarios.Size = new Size( 234, 289 );
+            lbxScenarios.Size = new Size( 534, 289 );
             lbxScenarios.TabIndex = 0;
             // 
             // btnAddScenario
@@ -188,7 +188,7 @@ namespace SAD_Character_Creator
             grpDifficulties.Controls.Add( btnRemoveDifficulty );
             grpDifficulties.Location = new Point( 6, 6 );
             grpDifficulties.Name = "grpDifficulties";
-            grpDifficulties.Size = new Size( 254, 390 );
+            grpDifficulties.Size = new Size( 554, 390 );
             grpDifficulties.TabIndex = 0;
             grpDifficulties.TabStop = false;
             grpDifficulties.Text = "Difficulties";
@@ -198,7 +198,7 @@ namespace SAD_Character_Creator
             lbxDifficulties.FormattingEnabled = true;
             lbxDifficulties.Location = new Point( 10, 55 );
             lbxDifficulties.Name = "lbxDifficulties";
-            lbxDifficulties.Size = new Size( 234, 289 );
+            lbxDifficulties.Size = new Size( 534, 289 );
             lbxDifficulties.TabIndex = 0;
             // 
             // btnAddDifficulty
@@ -252,14 +252,14 @@ namespace SAD_Character_Creator
             tabBaseData.Location = new Point( 12, 12 );
             tabBaseData.Name = "tabBaseData";
             tabBaseData.SelectedIndex = 0;
-            tabBaseData.Size = new Size( 276, 430 );
+            tabBaseData.Size = new Size( 576, 430 );
             tabBaseData.TabIndex = 0;
             // 
             // EditBaseData
             // 
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size( 300, 454 );
+            ClientSize = new Size( 600, 454 );
             Controls.Add( tabBaseData );
             Name = "EditBaseData";
             StartPosition = FormStartPosition.CenterParent;

@@ -56,6 +56,7 @@ namespace SAD_Character_Creator
             MinimizeBox = false;
             ClientSize = new Size(900, 720);
             MinimumSize = new Size(760, 600);
+            WindowState = FormWindowState.Maximized;
 
             BuildLayout();
             // Data bound combo boxes reset their selection when the binding context is created, so values are set on Load

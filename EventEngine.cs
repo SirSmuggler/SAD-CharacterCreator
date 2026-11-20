@@ -120,6 +120,7 @@ namespace SAD_Character_Creator
             return target.Type switch
             {
                 EventTargetType.HasTrait => members.Where(m => m.Traits.Any(t => t.Id == target.TraitId)).ToList(),
+                EventTargetType.HasNegativeTrait => members.Where(m => m.Traits.Any(t => t.IsNegative)).ToList(),
                 EventTargetType.HighestAttribute or EventTargetType.LowestAttribute when target.AttributeId is null => [],
                 _ => members
             };
@@ -139,6 +140,7 @@ namespace SAD_Character_Creator
                     return team.Characters.ToList();
                 case EventTargetType.RandomMembers:
                 case EventTargetType.HasTrait:
+                case EventTargetType.HasNegativeTrait:
                     return Shuffle(candidates).Take(count).ToList();
                 case EventTargetType.HighestAttribute:
                     return Shuffle(candidates).OrderByDescending(m => m.GetAttribute(target.AttributeId!.Value)).Take(count).ToList();
