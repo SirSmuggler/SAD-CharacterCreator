@@ -72,13 +72,23 @@ namespace SAD_Character_Creator
             lvwAttributes.Items.Clear();
             foreach (Attribute attribute in dataStore.Attributes.Values.OrderBy(a => a.Name))
             {
-                var best = team.Characters
+                var ranked = team.Characters
                     .Select(c => (Member: c, Value: c.AttributeValues.FirstOrDefault(v => v.AttributeId == attribute.Id)?.Value ?? 0))
                     .OrderByDescending(x => x.Value)
-                    .FirstOrDefault();
+                    .ToList();
+                var best = ranked.FirstOrDefault();
+                List<string> tied = best.Value > 0 ? ranked.Where(x => x.Value == best.Value).Select(x => x.Member.FullName).ToList() : [];
                 string value = best.Member is null ? "-" : best.Value.ToString();
-                string member = best.Value > 0 ? best.Member?.FullName ?? "" : "";
-                lvwAttributes.Items.Add(new ListViewItem([attribute.Name, value, member]) { ToolTipText = attribute.Description });
+                string member = tied.Count switch
+                {
+                    0 => "",
+                    1 => tied[0],
+                    _ => tied[0] + " *"
+                };
+                string toolTip = tied.Count > 1
+                    ? $"{attribute.Description}{Environment.NewLine}{Environment.NewLine}* Tied: {string.Join(", ", tied)}"
+                    : attribute.Description;
+                lvwAttributes.Items.Add(new ListViewItem([attribute.Name, value, member]) { ToolTipText = toolTip });
             }
             lvwAttributes.EndUpdate();
         }
