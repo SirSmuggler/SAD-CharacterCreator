@@ -13,6 +13,7 @@ namespace SAD_Character_Creator
         private readonly GameEvent work;
         private readonly DataStore dataStore;
         private readonly List<Choice> attributeChoices;
+        private readonly List<Choice> effectAttributeChoices;
         private readonly List<Choice> traitChoices;
         private readonly List<Choice> equipmentChoices;
         private readonly List<Choice> foodChoices;
@@ -44,6 +45,7 @@ namespace SAD_Character_Creator
             work = Clone(gameEvent);
 
             attributeChoices = [new(None, "(none / user selects)"), .. dataStore.Attributes.Values.OrderBy(a => a.Name).Select(a => new Choice(a.Id.ToString(), a.Name))];
+            effectAttributeChoices = [attributeChoices[0], new(EventEffect.RandomAttribute.ToString(), "(random)"), .. attributeChoices.Skip(1)];
             traitChoices = [new(None, "(none)"), .. dataStore.Traits.Values.OrderBy(t => t.Name).Select(t => new Choice(t.Id.ToString(), t.Name))];
             equipmentChoices = [new(None, "(none)"), .. dataStore.Equipment.Values.OrderBy(e => e.Name).Select(e => new Choice(e.Id, e.Name))];
             foodChoices = [new(None, "(none)"), new(EventEffect.UserSelectsFood, "(user selects)"), new(EventEffect.RandomFood, "(random)"),
@@ -147,7 +149,7 @@ namespace SAD_Character_Creator
 
             dgvEffects.Columns.Add(ComboColumn("Type", "Effect", EnumChoices<EventEffectType>()));
             dgvEffects.Columns.Add(IntColumn("Value", "Value"));
-            dgvEffects.Columns.Add(ComboColumn("Attribute", "Attribute", attributeChoices));
+            dgvEffects.Columns.Add(ComboColumn("Attribute", "Attribute", effectAttributeChoices));
             dgvEffects.Columns.Add(ComboColumn("Inclination", "Inclination", [new(None, "(none)"), .. EnumChoices<Inclination>()]));
             dgvEffects.Columns.Add(ComboColumn("Trait", "Trait", traitChoices));
             dgvEffects.Columns.Add(ComboColumn("Equipment", "Equipment", equipmentChoices));

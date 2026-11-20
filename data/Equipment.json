@@ -286,5 +286,29 @@
     "cost": 7250,
     "category": "Clothing",
     "multiplier": 0
+  },
+  {
+    "id": "ScrapElectronics",
+    "name": "Electronics",
+    "description": "Some simple electronics components.",
+    "cost": 6300,
+    "category": "Misc",
+    "multiplier": 1000
+  },
+  {
+    "id": "Metal",
+    "name": "Metal Alloys",
+    "description": "Refined mealt bars.",
+    "cost": 50,
+    "category": "Misc",
+    "multiplier": 1000
+  },
+  {
+    "id": "MatterGenerator",
+    "name": "Fabricator Matrix",
+    "description": "Only used in the Military outpost scenario. If you arn\u0027t doing that, don\u0027t buy this.",
+    "cost": 122000,
+    "category": "Misc",
+    "multiplier": 0
   }
 ]

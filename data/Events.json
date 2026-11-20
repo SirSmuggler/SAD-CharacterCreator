@@ -161,7 +161,7 @@
             "equipmentId": null,
             "foodId": null,
             "relaxationId": null,
-            "markupPercent": 5,
+            "markupPercent": -10,
             "itemsPerCategory": 2
           }
         ]
@@ -368,6 +368,82 @@
             "equipmentId": null,
             "foodId": null,
             "relaxationId": "*UserSelects",
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "A visit to medbay",
+    "description": "The ship apparently has a state of the art medical facility, including skilled medical staff. They even have an experianced therapist on the team.\r\nFor a heafty fee \u003CCharacter\u003E can get ahead of the queue and get help with a troublesome trait.",
+    "classification": "Positive",
+    "repeatable": false,
+    "endOfYear": false,
+    "journey": true,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": {
+      "type": "HasNegativeTrait",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
+    "conditions": [],
+    "options": [
+      {
+        "label": "OK",
+        "cost": 2500,
+        "effects": [
+          {
+            "type": "RemoveRandomNegativeTrait",
+            "value": 0,
+            "attributeId": null,
+            "inclination": null,
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": null,
+            "relaxationId": null,
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Thruster glitch",
+    "description": "There was a small glitch in the thruster array resulting in a small but noticable jolt through out the ship. Nothing to wory about realy. How ever \u003CCharacter\u003E was caught of balance and took a nasty fall resulting in a light concussion and the feeling the some knowlage was lost...",
+    "classification": "Negative",
+    "repeatable": false,
+    "endOfYear": false,
+    "journey": true,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": {
+      "type": "RandomMembers",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
+    "conditions": [],
+    "options": [
+      {
+        "label": "OK",
+        "cost": 0,
+        "effects": [
+          {
+            "type": "Attribute",
+            "value": -1,
+            "attributeId": -1,
+            "inclination": null,
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": null,
+            "relaxationId": null,
             "markupPercent": 0,
             "itemsPerCategory": 2
           }

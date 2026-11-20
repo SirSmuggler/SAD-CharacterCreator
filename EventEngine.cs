@@ -214,7 +214,7 @@ namespace SAD_Character_Creator
                     case EventEffectType.Attribute:
                         foreach (Character member in current)
                         {
-                            int attributeId = effect.AttributeId ?? interaction.SelectAttribute(gameEvent, member, effect);
+                            int attributeId = ResolveAttribute(gameEvent, member, effect, interaction);
                             int before = member.GetAttribute(attributeId);
                             int delta = Math.Max(effect.Value, -before);
                             member.ApplyAttribute(attributeId, delta, null);
@@ -225,7 +225,7 @@ namespace SAD_Character_Creator
                     case EventEffectType.SetInclination:
                         foreach (Character member in current)
                         {
-                            int attributeId = effect.AttributeId ?? interaction.SelectAttribute(gameEvent, member, effect);
+                            int attributeId = ResolveAttribute(gameEvent, member, effect, interaction);
                             member.ApplyAttribute(attributeId, 0, effect.Inclination);
                             Inclination? result = member.AttributeValues.First(a => a.AttributeId == attributeId).Inclination;
                             log.Add($"{member.FullName}: {AttributeName(attributeId)} is now {result?.ToString() ?? "neutral"}.");
@@ -359,6 +359,16 @@ namespace SAD_Character_Creator
                 }
             }
             return log;
+        }
+
+        private int ResolveAttribute(GameEvent gameEvent, Character member, EventEffect effect, IEventInteraction interaction)
+        {
+            if (effect.AttributeId == EventEffect.RandomAttribute)
+            {
+                int[] ids = dataStore.Attributes.Keys.ToArray();
+                return ids[random.Next(ids.Length)];
+            }
+            return effect.AttributeId ?? interaction.SelectAttribute(gameEvent, member, effect);
         }
 
         private string AttributeName(int attributeId) =>

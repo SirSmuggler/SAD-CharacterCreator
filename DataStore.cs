@@ -247,7 +247,7 @@ namespace SAD_Character_Creator
                 ];
                 foreach ((int? attributeId, int? traitId, string? equipmentId) in references)
                 {
-                    if (attributeId is int a && !Attributes.ContainsKey(a))
+                    if (attributeId is int a && a != EventEffect.RandomAttribute && !Attributes.ContainsKey(a))
                         throw new InvalidDataException($"Event {gameEvent.Id} references unknown Attribute id {a}.");
                     if (traitId is int t && !Traits.ContainsKey(t))
                         throw new InvalidDataException($"Event {gameEvent.Id} references unknown Trait id {t}.");

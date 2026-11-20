@@ -108,8 +108,10 @@ namespace SAD_Character_Creator
         public EventEffectType Type { get; set; }
         // Credits, attribute change or equipment quantity
         public int Value { get; set; }
-        // Null for Attribute / SetInclination means the user selects the attribute
+        // Null for Attribute / SetInclination means the user selects the attribute, RandomAttribute picks one at random
         public int? AttributeId { get; set; }
+
+        public const int RandomAttribute = -1;
         public Inclination? Inclination { get; set; }
         public int? TraitId { get; set; }
         public string? EquipmentId { get; set; }
