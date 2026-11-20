@@ -24,6 +24,7 @@ Many of the simple items in character data could easily be added and they ARE in
 Monkey work:
 - Add more of the items from game.
 - Better descriptions and/or actual data fields for things like clothing. Temperature modifiers and protection values f.ex.
+- Calculate appropriate starting funds for the differens scenarios.
 
 Crative work:
 - Add more events.

@@ -336,5 +336,43 @@
         ]
       }
     ]
+  },
+  {
+    "id": 10,
+    "name": "The simple things",
+    "description": "Being stuck in a metal can floating through the endelss viod \u003CCharacter\u003E dreams of relaxing with...",
+    "classification": "Positive",
+    "repeatable": false,
+    "endOfYear": false,
+    "journey": true,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": {
+      "type": "RandomMembers",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
+    "conditions": [],
+    "options": [
+      {
+        "label": "OK",
+        "cost": 0,
+        "effects": [
+          {
+            "type": "AddFavoriteRelaxation",
+            "value": 0,
+            "attributeId": null,
+            "inclination": null,
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": null,
+            "relaxationId": "*UserSelects",
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          }
+        ]
+      }
+    ]
   }
 ]
