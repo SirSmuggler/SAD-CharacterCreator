@@ -1,10 +1,8 @@
 Character:
 - Add more of the missing character data from the lua file.
   - Simple things:
-    - Last name
     - nickname
     - headline
-    - height, weight and ideal weight
   - Rough:
     - Relations, siblings, children, spouses. It comes with a value for how much the character likes the other character as well. Could, be worked into events/activities.
     - portrait, big and small (easy enough to let the user provide images, but need to figure out how to packege images into mod)
@@ -16,9 +14,6 @@ Equipment shop:
 
 Team creation process:
 - Easier overview of team members and their stats.
-
-Thoughts:
-Many of the simple items in character data could easily be added and they ARE in the game, but it kind of feels like I just creating boring busy work for the user if they are forced to fill it all in for every new character.
 
 
 Monkey work:
