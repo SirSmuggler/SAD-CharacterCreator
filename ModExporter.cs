@@ -155,6 +155,15 @@ namespace SAD_Character_Creator
             block = Regex.Replace(block, $"(?m)^(\\tFirstName = T\\(.*\\),\\n)",
                 m => m.Groups[1].Value + $"\tLastName = T(0, --[[ModItemCharacterDef {id} LastName]] \"\"),\n");
 
+            // Without a generated headline the placeholder's headline is kept
+            string? headline = HeadlineGenerator.Generate(character, attributes);
+            if (headline is not null)
+            {
+                block = Regex.Replace(block, "(?m)^\\tHeadline = T\\(.*\\),\\n", "");
+                block = Regex.Replace(block, "(?m)^(\\tFirstName = T\\(.*\\),\\n)",
+                    m => m.Groups[1].Value + $"\tHeadline = T(0, --[[ModItemCharacterDef {id} Headline]] \"\"),\n");
+            }
+
             // Give every translated text a new id so copies of the same placeholder do not collide
             block = Regex.Replace(block,
                 $"(?m)^\\t(\\w+) = T\\(\\d+, --\\[\\[ModItemCharacterDef \\S+ (\\w+)\\]\\] ({StringPattern})\\),$",
@@ -166,6 +175,7 @@ namespace SAD_Character_Creator
                         "FirstName" => LuaString(character.FirstName),
                         "LastName" => LuaString(character.LastName),
                         "Bio" => LuaString(character.Description),
+                        "Headline" when headline is not null => LuaString(headline),
                         _ => m.Groups[3].Value
                     };
                     return $"\t{field} = T({NewTextId()}, --[[ModItemCharacterDef {id} {m.Groups[2].Value}]] {text}),";
