@@ -30,6 +30,7 @@
         {
             lblName = new Label();
             tbxName = new TextBox();
+            tbxLastName = new TextBox();
             lblDescription = new Label();
             tbxDescription = new TextBox();
             lblCash = new Label();
@@ -63,8 +64,17 @@
             // 
             tbxName.Location = new Point( 90, 12 );
             tbxName.Name = "tbxName";
-            tbxName.Size = new Size( 282, 23 );
+            tbxName.Size = new Size( 138, 23 );
             tbxName.TabIndex = 1;
+            tbxName.PlaceholderText = "First name";
+            // 
+            // tbxLastName
+            // 
+            tbxLastName.Location = new Point( 234, 12 );
+            tbxLastName.Name = "tbxLastName";
+            tbxLastName.Size = new Size( 138, 23 );
+            tbxLastName.TabIndex = 2;
+            tbxLastName.PlaceholderText = "Last name";
             // 
             // lblDescription
             // 
@@ -243,6 +253,7 @@
             Controls.Add( tbxDescription );
             Controls.Add( lblDescription );
             Controls.Add( tbxName );
+            Controls.Add( tbxLastName );
             Controls.Add( lblName );
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
@@ -258,6 +269,7 @@
 
         private Label lblName;
         private TextBox tbxName;
+        private TextBox tbxLastName;
         private Label lblDescription;
         private TextBox tbxDescription;
         private Label lblCash;

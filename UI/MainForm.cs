@@ -3,7 +3,7 @@ namespace SAD_Character_Creator
     public partial class frmMain : Form
     {
         private readonly DataStore dataStore = new();
-        private readonly Character character = new() { Name = "New character" };
+        private readonly Character character = new() { FirstName = "New", LastName = "Character" };
 
         public frmMain()
         {

@@ -169,7 +169,7 @@ namespace SAD_Character_Creator
         {
             if (candidates.Count == 1)
                 return candidates[0];
-            using SelectionDialog<Character> dialog = new(gameEvent.Name, "Select a team member.", candidates, c => c.Name);
+            using SelectionDialog<Character> dialog = new(gameEvent.Name, "Select a team member.", candidates, c => c.FullName);
             dialog.ShowDialog(owner);
             return dialog.SelectedItem ?? candidates[0];
         }
@@ -178,8 +178,8 @@ namespace SAD_Character_Creator
         {
             List<Attribute> attributes = dataStore.Attributes.Values.OrderBy(a => a.Name).ToList();
             string prompt = effect.Type == EventEffectType.SetInclination
-                ? $"Select the attribute {member.Name} becomes {effect.Inclination?.ToString().ToLowerInvariant() ?? "neutral"} towards."
-                : $"Select the attribute that changes by {effect.Value:+0;-0;0} for {member.Name}.";
+                ? $"Select the attribute {member.FullName} becomes {effect.Inclination?.ToString().ToLowerInvariant() ?? "neutral"} towards."
+                : $"Select the attribute that changes by {effect.Value:+0;-0;0} for {member.FullName}.";
             using SelectionDialog<Attribute> dialog = new(gameEvent.Name, prompt, attributes,
                 a => $"{a.Name} ({member.GetAttribute(a.Id)}{FormatInclination(member, a.Id)})");
             dialog.ShowDialog(owner);
@@ -188,14 +188,14 @@ namespace SAD_Character_Creator
 
         public Food? SelectFood(GameEvent gameEvent, Character member, IReadOnlyList<Food> foods)
         {
-            using SelectionDialog<Food> dialog = new(gameEvent.Name, $"Select a new favorite food for {member.Name}.", foods.ToList(), f => f.Name);
+            using SelectionDialog<Food> dialog = new(gameEvent.Name, $"Select a new favorite food for {member.FullName}.", foods.ToList(), f => f.Name);
             dialog.ShowDialog(owner);
             return dialog.SelectedItem ?? foods[0];
         }
 
         public RelaxationActivity? SelectRelaxation(GameEvent gameEvent, Character member, IReadOnlyList<RelaxationActivity> activities)
         {
-            using SelectionDialog<RelaxationActivity> dialog = new(gameEvent.Name, $"Select a new favorite relaxation for {member.Name}.", activities.ToList(), r => r.Name);
+            using SelectionDialog<RelaxationActivity> dialog = new(gameEvent.Name, $"Select a new favorite relaxation for {member.FullName}.", activities.ToList(), r => r.Name);
             dialog.ShowDialog(owner);
             return dialog.SelectedItem ?? activities[0];
         }

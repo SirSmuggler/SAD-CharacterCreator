@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace SAD_Character_Creator
 {
@@ -9,7 +10,11 @@ namespace SAD_Character_Creator
         public const int MinStartingAge = 16;
         public const int MaxStartingAge = 80;
 
-        public string Name { get; set; } = "";
+        public string FirstName { get; set; } = "";
+        public string LastName { get; set; } = "";
+
+        [JsonIgnore]
+        public string FullName => $"{FirstName} {LastName}".Trim();
         public string Description { get; set; } = "";
         public int Age { get; set; } = MinStartingAge;
         public Gender Gender { get; set; } = Gender.Male;

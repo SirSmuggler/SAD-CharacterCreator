@@ -11,7 +11,7 @@ namespace SAD_Character_Creator
             this.team = team;
             InitializeComponent();
 
-            lbxMembers.DisplayMember = nameof(Character.Name);
+            lbxMembers.DisplayMember = nameof(Character.FullName);
             lbxMembers.DoubleClick += (_, _) =>
             {
                 if (lbxMembers.SelectedItem is Character member)
@@ -77,7 +77,7 @@ namespace SAD_Character_Creator
                     .OrderByDescending(x => x.Value)
                     .FirstOrDefault();
                 string value = best.Member is null ? "-" : best.Value.ToString();
-                string member = best.Value > 0 ? best.Member?.Name ?? "" : "";
+                string member = best.Value > 0 ? best.Member?.FullName ?? "" : "";
                 lvwAttributes.Items.Add(new ListViewItem([attribute.Name, value, member]) { ToolTipText = attribute.Description });
             }
             lvwAttributes.EndUpdate();
@@ -101,7 +101,7 @@ namespace SAD_Character_Creator
             List<Character> members = [];
             for (int i = 1; i <= setup.MemberCount; i++)
             {
-                Character member = new() { Name = $"Member {i}" };
+                Character member = new() { FirstName = "Member", LastName = i.ToString() };
                 foreach (int attributeId in dataStore.Attributes.Keys)
                 {
                     member.AttributeValues.Add(new AttributeValue { AttributeId = attributeId, Value = 0 });

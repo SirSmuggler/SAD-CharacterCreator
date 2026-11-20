@@ -24,7 +24,7 @@ namespace SAD_Character_Creator
             using SaveFileDialog dialog = new()
             {
                 Filter = "Character files (*.json)|*.json|All files (*.*)|*.*",
-                FileName = character.Name + ".json"
+                FileName = character.FullName + ".json"
             };
             if (dialog.ShowDialog(this) != DialogResult.OK)
             {
@@ -61,7 +61,8 @@ namespace SAD_Character_Creator
             }
 
             // The character instance is shared with the main form, so copy the loaded values into it
-            character.Name = loaded.Name;
+            character.FirstName = loaded.FirstName;
+            character.LastName = loaded.LastName;
             character.Description = loaded.Description;
             character.Cash = loaded.Cash;
             character.CompletedActivityIds = loaded.CompletedActivityIds;

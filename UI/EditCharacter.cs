@@ -28,14 +28,16 @@ namespace SAD_Character_Creator
             this.activities = activities;
             this.traits = traits;
 
-            Text = character.Name;
-            tbxName.Text = character.Name;
+            Text = character.FullName;
+            tbxName.Text = character.FirstName;
+            tbxLastName.Text = character.LastName;
             tbxDescription.Text = character.Description;
             RefreshCharacterData();
 
             if (readOnly)
             {
                 tbxName.ReadOnly = true;
+                tbxLastName.ReadOnly = true;
                 tbxDescription.ReadOnly = true;
                 btnStartYear.Visible = false;
                 btnOk.Visible = false;
@@ -114,15 +116,16 @@ namespace SAD_Character_Creator
 
         private void btnOk_Click(object? sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(tbxName.Text))
+            if (string.IsNullOrWhiteSpace(tbxName.Text) || string.IsNullOrWhiteSpace(tbxLastName.Text))
             {
-                MessageBox.Show(this, "Name is required.", "Invalid character", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, "First name and last name are required.", "Invalid character", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (character is not null)
             {
-                character.Name = tbxName.Text.Trim();
+                character.FirstName = tbxName.Text.Trim();
+                character.LastName = tbxLastName.Text.Trim();
                 character.Description = tbxDescription.Text;
             }
 

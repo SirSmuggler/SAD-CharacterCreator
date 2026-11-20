@@ -10,7 +10,8 @@ namespace SAD_Character_Creator
             InitializeComponent();
 
             Text = title;
-            tbxName.Text = character.Name;
+            tbxName.Text = character.FirstName;
+            tbxLastName.Text = character.LastName;
             tbxDescription.Text = character.Description;
             nudAge.Minimum = Character.MinStartingAge;
             nudAge.Maximum = Character.MaxStartingAge;
@@ -21,13 +22,14 @@ namespace SAD_Character_Creator
 
         private void btnOk_Click(object? sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(tbxName.Text))
+            if (string.IsNullOrWhiteSpace(tbxName.Text) || string.IsNullOrWhiteSpace(tbxLastName.Text))
             {
-                MessageBox.Show(this, "Name is required.", "Invalid character", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, "First name and last name are required.", "Invalid character", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            character.Name = tbxName.Text.Trim();
+            character.FirstName = tbxName.Text.Trim();
+            character.LastName = tbxLastName.Text.Trim();
             character.Description = tbxDescription.Text;
             character.Age = (int)nudAge.Value;
             character.Gender = cbxGender.SelectedItem is Gender gender ? gender : Gender.Male;

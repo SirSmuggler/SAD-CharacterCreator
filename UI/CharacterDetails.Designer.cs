@@ -30,6 +30,8 @@ namespace SAD_Character_Creator
         {
             lblName = new Label();
             tbxName = new TextBox();
+            lblLastName = new Label();
+            tbxLastName = new TextBox();
             lblDescription = new Label();
             tbxDescription = new TextBox();
             lblAge = new Label();
@@ -46,7 +48,7 @@ namespace SAD_Character_Creator
             lblName.AutoSize = true;
             lblName.Location = new Point( 12, 15 );
             lblName.Name = "lblName";
-            lblName.Text = "Name";
+            lblName.Text = "First name";
             // 
             // tbxName
             // 
@@ -55,68 +57,82 @@ namespace SAD_Character_Creator
             tbxName.Size = new Size( 322, 23 );
             tbxName.TabIndex = 0;
             // 
+            // lblLastName
+            // 
+            lblLastName.AutoSize = true;
+            lblLastName.Location = new Point( 12, 44 );
+            lblLastName.Name = "lblLastName";
+            lblLastName.Text = "Last name";
+            // 
+            // tbxLastName
+            // 
+            tbxLastName.Location = new Point( 100, 41 );
+            tbxLastName.Name = "tbxLastName";
+            tbxLastName.Size = new Size( 322, 23 );
+            tbxLastName.TabIndex = 1;
+            // 
             // lblDescription
             // 
             lblDescription.AutoSize = true;
-            lblDescription.Location = new Point( 12, 44 );
+            lblDescription.Location = new Point( 12, 73 );
             lblDescription.Name = "lblDescription";
             lblDescription.Text = "Description";
             // 
             // tbxDescription
             // 
-            tbxDescription.Location = new Point( 100, 41 );
+            tbxDescription.Location = new Point( 100, 70 );
             tbxDescription.AcceptsReturn = true;
             tbxDescription.Multiline = true;
             tbxDescription.Name = "tbxDescription";
             tbxDescription.ScrollBars = ScrollBars.Vertical;
             tbxDescription.Size = new Size( 322, 150 );
-            tbxDescription.TabIndex = 1;
+            tbxDescription.TabIndex = 2;
             // 
             // lblAge
             // 
             lblAge.AutoSize = true;
-            lblAge.Location = new Point( 12, 203 );
+            lblAge.Location = new Point( 12, 232 );
             lblAge.Name = "lblAge";
             lblAge.Text = "Age";
             // 
             // nudAge
             // 
-            nudAge.Location = new Point( 100, 200 );
+            nudAge.Location = new Point( 100, 229 );
             nudAge.Name = "nudAge";
             nudAge.Size = new Size( 80, 23 );
-            nudAge.TabIndex = 2;
+            nudAge.TabIndex = 3;
             // 
             // lblGender
             // 
             lblGender.AutoSize = true;
-            lblGender.Location = new Point( 200, 203 );
+            lblGender.Location = new Point( 200, 232 );
             lblGender.Name = "lblGender";
             lblGender.Text = "Gender";
             // 
             // cbxGender
             // 
             cbxGender.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxGender.Location = new Point( 260, 200 );
+            cbxGender.Location = new Point( 260, 229 );
             cbxGender.Name = "cbxGender";
             cbxGender.Size = new Size( 100, 23 );
-            cbxGender.TabIndex = 3;
+            cbxGender.TabIndex = 4;
             // 
             // btnOk
             // 
-            btnOk.Location = new Point( 266, 235 );
+            btnOk.Location = new Point( 266, 264 );
             btnOk.Name = "btnOk";
             btnOk.Size = new Size( 75, 27 );
-            btnOk.TabIndex = 3;
+            btnOk.TabIndex = 5;
             btnOk.Text = "OK";
             btnOk.Click += btnOk_Click;
             // 
             // btnCancel
             // 
             btnCancel.DialogResult = DialogResult.Cancel;
-            btnCancel.Location = new Point( 347, 235 );
+            btnCancel.Location = new Point( 347, 264 );
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size( 75, 27 );
-            btnCancel.TabIndex = 4;
+            btnCancel.TabIndex = 6;
             btnCancel.Text = "Cancel";
             // 
             // CharacterDetails
@@ -125,9 +141,11 @@ namespace SAD_Character_Creator
             AutoScaleDimensions = new SizeF( 7F, 15F );
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnCancel;
-            ClientSize = new Size( 434, 274 );
+            ClientSize = new Size( 434, 303 );
             Controls.Add( lblName );
             Controls.Add( tbxName );
+            Controls.Add( lblLastName );
+            Controls.Add( tbxLastName );
             Controls.Add( lblDescription );
             Controls.Add( tbxDescription );
             Controls.Add( lblAge );
@@ -151,6 +169,8 @@ namespace SAD_Character_Creator
 
         private Label lblName;
         private TextBox tbxName;
+        private Label lblLastName;
+        private TextBox tbxLastName;
         private Label lblDescription;
         private TextBox tbxDescription;
         private Label lblAge;

@@ -8,7 +8,7 @@ namespace SAD_Character_Creator
     {
         private const int MaxSkillValue = 10;
         private const int MoneyMultiplier = 1000;
-        private const string StringPattern = "\"(?:[^\"\\\\]|\\\\.)*\"";
+        private const string StringPattern = "\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'";
 
         public static string Export(string template, Team team, string lootId, IReadOnlyDictionary<int, Attribute> attributes,
             IReadOnlyDictionary<string, Equipment> equipment)
@@ -39,7 +39,7 @@ namespace SAD_Character_Creator
             Dictionary<Gender, int> nextPlaceholder = [];
             foreach (Character character in team.Characters)
             {
-                string id = CreateCharacterId(character.Name, usedIds);
+                string id = CreateCharacterId(character.FirstName + character.LastName, usedIds);
                 foreach (Trait trait in character.Traits)
                 {
                     usedTraitIds.Add(TraitId(trait));
@@ -151,6 +151,8 @@ namespace SAD_Character_Creator
             block = Regex.Replace(block, "(?m)^\\tAge = \\d+,$", $"\tAge = {character.Age},");
             block = Regex.Replace(block, "(?m)^\\t(Gender|PerceivedGender) = \".*?\",$", m => $"\t{m.Groups[1].Value} = \"{character.Gender}\",");
             block = Regex.Replace(block, "(?m)^\\tLastName = T\\(.*\\),\\n", "");
+            block = Regex.Replace(block, $"(?m)^(\\tFirstName = T\\(.*\\),\\n)",
+                m => m.Groups[1].Value + $"\tLastName = T(0, --[[ModItemCharacterDef {id} LastName]] \"\"),\n");
 
             // Give every translated text a new id so copies of the same placeholder do not collide
             block = Regex.Replace(block,
@@ -160,7 +162,8 @@ namespace SAD_Character_Creator
                     string field = m.Groups[1].Value;
                     string text = field switch
                     {
-                        "FirstName" => LuaString(character.Name),
+                        "FirstName" => LuaString(character.FirstName),
+                        "LastName" => LuaString(character.LastName),
                         "Bio" => LuaString(character.Description),
                         _ => m.Groups[3].Value
                     };

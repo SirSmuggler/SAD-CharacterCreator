@@ -22,8 +22,8 @@ namespace SAD_Character_Creator
             this.traits = traits;
             InitializeComponent();
 
-            Text = $"{character.Name} - year {year} of {totalYears}";
-            lblCharacter.Text = $"{character.Name} - year {year} of {totalYears}";
+            Text = $"{character.FullName} - year {year} of {totalYears}";
+            lblCharacter.Text = $"{character.FullName} - year {year} of {totalYears}";
             lblCharacterDescription.Text = character.Description;
             ShowCharacterStatus();
             ShowCompletedActivities();

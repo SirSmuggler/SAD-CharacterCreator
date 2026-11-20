@@ -168,8 +168,8 @@ namespace SAD_Character_Creator
             string names = targets.Count switch
             {
                 0 => "The team",
-                1 => targets[0].Name,
-                _ => string.Join(", ", targets.Take(targets.Count - 1).Select(t => t.Name)) + " and " + targets[^1].Name
+                1 => targets[0].FullName,
+                _ => string.Join(", ", targets.Take(targets.Count - 1).Select(t => t.FullName)) + " and " + targets[^1].FullName
             };
             return gameEvent.Description.Replace(CharacterPlaceholder, names);
         }
@@ -216,7 +216,7 @@ namespace SAD_Character_Creator
                             int before = member.GetAttribute(attributeId);
                             int delta = Math.Max(effect.Value, -before);
                             member.ApplyAttribute(attributeId, delta, null);
-                            log.Add($"{member.Name}: {AttributeName(attributeId)} {delta:+0;-0;0}.");
+                            log.Add($"{member.FullName}: {AttributeName(attributeId)} {delta:+0;-0;0}.");
                         }
                         break;
 
@@ -226,7 +226,7 @@ namespace SAD_Character_Creator
                             int attributeId = effect.AttributeId ?? interaction.SelectAttribute(gameEvent, member, effect);
                             member.ApplyAttribute(attributeId, 0, effect.Inclination);
                             Inclination? result = member.AttributeValues.First(a => a.AttributeId == attributeId).Inclination;
-                            log.Add($"{member.Name}: {AttributeName(attributeId)} is now {result?.ToString() ?? "neutral"}.");
+                            log.Add($"{member.FullName}: {AttributeName(attributeId)} is now {result?.ToString() ?? "neutral"}.");
                         }
                         break;
 
@@ -236,7 +236,7 @@ namespace SAD_Character_Creator
                             foreach (Character member in current.Where(m => !m.Traits.Any(t => t.Id == addId)))
                             {
                                 member.Traits.Add(addTrait);
-                                log.Add($"{member.Name} gained the trait {addTrait.Name}.");
+                                log.Add($"{member.FullName} gained the trait {addTrait.Name}.");
                             }
                         }
                         break;
@@ -248,7 +248,7 @@ namespace SAD_Character_Creator
                             if (trait is not null)
                             {
                                 member.Traits.Remove(trait);
-                                log.Add($"{member.Name} lost the trait {trait.Name}.");
+                                log.Add($"{member.FullName} lost the trait {trait.Name}.");
                             }
                         }
                         break;
@@ -261,7 +261,7 @@ namespace SAD_Character_Creator
                             {
                                 Trait trait = negative[random.Next(negative.Count)];
                                 member.Traits.Remove(trait);
-                                log.Add($"{member.Name} lost the trait {trait.Name}.");
+                                log.Add($"{member.FullName} lost the trait {trait.Name}.");
                             }
                         }
                         break;
@@ -320,7 +320,7 @@ namespace SAD_Character_Creator
                             if (food is not null)
                             {
                                 member.FavoriteFoodIds.Add(food.Id);
-                                log.Add($"{member.Name} now has {food.Name} as a favorite food.");
+                                log.Add($"{member.FullName} now has {food.Name} as a favorite food.");
                             }
                         }
                         break;
@@ -343,7 +343,7 @@ namespace SAD_Character_Creator
                             if (relaxation is not null)
                             {
                                 member.FavoriteRelaxationIds.Add(relaxation.Id);
-                                log.Add($"{member.Name} now has {relaxation.Name} as a favorite relaxation.");
+                                log.Add($"{member.FullName} now has {relaxation.Name} as a favorite relaxation.");
                             }
                         }
                         break;
