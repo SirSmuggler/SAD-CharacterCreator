@@ -148,6 +148,7 @@ namespace SAD_Character_Creator
             string block = placeholder;
 
             block = Regex.Replace(block, "(?m)^\\tid = \".*?\",$", $"\tid = \"{id}\",");
+            block = ReplaceBodyMeasurements(block, character);
             block = Regex.Replace(block, "(?m)^\\tAge = \\d+,$", $"\tAge = {character.Age},");
             block = Regex.Replace(block, "(?m)^\\t(Gender|PerceivedGender) = \".*?\",$", m => $"\t{m.Groups[1].Value} = \"{character.Gender}\",");
             block = Regex.Replace(block, "(?m)^\\tLastName = T\\(.*\\),\\n", "");
@@ -205,6 +206,32 @@ namespace SAD_Character_Creator
                 : Regex.Replace(block, "(?ms)^\\tFavoriteRelaxation = \\{.*?^\\t\\},\\n", "");
 
             return block;
+        }
+
+        // The game stores height in millimeters and weights in grams.
+        // Placeholder values are kept for characters that have not stated their measurements yet.
+        private static string ReplaceBodyMeasurements(string block, Character character)
+        {
+            if (character.Height <= 0 || character.Weight <= 0)
+            {
+                return block;
+            }
+
+            block = Regex.Replace(block, "(?m)^\\t(Height|Weight|IdealWeight) = \\d+,\\n", "");
+            string measurements = $"\tHeight = {character.Height * 10},\n"
+                + $"\tWeight = {character.Weight * 1000},\n"
+                + $"\tIdealWeight = {IdealWeightGrams(character)},\n";
+            return Regex.Replace(block, "(?m)^(\\tid = \".*?\",\\n)", m => m.Groups[1].Value + measurements);
+        }
+
+        // Rudimentary estimate based on the Devine formula with a small increase for age
+        private static int IdealWeightGrams(Character character)
+        {
+            double baseKg = character.Gender == Gender.Female ? 45.5 : 50.0;
+            double kg = baseKg + 0.91 * (character.Height - 152.4);
+            kg += Math.Clamp(character.Age - 25, 0, 40) * 0.1;
+            kg = Math.Max(kg, 35.0);
+            return (int)Math.Round(kg) * 1000;
         }
 
         private static string ReplaceTable(string block, string name, List<string> lines)

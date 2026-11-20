@@ -17,6 +17,9 @@ namespace SAD_Character_Creator
         public string FullName => $"{FirstName} {LastName}".Trim();
         public string Description { get; set; } = "";
         public int Age { get; set; } = MinStartingAge;
+        // Height in centimeters and weight in kilograms, 0 until stated at boarding
+        public int Height { get; set; }
+        public int Weight { get; set; }
         public Gender Gender { get; set; } = Gender.Male;
         public int Cash { get; set; }
         public List<int> CompletedActivityIds { get; set; } = new();

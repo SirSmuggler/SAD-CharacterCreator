@@ -195,6 +195,27 @@ namespace SAD_Character_Creator
                 return;
             }
 
+            MessageBox.Show(this, "Space travel is a precision sport. Even a fractional error in the initial state can lead to missing your mark by millions of kilometers if the journey is just a few hundred light-years long. Needless to say, the boarding process is meticulous, and everyone is required to state their weight and height.", "Boarding", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            // Collected first so cancelling leaves every member and the team untouched
+            List<(Character Member, int Height, int Weight)> measurements = [];
+            for (int i = 0; i < team.Characters.Count; i++)
+            {
+                Character member = team.Characters[i];
+                Character copy = new() { FirstName = member.FirstName, LastName = member.LastName, Height = member.Height, Weight = member.Weight };
+                using BoardingDetails form = new(copy, $"Boarding - member {i + 1} of {team.Characters.Count}");
+                if (form.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+                measurements.Add((member, copy.Height, copy.Weight));
+            }
+            foreach ((Character member, int height, int weight) in measurements)
+            {
+                member.Height = height;
+                member.Weight = weight;
+            }
+
             try
             {
                 team.JourneyEventIds = new EventEngine(dataStore).SelectJourneyEvents(team);
