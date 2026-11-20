@@ -42,7 +42,7 @@ namespace SAD_Character_Creator
             new ToolTip().SetToolTip(lblHint, hint);
 
             lbxOwned.Format += FormatStack;
-            foreach (Equipment item in stock.OrderBy(e => e.Category).ThenBy(e => e.Name))
+            foreach (Equipment item in stock.OrderBy(e => e.Category).ThenBy(e => e.Id, StringComparer.OrdinalIgnoreCase))
             {
                 lvwShop.Items.Add(new ListViewItem([item.Category.ToString(), item.Name, Price(item).ToString("N0")]) { Tag = item });
             }
@@ -80,7 +80,10 @@ namespace SAD_Character_Creator
 
         private void RefreshShop(EquipmentStack? select)
         {
-            lbxOwned.DataSource = owned.OrderBy(s => GetEquipment(s)?.Name ?? s.EquipmentId).ToList();
+            lbxOwned.DataSource = owned
+                .OrderBy(s => GetEquipment(s) is Equipment e ? (int)e.Category : int.MaxValue)
+                .ThenBy(s => s.EquipmentId, StringComparer.OrdinalIgnoreCase)
+                .ToList();
             if (select is not null && owned.Contains(select))
             {
                 lbxOwned.SelectedItem = select;
