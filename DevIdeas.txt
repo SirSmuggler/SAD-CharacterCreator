@@ -2,7 +2,6 @@ Character:
 - Add more of the missing character data from the lua file.
   - Simple things:
     - nickname
-    - headline
   - Rough:
     - Relations, siblings, children, spouses. It comes with a value for how much the character likes the other character as well. Could, be worked into events/activities.
     - portrait, big and small (easy enough to let the user provide images, but need to figure out how to packege images into mod)
@@ -10,7 +9,7 @@ Character:
     - Character model and animations.
 
 Equipment shop:
-- How should BlackMarket work? Now it adds a markup to items, but does that make any sense? Should it instead be cheaper then the normal shop?
+- More categories?
 
 Team creation process:
 - Easier overview of team members and their stats.

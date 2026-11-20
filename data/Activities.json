@@ -933,5 +933,26 @@
         ]
       }
     ]
+  },
+  {
+    "id": 43,
+    "name": "Disaster relief training",
+    "description": "Learn how to safley dig through demolished buildings to find surrvivors and how to properly treat acute injuries.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 1
+        },
+        {
+          "attributeId": 8,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
   }
 ]

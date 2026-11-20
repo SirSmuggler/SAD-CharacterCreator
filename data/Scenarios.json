@@ -8,9 +8,9 @@
     "defaultPreparationYears": 5,
     "shopHint": "You are scheduled to make planetfall in spring so light clothing will cover you for a good while.\r\n\r\n2-4 Emergency rations per member should cover you for a couple of days so you have time to find local food sources.\r\n\r\n1-2 weapons (depending on claiber) is recomended, who knows what the local fauna is like.\r\n\r\nIn order to trade with passing by ships, your tradepod will use 50 units of fuel per trip. You will be able to produce fuel localy, but it might take a while to get that going.",
     "lootIdPrefix": "Trading_StartingLoot",
-    "journeyPositiveEvents": 2,
-    "journeyNeutralEvents": 2,
-    "journeyNegativeEvents": 2
+    "journeyPositiveEvents": 4,
+    "journeyNeutralEvents": 3,
+    "journeyNegativeEvents": 3
   },
   {
     "id": "Robots",
@@ -21,9 +21,9 @@
     "defaultPreparationYears": 5,
     "shopHint": "Expect trouble. Weapons, medical supplies and repair parts will be in demand.\r\nSilicaEnergel is androids food and Spare Parts are android first aid kits.",
     "lootIdPrefix": "Guardians_StartingLoot",
-    "journeyPositiveEvents": 2,
-    "journeyNeutralEvents": 2,
-    "journeyNegativeEvents": 2
+    "journeyPositiveEvents": 4,
+    "journeyNeutralEvents": 3,
+    "journeyNegativeEvents": 3
   },
   {
     "id": "MilitaryOutpost",
@@ -34,8 +34,8 @@
     "defaultPreparationYears": 4,
     "shopHint": "Where you are going money has no value. Might as well spend it all while you can.",
     "lootIdPrefix": "MilitaryOutpost_StartingLoot",
-    "journeyPositiveEvents": 2,
-    "journeyNeutralEvents": 2,
-    "journeyNegativeEvents": 2
+    "journeyPositiveEvents": 4,
+    "journeyNeutralEvents": 3,
+    "journeyNegativeEvents": 3
   }
 ]
