@@ -812,32 +812,6 @@
     "prerequisites": []
   },
   {
-    "id": 37,
-    "name": "Nutrition Studies",
-    "description": "A course in nutrition and meal planning, teaching how to get the most out of every meal.",
-    "repeatable": false,
-    "reward": {
-      "traitIds": [
-        17
-      ],
-      "attributeValues": [
-        {
-          "attributeId": 5,
-          "value": 1
-        }
-      ],
-      "cash": 0
-    },
-    "prerequisites": [
-      {
-        "requiredActivityIds": [
-          5,
-          2
-        ]
-      }
-    ]
-  },
-  {
     "id": 38,
     "name": "Tailoring",
     "description": "A course in sewing, pattern making and working with fabrics and leather.",

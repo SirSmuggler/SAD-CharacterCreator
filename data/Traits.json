@@ -19,7 +19,7 @@
   },
   {
     "id": 4,
-    "name": "Exquisite Cook",
+    "name": "Excquisite Cook",
     "description": "Makes even the simplest dishes taste exquisite.",
     "isNegative": false
   },
@@ -37,7 +37,7 @@
   },
   {
     "id": 7,
-    "name": "Compassionate",
+    "name": "Attentive",
     "description": "Makes others happy by cheering them up.",
     "isNegative": false
   },
@@ -67,13 +67,13 @@
   },
   {
     "id": 12,
-    "name": "Quick Learner",
-    "description": "Learns skills twice as fast.",
+    "name": "Prospector",
+    "description": "10% chanse to find ore when mining.",
     "isNegative": false
   },
   {
     "id": 13,
-    "name": "Cheerful Personality",
+    "name": "Cheerful",
     "description": "Has permanently increased Happiness.",
     "isNegative": false
   },
@@ -97,8 +97,8 @@
   },
   {
     "id": 17,
-    "name": "Light Eater",
-    "description": "Gets hungry twice as slow.",
+    "name": "Construction Instructor",
+    "description": "Occasionally improves the Construction skill of others.",
     "isNegative": false
   },
   {
@@ -145,7 +145,7 @@
   },
   {
     "id": 25,
-    "name": "Crafting Teacher",
+    "name": "Crafting Instructor",
     "description": "Occasionally improves the Crafting skill of others.",
     "isNegative": false
   },
@@ -181,8 +181,8 @@
   },
   {
     "id": 31,
-    "name": "Split Personality",
-    "description": "Occasionally switches Traits with an alter-ego.",
+    "name": "Ton Deaf",
+    "description": "Makes people uppset when playing instruments",
     "isNegative": true
   },
   {
@@ -217,7 +217,7 @@
   },
   {
     "id": 37,
-    "name": "Neurotic Personality",
+    "name": "Neurotic",
     "description": "Manipulation efficiency is increased by 50%.",
     "isNegative": false
   },
@@ -229,7 +229,7 @@
   },
   {
     "id": 39,
-    "name": "Gloomy Personality",
+    "name": "Gloomy",
     "description": "Has permanently decreased Happiness.",
     "isNegative": true
   },
@@ -241,7 +241,7 @@
   },
   {
     "id": 41,
-    "name": "Thrombophilia",
+    "name": "Coagulated Blood",
     "description": "Bleeding is permanently decreased by 5 Health per hour.",
     "isNegative": false
   },
@@ -277,7 +277,7 @@
   },
   {
     "id": 47,
-    "name": "Desert Born",
+    "name": "Desert Dweller",
     "description": "Tolerances to cold and heat are increased by 10°C.",
     "isNegative": false
   },
@@ -295,8 +295,8 @@
   },
   {
     "id": 50,
-    "name": "Antifreeze Blood",
-    "description": "Tolerances to cold and heat are increased by 10°C.",
+    "name": "Bad Memmory",
+    "description": "Learns skills slower.",
     "isNegative": false
   },
   {
@@ -313,7 +313,7 @@
   },
   {
     "id": 53,
-    "name": "Farm Teacher",
+    "name": "Farming Instructor",
     "description": "Occasionally improves the Farming skill of others.",
     "isNegative": false
   },

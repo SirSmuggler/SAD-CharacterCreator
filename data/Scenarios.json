@@ -4,7 +4,7 @@
     "name": "Trading Outpost",
     "description": "A small group of outcasts buy a one-way ticket to the uncharted territories of the Outer Worlds where they plan to setup a small trading outpost.\r\n\r\nUp to 3 passengers land on the planet with all the money that they had. This is the story of their enterprise...\r\n\r\nTheir mission: Acquire enough Galacticoins to buy the planet.",
     "defaultMembers": 3,
-    "defaultTreasury": 100000,
+    "defaultTreasury": 250000,
     "defaultPreparationYears": 5,
     "shopHint": "You are scheduled to make planetfall in spring so light clothing will cover you for a good while.\r\n\r\n2-4 Emergency rations per member should cover you for a couple of days so you have time to find local food sources.\r\n\r\n1-2 weapons (depending on claiber) is recomended, who knows what the local fauna is like.\r\n\r\nIn order to trade with passing by ships, your tradepod will use 50 units of fuel per trip. You will be able to produce fuel localy, but it might take a while to get that going.",
     "lootIdPrefix": "Trading_StartingLoot",
@@ -17,7 +17,7 @@
     "name": "Guardians",
     "description": "A small group of rebels rescues the first sentient android named Hope from a ruthless robot manufacturing consortium.\r\n\r\nUp to 3 team members seek refuge on an uncharted planet within the Outer Worlds. This is the story of their rebellion...\r\n\r\nTheir mission: Safeguard Hope until she achieves full sentience.",
     "defaultMembers": 3,
-    "defaultTreasury": 100000,
+    "defaultTreasury": 160000,
     "defaultPreparationYears": 5,
     "shopHint": "Expect trouble. Weapons, medical supplies and repair parts will be in demand.\r\nSilicaEnergel is androids food and Spare Parts are android first aid kits.",
     "lootIdPrefix": "Guardians_StartingLoot",
@@ -30,12 +30,12 @@
     "name": "Military Outpost",
     "description": "A team of adventurers, scientists and soldiers is sent to a heavily infested planet where they must construct and defend a core communication relay which will enable interstellar communication in the sector.\r\n\r\nUp to 6 team members are dropped on the unexplored world, far from the civilized galaxy. This is the story of their struggle...\r\n\r\nTheir mission: Build Ansible Relay #499 and establish communications.",
     "defaultMembers": 6,
-    "defaultTreasury": 100000,
+    "defaultTreasury": 500000,
     "defaultPreparationYears": 4,
     "shopHint": "Where you are going money has no value. Might as well spend it all while you can.",
     "lootIdPrefix": "MilitaryOutpost_StartingLoot",
-    "journeyPositiveEvents": 4,
+    "journeyPositiveEvents": 6,
     "journeyNeutralEvents": 3,
-    "journeyNegativeEvents": 3
+    "journeyNegativeEvents": 5
   }
 ]
