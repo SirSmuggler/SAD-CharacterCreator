@@ -11,7 +11,7 @@ namespace SAD_Character_Creator
         private const string StringPattern = "\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'";
 
         public static string Export(string template, Team team, string lootId, IReadOnlyDictionary<int, Attribute> attributes,
-            IReadOnlyDictionary<string, Equipment> equipment)
+            IReadOnlyDictionary<string, Equipment> equipment, IReadOnlyDictionary<Guid, List<string>> clothing)
         {
             template = template.Replace("\r\n", "\n");
             List<string> blocks = SplitBlocks(template);
@@ -50,10 +50,11 @@ namespace SAD_Character_Creator
                 List<string> candidates = placeholdersByGender[character.Gender];
                 int index = nextPlaceholder.GetValueOrDefault(character.Gender);
                 nextPlaceholder[character.Gender] = index + 1;
-                result.Append(BuildCharacter(candidates[index % candidates.Count], id, character, attributes, characterIds)).Append('\n');
+                result.Append(BuildCharacter(candidates[index % candidates.Count], id, character, attributes, characterIds,
+                    clothing.GetValueOrDefault(character.Id) ?? [])).Append('\n');
             }
 
-            result.Append(BuildLoot(lootId, team, equipment)).Append('\n');
+            result.Append(BuildLoot(lootId, team, equipment, clothing)).Append('\n');
 
             foreach (string traitBlock in traitBlocks)
             {
@@ -145,7 +146,7 @@ namespace SAD_Character_Creator
         }
 
         private static string BuildCharacter(string placeholder, string id, Character character,
-            IReadOnlyDictionary<int, Attribute> attributes, IReadOnlyDictionary<Guid, string> characterIds)
+            IReadOnlyDictionary<int, Attribute> attributes, IReadOnlyDictionary<Guid, string> characterIds, List<string> clothing)
         {
             string block = placeholder;
 
@@ -183,7 +184,7 @@ namespace SAD_Character_Creator
                     return $"\t{field} = T({NewTextId()}, --[[ModItemCharacterDef {id} {m.Groups[2].Value}]] {text}),";
                 });
 
-            block = ReplaceTable(block, "Equipment", []);
+            block = ReplaceTable(block, "Equipment", clothing.Select(c => $"{LuaString(c)},").ToList());
             List<string> relations = character.Relations
                 .Where(r => characterIds.ContainsKey(r.CharacterId))
                 .Select(r => "PlaceObj('CharacterRelationship', {\n"
@@ -272,14 +273,25 @@ namespace SAD_Character_Creator
             return Regex.Replace(block, "(?m)^\\tid = ", m => replacement + "\n" + m.Value);
         }
 
-        private static string BuildLoot(string lootId, Team team, IReadOnlyDictionary<string, Equipment> equipment)
+        private static string BuildLoot(string lootId, Team team, IReadOnlyDictionary<string, Equipment> equipment,
+            IReadOnlyDictionary<Guid, List<string>> clothing)
         {
+            Dictionary<string, int> handedOut = clothing.Values.SelectMany(c => c)
+                .GroupBy(c => c)
+                .ToDictionary(g => g.Key, g => g.Count());
             StringBuilder result = new("PlaceObj('ModItemLootDef', {\n");
             result.Append("\tgroup = \"Initial\",\n");
             result.Append($"\tid = {LuaString(lootId)},\n");
             result.Append("\tloot = \"all\",\n");
-            foreach (EquipmentStack stack in team.Equipment.Where(s => s.Quantity > 0))
+            foreach (EquipmentStack original in team.Equipment.Where(s => s.Quantity > 0))
             {
+                int given = Math.Min(handedOut.GetValueOrDefault(original.EquipmentId), original.Quantity);
+                handedOut[original.EquipmentId] = handedOut.GetValueOrDefault(original.EquipmentId) - given;
+                EquipmentStack stack = new() { EquipmentId = original.EquipmentId, Quantity = original.Quantity - given };
+                if (stack.Quantity <= 0)
+                {
+                    continue;
+                }
                 int multiplier = equipment.TryGetValue(stack.EquipmentId, out Equipment? item) ? item.Multiplier : 0;
                 if (multiplier > 0)
                 {

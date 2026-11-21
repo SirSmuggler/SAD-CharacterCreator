@@ -181,6 +181,21 @@ namespace SAD_Character_Creator
                 text.AppendLine("Repeatable.");
             }
 
+            List<Activity> unlocks = activities.Values
+                .Where(a => a.Prerequisites.Any(p => p.RequiredActivityIds.Contains(activity.Id)))
+                .OrderBy(a => a.Name)
+                .ToList();
+            text.AppendLine();
+            text.AppendLine("Leads to:");
+            if (unlocks.Count == 0)
+            {
+                text.AppendLine("  Nothing");
+            }
+            foreach (Activity unlock in unlocks)
+            {
+                text.AppendLine($"  {unlock.Name}");
+            }
+
             tbxDetails.Text = text.ToString();
         }
 

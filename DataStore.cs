@@ -109,12 +109,12 @@ namespace SAD_Character_Creator
             return team;
         }
 
-        public void ExportTeamToMod(string path, Team team)
+        public void ExportTeamToMod(string path, Team team, IReadOnlyDictionary<Guid, List<string>> clothing)
         {
             string templatePath = Path.Combine(dataDirectory, "SAD_CC_CompanionMod", "items.lua");
             string template = File.ReadAllText(templatePath);
             (Scenario scenario, Difficulty difficulty) = ResolveScenario(team);
-            string lua = ModExporter.Export(template, team, scenario.GetLootId(difficulty), Attributes, Equipment);
+            string lua = ModExporter.Export(template, team, scenario.GetLootId(difficulty), Attributes, Equipment, clothing);
 
             string tempPath = path + ".tmp";
             File.WriteAllText(tempPath, lua);

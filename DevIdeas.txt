@@ -3,7 +3,6 @@ Character:
   - Simple things:
     - nickname
   - Rough:
-    - Relations, siblings, children, spouses. It comes with a value for how much the character likes the other character as well. Could, be worked into events/activities.
     - portrait, big and small (easy enough to let the user provide images, but need to figure out how to packege images into mod)
   - Completely out of scope (for now):
     - Character model and animations.
@@ -13,6 +12,7 @@ Equipment shop:
 
 Team creation process:
 - Easier overview of team members and their stats.
+- Let events affect opinions of team members about each other?
 
 
 Monkey work:
@@ -20,6 +20,6 @@ Monkey work:
 - Better descriptions and/or actual data fields for things like clothing. Temperature modifiers and protection values f.ex.
 - Calculate appropriate starting funds for the differens scenarios.
 
-Crative work:
+Creative work:
 - Add more events.
 - Add more activities.

@@ -337,6 +337,12 @@ namespace SAD_Character_Creator
 
         private void btnExportMod_Click(object? sender, EventArgs e)
         {
+            using ClothingDialog clothing = new(team, dataStore.Equipment);
+            if (clothing.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
             using SaveFileDialog dialog = new()
             {
                 Filter = "Lua files (*.lua)|*.lua|All files (*.*)|*.*",
@@ -349,7 +355,7 @@ namespace SAD_Character_Creator
 
             try
             {
-                dataStore.ExportTeamToMod(dialog.FileName, team);
+                dataStore.ExportTeamToMod(dialog.FileName, team, clothing.Assignments);
             }
             catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
             {
