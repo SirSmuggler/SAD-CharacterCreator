@@ -78,7 +78,7 @@
   {
     "id": 3,
     "name": "VR simulator time",
-    "description": "The team has an opportunity to rent a timeslot in the ships training VR simulator. It will cost a pretty penny and there is only one timeslot available.",
+    "description": "The team has an opportunity to rent a timeslot in the ship's training VR simulator. It will cost a pretty penny, and there is only one timeslot available.",
     "classification": "Positive",
     "repeatable": true,
     "endOfYear": false,
@@ -133,7 +133,7 @@
   {
     "id": 4,
     "name": "Black Market Encounter",
-    "description": "While exploring a sparsely trafficked part of the ship, the team encounters a black market dealer offering some off the books trade.",
+    "description": "While exploring a sparsely trafficked part of the ship, the team encounters a black market dealer offering some off-the-books trade.",
     "classification": "Neutral",
     "repeatable": false,
     "endOfYear": false,
@@ -175,8 +175,8 @@
   },
   {
     "id": 5,
-    "name": "New cusine",
-    "description": "\u003CCharacter\u003E has realy taken to this orange colored pie the local bakery sell each fall for some reason.",
+    "name": "New cuisine",
+    "description": "\u003CCharacter\u003E has really taken to this orange-colored pie the local bakery sells each fall, for some reason.",
     "classification": "Neutral",
     "repeatable": false,
     "endOfYear": true,
@@ -251,8 +251,8 @@
   },
   {
     "id": 7,
-    "name": "Time flys",
-    "description": "Have you ever noticed how litle things change despite time flying by at semingly ludicrus speeds?",
+    "name": "Time flies",
+    "description": "Have you ever noticed how little things change despite time flying by at seemingly ludicrous speeds?",
     "classification": "Neutral",
     "repeatable": true,
     "endOfYear": true,
@@ -277,7 +277,7 @@
   {
     "id": 8,
     "name": "The taxman",
-    "description": "Seems your book keeping is not what it should be, atleast acording to the local taxoffice. Time to pay up.",
+    "description": "Seems your bookkeeping is not what it should be, at least according to the local tax office. Time to pay up.",
     "classification": "Negative",
     "repeatable": true,
     "endOfYear": true,
@@ -301,8 +301,8 @@
   },
   {
     "id": 9,
-    "name": "A bad habbit",
-    "description": "Some times the stress realy gets to \u003CCharacter\u003E, the glowing mouthsticks seem to help though...",
+    "name": "A bad habit",
+    "description": "Sometimes the stress really gets to \u003CCharacter\u003E; the glowing mouthsticks seem to help, though...",
     "classification": "Negative",
     "repeatable": false,
     "endOfYear": true,
@@ -340,7 +340,7 @@
   {
     "id": 10,
     "name": "The simple things",
-    "description": "Being stuck in a metal can floating through the endelss viod \u003CCharacter\u003E dreams of relaxing with...",
+    "description": "Stuck in a metal can floating through the endless void, \u003CCharacter\u003E dreams of relaxing with...",
     "classification": "Positive",
     "repeatable": false,
     "endOfYear": false,
@@ -378,7 +378,7 @@
   {
     "id": 11,
     "name": "A visit to medbay",
-    "description": "The ship apparently has a state of the art medical facility, including skilled medical staff. They even have an experianced therapist on the team.\r\nFor a heafty fee \u003CCharacter\u003E can get ahead of the queue and get help with a troublesome trait.",
+    "description": "The ship apparently has a state-of-the-art medical facility, including skilled medical staff. They even have an experienced therapist on the team.\r\nFor a hefty fee, \u003CCharacter\u003E can skip the queue and get help with a troublesome trait.",
     "classification": "Positive",
     "repeatable": false,
     "endOfYear": false,
@@ -416,7 +416,7 @@
   {
     "id": 12,
     "name": "Thruster glitch",
-    "description": "There was a small glitch in the thruster array resulting in a small but noticable jolt through out the ship. Nothing to wory about realy. How ever \u003CCharacter\u003E was caught of balance and took a nasty fall resulting in a light concussion and the feeling the some knowlage was lost...",
+    "description": "There was a small glitch in the thruster array, resulting in a small but noticeable jolt throughout the ship. Nothing to worry about, really. However, \u003CCharacter\u003E was caught off balance and took a nasty fall, resulting in a light concussion and the feeling that some knowledge was lost...",
     "classification": "Negative",
     "repeatable": false,
     "endOfYear": false,

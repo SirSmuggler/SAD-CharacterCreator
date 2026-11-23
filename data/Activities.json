@@ -905,8 +905,8 @@
   },
   {
     "id": 43,
-    "name": "Disaster relief training",
-    "description": "Learn how to safley dig through demolished buildings to find surrvivors and how to properly treat acute injuries.",
+    "name": "Disaster Relief Training",
+    "description": "Learn how to safely dig through demolished buildings to find survivors and how to properly treat acute injuries.",
     "repeatable": false,
     "reward": {
       "traitIds": [],
@@ -926,7 +926,7 @@
   },
   {
     "id": 44,
-    "name": "Culinary gardening",
+    "name": "Culinary Gardening",
     "description": "How to start your own kitchen garden. Practical tips on what to grow and what to cook with the produce.",
     "repeatable": false,
     "reward": {
