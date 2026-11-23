@@ -431,7 +431,7 @@ namespace SAD_Character_Creator
         {
             if (overview is null || overview.IsDisposed)
             {
-                overview = new ActivityOverview(dataStore.Activities, EditExistingActivity);
+                overview = new ActivityOverview(dataStore.Activities, dataStore.Attributes, dataStore.Traits, EditExistingActivity);
                 overview.Show(this);
             }
             else

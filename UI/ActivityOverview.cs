@@ -4,13 +4,18 @@ namespace SAD_Character_Creator
     internal class ActivityOverview : Form
     {
         private readonly Dictionary<int, Activity> activities;
+        private readonly IReadOnlyDictionary<int, Attribute> attributes;
+        private readonly IReadOnlyDictionary<int, Trait> traits;
         private readonly Func<Activity, IWin32Window, bool> editActivity;
         private readonly TreeView tvwTree = new();
         private readonly RichTextBox txtDetails = new();
 
-        public ActivityOverview(Dictionary<int, Activity> activities, Func<Activity, IWin32Window, bool> editActivity)
+        public ActivityOverview(Dictionary<int, Activity> activities, IReadOnlyDictionary<int, Attribute> attributes,
+            IReadOnlyDictionary<int, Trait> traits, Func<Activity, IWin32Window, bool> editActivity)
         {
             this.activities = activities;
+            this.attributes = attributes;
+            this.traits = traits;
             this.editActivity = editActivity;
 
             Text = "Activity overview";
@@ -224,6 +229,31 @@ namespace SAD_Character_Creator
                 Append(string.Join($"  OR{nl}", activity.Prerequisites.Select(p =>
                     "  " + string.Join(" AND ", p.RequiredActivityIds.Select(NameOf)) + nl)));
             }
+
+            Reward reward = activity.Reward;
+            Append($"{nl}Rewards:{nl}", bold);
+            List<string> rewardLines = [];
+            if (reward.Cash != 0)
+            {
+                rewardLines.Add($"Cash: {reward.Cash}");
+            }
+            foreach (AttributeValue av in reward.AttributeValues)
+            {
+                string attrName = attributes.TryGetValue(av.AttributeId, out Attribute? attr) ? attr.Name : $"<missing #{av.AttributeId}>";
+                string line = $"{attrName}: {(av.Value >= 0 ? "+" : "")}{av.Value}";
+                if (av.Inclination is not null)
+                {
+                    line += $" ({av.Inclination})";
+                }
+                rewardLines.Add(line);
+            }
+            foreach (int traitId in reward.TraitIds)
+            {
+                rewardLines.Add("Trait: " + (traits.TryGetValue(traitId, out Trait? trait) ? trait.Name : $"<missing #{traitId}>"));
+            }
+            Append(rewardLines.Count == 0
+                ? $"  None{nl}"
+                : string.Concat(rewardLines.Select(l => $"  {l}{nl}")));
 
             List<Activity> unlocks = UnlockedBy(activity).ToList();
             Append($"{nl}Leads to:{nl}", bold);
