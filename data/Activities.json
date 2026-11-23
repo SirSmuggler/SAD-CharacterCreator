@@ -725,11 +725,6 @@
     "prerequisites": [
       {
         "requiredActivityIds": [
-          6
-        ]
-      },
-      {
-        "requiredActivityIds": [
           4
         ]
       },
@@ -928,5 +923,56 @@
       "cash": 0
     },
     "prerequisites": []
+  },
+  {
+    "id": 44,
+    "name": "Culinary gardening",
+    "description": "How to start your own kitchen garden. Practical tips on what to grow and what to cook with the produce.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [],
+      "attributeValues": [
+        {
+          "attributeId": 7,
+          "value": 1
+        },
+        {
+          "attributeId": 5,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": []
+  },
+  {
+    "id": 45,
+    "name": "Backpacking",
+    "description": "Months spent trekking through remote wilderness, carrying everything needed on your back.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        22
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 2,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          2
+        ]
+      },
+      {
+        "requiredActivityIds": [
+          43
+        ]
+      }
+    ]
   }
 ]
