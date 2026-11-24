@@ -38,8 +38,8 @@ namespace SAD_Character_Creator
             {
                 tbxName.ReadOnly = true;
                 tbxLastName.ReadOnly = true;
-                tbxDescription.ReadOnly = true;
                 btnStartYear.Visible = false;
+                FormClosing += (_, _) => character.Description = tbxDescription.Text;
                 btnOk.Visible = false;
                 btnCancel.Text = "Close";
                 AcceptButton = btnCancel;
