@@ -12,13 +12,15 @@ Equipment shop:
 
 Team creation process:
 - Easier overview of team members and their stats.
+- Better overview of activities when selecting what to do for the year. With more activities it's hard to get a good overview of what is available, there is a lot to read.
+  - Colorcoding or icons for different types of activities? Attribute increas, traits, money, etc. Some activities have a mix of rewards though.
 - Let events affect opinions of team members about each other?
 
 
 Monkey work:
 - Add more of the items from game.
 - Better descriptions and/or actual data fields for things like clothing. Temperature modifiers and protection values f.ex.
-- Calculate appropriate starting funds for the differens scenarios.
+- Calculate appropriate starting funds for the differens scenarios (done for trading and hope, military is just a very rough estimate).
 
 Creative work:
 - Add more events.
