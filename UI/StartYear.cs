@@ -25,8 +25,8 @@ namespace SAD_Character_Creator
             this.character = character;
             this.activities = activities;
 
-            cbxSemester1.DisplayMember = nameof(Activity.Name);
-            cbxSemester2.DisplayMember = nameof(Activity.Name);
+            cbxSemester1.DisplayMember = nameof(Activity.SelectionName);
+            cbxSemester2.DisplayMember = nameof(Activity.SelectionName);
             cbxSemester1.DataSource = GetAvailableActivities(character.CompletedActivityIds);
             cbxSemester1.SelectedIndexChanged += CbxSemester1_SelectedIndexChanged;
             RefreshSemester2();
@@ -57,7 +57,7 @@ namespace SAD_Character_Creator
         {
             return activities.Values
                 .Where(a => a.IsAvailable(completed))
-                .OrderBy(a => a.Name)
+                .OrderBy(a => a.SelectionName)
                 .ToList();
         }
 

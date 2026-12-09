@@ -28,7 +28,7 @@ namespace SAD_Character_Creator
             ShowCharacterStatus();
             ShowCompletedActivities();
 
-            lbxActivities.DisplayMember = nameof(Activity.Name);
+            lbxActivities.DisplayMember = nameof(Activity.SelectionName);
             lbxActivities.SelectedIndexChanged += (_, _) => ShowDetails(lbxActivities.SelectedItem as Activity);
             lbxActivities.DoubleClick += (_, _) => AddSelectedActivity();
             tbxSemester1.Click += (_, _) => ShowDetails(semester1);
@@ -141,7 +141,7 @@ namespace SAD_Character_Creator
         {
             return activities.Values
                 .Where(a => a.IsAvailable(completed))
-                .OrderBy(a => a.Name)
+                .OrderBy(a => a.SelectionName)
                 .ToList();
         }
 

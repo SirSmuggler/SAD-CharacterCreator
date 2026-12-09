@@ -45,6 +45,7 @@ namespace SAD_Character_Creator
             tbxSemester2 = new TextBox();
             btnClearSemester2 = new Button();
             btnAddActivity = new Button();
+            lblLegend = new Label();
             btnOk = new Button();
             btnCancel = new Button();
             grpStatus.SuspendLayout();
@@ -141,6 +142,13 @@ namespace SAD_Character_Creator
             btnAddActivity.Text = "Add to next free semester";
             btnAddActivity.Click += btnAddActivity_Click;
             // 
+            // lblLegend
+            // 
+            lblLegend.Location = new Point( 12, 522 );
+            lblLegend.Name = "lblLegend";
+            lblLegend.Size = new Size( 472, 60 );
+            lblLegend.Text = "Legend:\r\nB = Basic (no prerequisites)    A = Advanced (has prerequisites)\r\n$ = Rewards cash    T = Rewards traits";
+            // 
             // lblSemester1
             // 
             lblSemester1.AutoSize = true;
@@ -223,6 +231,7 @@ namespace SAD_Character_Creator
             Controls.Add( grpActivities );
             Controls.Add( grpDetails );
             Controls.Add( btnAddActivity );
+            Controls.Add( lblLegend );
             Controls.Add( lblSemester1 );
             Controls.Add( tbxSemester1 );
             Controls.Add( btnClearSemester1 );
@@ -265,6 +274,7 @@ namespace SAD_Character_Creator
         private TextBox tbxSemester2;
         private Button btnClearSemester2;
         private Button btnAddActivity;
+        private Label lblLegend;
         private Button btnOk;
         private Button btnCancel;
     }

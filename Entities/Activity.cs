@@ -16,6 +16,21 @@ namespace SAD_Character_Creator
         // Multiple different paths can grant the same Activity, so a Activity can have multiple prerequisites
         public List<Prerequisite> Prerequisites { get; set; } = new List<Prerequisite>();
 
+        // Name prefixed with B (basic) or A (advanced), $ (cash reward) and T (trait reward), used when selecting activities
+        [System.Text.Json.Serialization.JsonIgnore]
+        public string SelectionName
+        {
+            get
+            {
+                List<string> prefixes = [Prerequisites.Count == 0 ? "B" : "A"];
+                if (Reward.Cash != 0)
+                    prefixes.Add("$");
+                if (Reward.TraitIds.Count > 0)
+                    prefixes.Add("T");
+                return $"{string.Join(" ", prefixes)} - {Name}";
+            }
+        }
+
         // An Activity is available if it is repeatable or has not been completed, and either has no prerequisites
         // or all required activities of at least one alternative have been completed
         public bool IsAvailable(ICollection<int> completedActivityIds)

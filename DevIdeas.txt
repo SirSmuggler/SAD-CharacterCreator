@@ -3,7 +3,9 @@ Character:
   - Simple things:
     - nickname
   - Rough:
-    - portrait, big and small (easy enough to let the user provide images, but need to figure out how to packege images into mod)
+    - portrait, big and small:
+      - (easy enough to let the user provide images, but need to figure out how to packege images into mod)
+      - Select from the avalible placeholder characters? That chooise could be used to select model and animations as well ofcource.
   - Completely out of scope (for now):
     - Character model and animations.
 
@@ -13,7 +15,8 @@ Equipment shop:
 Team creation process:
 - Easier overview of team members and their stats.
 - Better overview of activities when selecting what to do for the year. With more activities it's hard to get a good overview of what is available, there is a lot to read.
-  - Colorcoding or icons for different types of activities? Attribute increas, traits, money, etc. Some activities have a mix of rewards though.
+  - Currently a fairly simple prefix system, Basic activity (no prereqs) = B, advanced activity (one or more prereqs) = A, monetary reward = $. So for example "Moonlighting" would be "B $ - Moonlighting" and "Advanced Intellect" would be "A - Advanced intellect".
+  - Replace prefix system with actual columns for each type? That way it can be sorted by the user.
 - Let events affect opinions of team members about each other?
 
 
