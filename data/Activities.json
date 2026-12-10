@@ -900,6 +900,11 @@
         "requiredActivityIds": [
           1
         ]
+      },
+      {
+        "requiredActivityIds": [
+          7
+        ]
       }
     ]
   },
