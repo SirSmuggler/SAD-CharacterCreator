@@ -35,7 +35,11 @@ namespace SAD_Character_Creator
             grpCompleted = new GroupBox();
             lbxCompleted = new ListBox();
             grpActivities = new GroupBox();
-            lbxActivities = new ListBox();
+            lvwActivities = new ListView();
+                        colType = new ColumnHeader();
+                        colCash = new ColumnHeader();
+                        colTraits = new ColumnHeader();
+                        colName = new ColumnHeader();
             grpDetails = new GroupBox();
             tbxDetails = new TextBox();
             lblSemester1 = new Label();
@@ -101,7 +105,7 @@ namespace SAD_Character_Creator
             // 
             // grpActivities
             // 
-            grpActivities.Controls.Add( lbxActivities );
+            grpActivities.Controls.Add( lvwActivities );
             grpActivities.Location = new Point( 224, 80 );
             grpActivities.Name = "grpActivities";
             grpActivities.Size = new Size( 260, 400 );
@@ -109,11 +113,36 @@ namespace SAD_Character_Creator
             grpActivities.TabStop = false;
             grpActivities.Text = "Available activities";
             // 
-            // lbxActivities
+            // lvwActivities
             // 
-            lbxActivities.Dock = DockStyle.Fill;
-            lbxActivities.Name = "lbxActivities";
-            lbxActivities.TabIndex = 0;
+            lvwActivities.Columns.AddRange( new ColumnHeader[] { colType, colCash, colTraits, colName } );
+            lvwActivities.Dock = DockStyle.Fill;
+            lvwActivities.FullRowSelect = true;
+            lvwActivities.HideSelection = false;
+            lvwActivities.MultiSelect = false;
+            lvwActivities.Name = "lvwActivities";
+            lvwActivities.TabIndex = 0;
+            lvwActivities.View = View.Details;
+            // 
+            // colType
+            // 
+            colType.Text = "B/A";
+            colType.Width = 40;
+            // 
+            // colCash
+            // 
+            colCash.Text = "$";
+            colCash.Width = 30;
+            // 
+            // colTraits
+            // 
+            colTraits.Text = "T";
+            colTraits.Width = 30;
+            // 
+            // colName
+            // 
+            colName.Text = "Activity";
+            colName.Width = 130;
             // 
             // grpDetails
             // 
@@ -264,7 +293,11 @@ namespace SAD_Character_Creator
         private GroupBox grpCompleted;
         private ListBox lbxCompleted;
         private GroupBox grpActivities;
-        private ListBox lbxActivities;
+        private ListView lvwActivities;
+        private ColumnHeader colType;
+        private ColumnHeader colCash;
+        private ColumnHeader colTraits;
+        private ColumnHeader colName;
         private GroupBox grpDetails;
         private TextBox tbxDetails;
         private Label lblSemester1;

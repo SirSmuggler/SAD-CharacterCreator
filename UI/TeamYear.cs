@@ -10,6 +10,9 @@ namespace SAD_Character_Creator
         private readonly IReadOnlyDictionary<int, Trait> traits;
         private Activity? semester1;
         private Activity? semester2;
+        private List<Activity> availableActivities = [];
+        private int sortColumn = 3;
+        private bool sortAscending = true;
 
         public List<Activity> SelectedActivities { get; } = [];
 
@@ -28,14 +31,56 @@ namespace SAD_Character_Creator
             ShowCharacterStatus();
             ShowCompletedActivities();
 
-            lbxActivities.DisplayMember = nameof(Activity.SelectionName);
-            lbxActivities.SelectedIndexChanged += (_, _) => ShowDetails(lbxActivities.SelectedItem as Activity);
-            lbxActivities.DoubleClick += (_, _) => AddSelectedActivity();
+            lvwActivities.SelectedIndexChanged += (_, _) => ShowDetails(SelectedActivity);
+            lvwActivities.DoubleClick += (_, _) => AddSelectedActivity();
+            lvwActivities.ColumnClick += (_, e) => SortActivities(e.Column);
+            lvwActivities.ClientSizeChanged += (_, _) => FitNameColumn();
             tbxSemester1.Click += (_, _) => ShowDetails(semester1);
             tbxSemester2.Click += (_, _) => ShowDetails(semester2);
             RefreshActivities();
 
-            ShowDetails(lbxActivities.SelectedItem as Activity);
+            ShowDetails(SelectedActivity);
+        }
+
+        private Activity? SelectedActivity =>
+            lvwActivities.SelectedItems.Count > 0 ? lvwActivities.SelectedItems[0].Tag as Activity : null;
+
+        // Clicking the sorted column again reverses the order
+        private void SortActivities(int column)
+        {
+            sortAscending = column != sortColumn || !sortAscending;
+            sortColumn = column;
+            ShowActivities();
+        }
+
+        private void ShowActivities()
+        {
+            Activity? selected = SelectedActivity;
+            IEnumerable<ListViewItem> items = availableActivities.Select(a => new ListViewItem(
+                [a.Prerequisites.Count == 0 ? "B" : "A", a.Reward.Cash != 0 ? "$" : "", a.Reward.TraitIds.Count > 0 ? "T" : "", a.Name]) { Tag = a });
+            items = sortAscending
+                ? items.OrderBy(i => i.SubItems[sortColumn].Text).ThenBy(i => i.SubItems[colName.Index].Text)
+                : items.OrderByDescending(i => i.SubItems[sortColumn].Text).ThenBy(i => i.SubItems[colName.Index].Text);
+
+            lvwActivities.BeginUpdate();
+            lvwActivities.Items.Clear();
+            foreach (ListViewItem item in items)
+            {
+                lvwActivities.Items.Add(item);
+                if (item.Tag == selected)
+                {
+                    item.Selected = true;
+                }
+            }
+            lvwActivities.EndUpdate();
+            FitNameColumn();
+        }
+
+        // The Activity column takes whatever width the other columns leave, which changes when the scrollbar appears
+        private void FitNameColumn()
+        {
+            int otherWidth = colType.Width + colCash.Width + colTraits.Width;
+            colName.Width = Math.Max(50, lvwActivities.ClientSize.Width - otherWidth);
         }
 
         // The list shows
@@ -48,12 +93,8 @@ namespace SAD_Character_Creator
                 completed.Add(semester1.Id);
             }
 
-            Activity? selected = lbxActivities.SelectedItem as Activity;
-            lbxActivities.DataSource = GetAvailableActivities(completed);
-            if (selected is not null && lbxActivities.Items.Contains(selected))
-            {
-                lbxActivities.SelectedItem = selected;
-            }
+            availableActivities = GetAvailableActivities(completed);
+            ShowActivities();
 
             tbxSemester1.Text = semester1?.Name ?? "";
             tbxSemester2.Text = semester2?.Name ?? "";
@@ -64,7 +105,7 @@ namespace SAD_Character_Creator
 
         private void AddSelectedActivity()
         {
-            if (lbxActivities.SelectedItem is not Activity activity)
+            if (SelectedActivity is not Activity activity)
             {
                 return;
             }
@@ -141,7 +182,6 @@ namespace SAD_Character_Creator
         {
             return activities.Values
                 .Where(a => a.IsAvailable(completed))
-                .OrderBy(a => a.SelectionName)
                 .ToList();
         }
 
