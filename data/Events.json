@@ -78,7 +78,7 @@
   {
     "id": 3,
     "name": "VR simulator time",
-    "description": "The team has an opportunity to rent a timeslot in the ship's training VR simulator. It will cost a pretty penny, and there is only one timeslot available.",
+    "description": "The team has an opportunity to rent a timeslot in the ship\u0027s training VR simulator. It will cost a pretty penny, and there is only one timeslot available.",
     "classification": "Positive",
     "repeatable": true,
     "endOfYear": false,
@@ -439,6 +439,44 @@
             "type": "Attribute",
             "value": -1,
             "attributeId": -1,
+            "inclination": null,
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": null,
+            "relaxationId": null,
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Robbed!",
+    "description": "You know it was a bad idea to wander aimlessly around these shady parts of the ship. Bordebom makes you recless.",
+    "classification": "Negative",
+    "repeatable": false,
+    "endOfYear": false,
+    "journey": true,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": {
+      "type": "Team",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
+    "conditions": [],
+    "options": [
+      {
+        "label": "OK",
+        "cost": 0,
+        "effects": [
+          {
+            "type": "Credits",
+            "value": -800,
+            "attributeId": null,
             "inclination": null,
             "traitId": null,
             "equipmentId": null,

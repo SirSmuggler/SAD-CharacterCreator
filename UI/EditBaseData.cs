@@ -47,6 +47,7 @@ namespace SAD_Character_Creator
             lvwEvents.Columns.Add("Type", 100);
             lvwEvents.Columns.Add("When", 100);
             lvwEvents.DoubleClick += (_, _) => EditSelectedEvent();
+            lvwEvents.ColumnClick += LvwEvents_ColumnClick;
 
             Button btnAdd = new() { Text = "Add", Location = new Point(10, 352), Size = new Size(112, 27) };
             Button btnRemove = new() { Text = "Remove", Location = new Point(132, 352), Size = new Size(112, 27) };
@@ -60,6 +61,40 @@ namespace SAD_Character_Creator
             tabBaseData.TabPages.Add(page);
 
             RefreshEvents(null);
+        }
+
+        private void LvwEvents_ColumnClick(object? sender, ColumnClickEventArgs e)
+        {
+            if (lvwEvents.ListViewItemSorter is EventColumnComparer current && current.Column == e.Column)
+            {
+                current.Descending = !current.Descending;
+            }
+            else
+            {
+                lvwEvents.ListViewItemSorter = new EventColumnComparer { Column = e.Column };
+            }
+            lvwEvents.Sort();
+            lvwEvents.SelectedItems.Cast<ListViewItem>().FirstOrDefault()?.EnsureVisible();
+        }
+
+        private sealed class EventColumnComparer : System.Collections.IComparer
+        {
+            public int Column { get; init; }
+            public bool Descending { get; set; }
+
+            public int Compare(object? x, object? y)
+            {
+                if (x is not ListViewItem a || y is not ListViewItem b)
+                {
+                    return 0;
+                }
+                int result = string.Compare(a.SubItems[Column].Text, b.SubItems[Column].Text, StringComparison.CurrentCultureIgnoreCase);
+                if (result == 0 && Column != 0)
+                {
+                    result = string.Compare(a.Text, b.Text, StringComparison.CurrentCultureIgnoreCase);
+                }
+                return Descending ? -result : result;
+            }
         }
 
         private GameEvent? SelectedEvent => lvwEvents.SelectedItems.Count > 0 ? lvwEvents.SelectedItems[0].Tag as GameEvent : null;
