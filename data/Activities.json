@@ -979,5 +979,30 @@
         ]
       }
     ]
+  },
+  {
+    "id": 46,
+    "name": "Officer Training",
+    "description": "Learn how to efficiently lead others in battle.",
+    "repeatable": false,
+    "reward": {
+      "traitIds": [
+        48
+      ],
+      "attributeValues": [
+        {
+          "attributeId": 3,
+          "value": 1
+        }
+      ],
+      "cash": 0
+    },
+    "prerequisites": [
+      {
+        "requiredActivityIds": [
+          11
+        ]
+      }
+    ]
   }
 ]

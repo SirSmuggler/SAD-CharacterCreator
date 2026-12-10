@@ -297,7 +297,7 @@
     "id": 50,
     "name": "Bad Memmory",
     "description": "Learns skills slower.",
-    "isNegative": false
+    "isNegative": true
   },
   {
     "id": 51,
