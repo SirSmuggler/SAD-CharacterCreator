@@ -488,5 +488,95 @@
         ]
       }
     ]
+  },
+  {
+    "id": 14,
+    "name": "Inspirational lecture",
+    "description": "\u003CCharacter\u003E attends an inspirational lecture.",
+    "classification": "Positive",
+    "repeatable": true,
+    "endOfYear": true,
+    "journey": true,
+    "scenarioIds": [],
+    "difficultyIds": [],
+    "target": {
+      "type": "RandomMembers",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
+    "conditions": [],
+    "options": [
+      {
+        "label": "OK",
+        "cost": 0,
+        "effects": [
+          {
+            "type": "SetInclination",
+            "value": 0,
+            "attributeId": -1,
+            "inclination": "Interested",
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": null,
+            "relaxationId": null,
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Brutal robbery",
+    "description": "When wandering aimlessly through a dimly lit area of the ship \u003CCharcter\u003E is brutlay assulted and robbed. Head trauma has caused some cognitive loss...",
+    "classification": "Negative",
+    "repeatable": false,
+    "endOfYear": false,
+    "journey": true,
+    "scenarioIds": [],
+    "difficultyIds": [
+      "VeryHard"
+    ],
+    "target": {
+      "type": "Team",
+      "count": 1,
+      "attributeId": null,
+      "traitId": null
+    },
+    "conditions": [],
+    "options": [
+      {
+        "label": "OK",
+        "cost": 0,
+        "effects": [
+          {
+            "type": "Attribute",
+            "value": -1,
+            "attributeId": -1,
+            "inclination": null,
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": null,
+            "relaxationId": null,
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          },
+          {
+            "type": "Credits",
+            "value": -1000,
+            "attributeId": null,
+            "inclination": null,
+            "traitId": null,
+            "equipmentId": null,
+            "foodId": null,
+            "relaxationId": null,
+            "markupPercent": 0,
+            "itemsPerCategory": 2
+          }
+        ]
+      }
+    ]
   }
 ]
