@@ -492,7 +492,7 @@
   {
     "id": 14,
     "name": "Inspirational lecture",
-    "description": "\u003CCharacter\u003E attends an inspirational lecture.",
+    "description": "\u003CCharacter\u003E attends an inspirational lecture. They now have a more positive attitude towards...",
     "classification": "Positive",
     "repeatable": true,
     "endOfYear": true,
@@ -514,7 +514,7 @@
           {
             "type": "SetInclination",
             "value": 0,
-            "attributeId": -1,
+            "attributeId": null,
             "inclination": "Interested",
             "traitId": null,
             "equipmentId": null,

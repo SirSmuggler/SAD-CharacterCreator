@@ -16,10 +16,15 @@ Team creation process:
 - Easier overview of team members and their stats.
 - Better overview of activities when selecting what to do for the year. Currently you have to click on each activity to see what it does.
 - Let events affect opinions of team members about each other?
+  - Can opinion be set without a relationship? (I think so, but need to check)
 
 
 Monkey work:
 - Add more of the items from game.
+  - Mech core
+  - Power pack
+  - CPU core
+  - Any other things of interest?
 - Better descriptions and/or actual data fields for things like clothing. Temperature modifiers and protection values f.ex.
 - Calculate appropriate starting funds for the differens scenarios (done for trading and hope, military is just a very rough estimate).
 
