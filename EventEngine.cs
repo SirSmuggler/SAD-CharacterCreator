@@ -94,10 +94,10 @@ namespace SAD_Character_Creator
             return pool.Count == 0 ? null : pool[random.Next(pool.Count)];
         }
 
-        public List<int> SelectJourneyEvents(Team team)
+        // Shuffled classification slots for the journey, events are picked per slot by SelectJourneyEvent
+        public List<EventClassification> PlanJourney(Team team)
         {
             (Scenario scenario, Difficulty difficulty) = dataStore.ResolveScenario(team);
-            Dictionary<EventClassification, List<GameEvent>> pools = GetPools(team, journey: true);
             Dictionary<EventClassification, int> counts = new()
             {
                 [EventClassification.Positive] = Difficulty.ApplyModifier(scenario.JourneyPositiveEvents, difficulty.JourneyPositiveModifier),
@@ -105,12 +105,21 @@ namespace SAD_Character_Creator
                 [EventClassification.Negative] = Difficulty.ApplyModifier(scenario.JourneyNegativeEvents, difficulty.JourneyNegativeModifier)
             };
 
-            List<int> selected = [];
+            List<EventClassification> slots = [];
             foreach ((EventClassification classification, int count) in counts)
             {
-                selected.AddRange(pools[classification].OrderBy(_ => random.Next()).Take(count).Select(e => e.Id));
+                slots.AddRange(Enumerable.Repeat(classification, count));
             }
-            return selected.OrderBy(_ => random.Next()).ToList();
+            return slots.OrderBy(_ => random.Next()).ToList();
+        }
+
+        // One random event of the classification that is available now, null if none
+        public GameEvent? SelectJourneyEvent(Team team, EventClassification classification)
+        {
+            List<GameEvent> pool = dataStore.Events.Values
+                .Where(e => e.Classification == classification && IsAvailable(e, team, journey: true))
+                .ToList();
+            return pool.Count == 0 ? null : pool[random.Next(pool.Count)];
         }
 
         // Members matching the target definition, before random selection or tie breaking

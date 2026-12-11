@@ -43,7 +43,7 @@ namespace SAD_Character_Creator
             {
                 case TeamPhase.Journey:
                     lblYear.Text = "Journey event:";
-                    lblYearValue.Text = $"{team.JourneyIndex} of {team.JourneyEventIds.Count}";
+                    lblYearValue.Text = $"{team.JourneyIndex} of {team.JourneyClassifications.Count}";
                     btnPlayYear.Text = "Next event";
                     btnPlayYear.Enabled = hasTeam;
                     break;
@@ -141,7 +141,7 @@ namespace SAD_Character_Creator
             team.CurrentYear = 0;
             team.Phase = TeamPhase.Preparation;
             team.EventHistory = [];
-            team.JourneyEventIds = [];
+            team.JourneyClassifications = [];
             team.JourneyIndex = 0;
             RefreshTeam();
         }
@@ -235,7 +235,7 @@ namespace SAD_Character_Creator
 
             try
             {
-                team.JourneyEventIds = new EventEngine(dataStore).SelectJourneyEvents(team);
+                team.JourneyClassifications = new EventEngine(dataStore).PlanJourney(team);
             }
             catch (InvalidDataException ex)
             {
@@ -243,7 +243,7 @@ namespace SAD_Character_Creator
                 return;
             }
             team.JourneyIndex = 0;
-            team.Phase = team.JourneyEventIds.Count > 0 ? TeamPhase.Journey : TeamPhase.Done;
+            team.Phase = team.JourneyClassifications.Count > 0 ? TeamPhase.Journey : TeamPhase.Done;
             RefreshTeam();
             if (team.Phase == TeamPhase.Done)
             {
@@ -254,19 +254,19 @@ namespace SAD_Character_Creator
         private void PlayJourneyEvent()
         {
             EventRunner runner = new(this, dataStore, team);
-            // Events whose conditions are no longer met when their turn comes are skipped
-            while (team.JourneyIndex < team.JourneyEventIds.Count)
+            // Slots without an available event of their classification when their turn comes are skipped
+            while (team.JourneyIndex < team.JourneyClassifications.Count)
             {
                 int index = team.JourneyIndex++;
-                if (dataStore.Events.TryGetValue(team.JourneyEventIds[index], out GameEvent? journeyEvent)
-                    && runner.Engine.IsAvailable(journeyEvent, team, journey: true))
+                GameEvent? journeyEvent = runner.Engine.SelectJourneyEvent(team, team.JourneyClassifications[index]);
+                if (journeyEvent is not null)
                 {
-                    runner.Run(journeyEvent, $"Journey event {index + 1} of {team.JourneyEventIds.Count}", journey: true);
+                    runner.Run(journeyEvent, $"Journey event {index + 1} of {team.JourneyClassifications.Count}", journey: true);
                     break;
                 }
             }
 
-            if (team.JourneyIndex >= team.JourneyEventIds.Count)
+            if (team.JourneyIndex >= team.JourneyClassifications.Count)
             {
                 team.Phase = TeamPhase.Done;
                 MessageBox.Show(this, "The team has arrived at the planet and is ready to be exported.", "Journey complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -330,7 +330,7 @@ namespace SAD_Character_Creator
             team.CurrentYear = loaded.CurrentYear;
             team.Phase = loaded.Phase;
             team.EventHistory = loaded.EventHistory;
-            team.JourneyEventIds = loaded.JourneyEventIds;
+            team.JourneyClassifications = loaded.JourneyClassifications;
             team.JourneyIndex = loaded.JourneyIndex;
             RefreshTeam();
         }

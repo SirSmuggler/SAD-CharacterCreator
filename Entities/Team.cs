@@ -17,8 +17,8 @@ namespace SAD_Character_Creator
         public int CurrentYear { get; set; }
         public TeamPhase Phase { get; set; } = TeamPhase.Preparation;
         public List<EventRecord> EventHistory { get; set; } = new();
-        // Events selected for the journey and the number already played
-        public List<int> JourneyEventIds { get; set; } = new();
+        // Classification of each journey event slot and the number already played. The event is picked when its slot is played
+        public List<EventClassification> JourneyClassifications { get; set; } = new();
         public int JourneyIndex { get; set; }
     }
 

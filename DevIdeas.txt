@@ -14,9 +14,7 @@ Equipment shop:
 
 Team creation process:
 - Easier overview of team members and their stats.
-- Better overview of activities when selecting what to do for the year. With more activities it's hard to get a good overview of what is available, there is a lot to read.
-  - Currently a fairly simple prefix system, Basic activity (no prereqs) = B, advanced activity (one or more prereqs) = A, monetary reward = $. So for example "Moonlighting" would be "B $ - Moonlighting" and "Advanced Intellect" would be "A - Advanced intellect".
-  - Replace prefix system with actual columns for each type? That way it can be sorted by the user.
+- Better overview of activities when selecting what to do for the year. Currently you have to click on each activity to see what it does.
 - Let events affect opinions of team members about each other?
 
 
