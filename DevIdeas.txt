@@ -8,6 +8,7 @@ Character:
       - Select from the avalible placeholder characters? That chooise could be used to select model and animations as well ofcource.
   - Completely out of scope (for now):
     - Character model and animations.
+- Add health conditions?
 
 Equipment shop:
 - More categories?
@@ -18,6 +19,9 @@ Team creation process:
 - Let events affect opinions of team members about each other?
   - Can opinion be set without a relationship? (I think so, but need to check)
 
+Export:
+- Placeholder selection should be changed to consider the whole team so the first member doesn't take a placeholder better suited for an other member.
+- Create a compleate mod, not just the items.lua file. Shou8ld be as easy as copying the metadata.lua file as well. Possibly change the mod name.
 
 Monkey work:
 - Add more of the items from game.
@@ -26,8 +30,9 @@ Monkey work:
   - CPU core
   - Any other things of interest?
 - Better descriptions and/or actual data fields for things like clothing. Temperature modifiers and protection values f.ex.
-- Calculate appropriate starting funds for the differens scenarios (done for trading and hope, military is just a very rough estimate).
+- Calculate appropriate starting funds for the different scenarios (done for trading and hope, military is just a very rough estimate).
+- Add in all the orginal charecters from the game as place holders to make the selection find better matchaes.
 
 Creative work:
-- Add more events.
-- Add more activities.
+- Add more events. (keeping the balace of types of events. F.ex. if I add a bunch of events that reward cash, the chanse that an event rewarding something else being choosen will decrease.)
+- Add more activities. (not too many, but a few more would be nice)

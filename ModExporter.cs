@@ -8,6 +8,11 @@ namespace SAD_Character_Creator
     {
         private const int MaxSkillValue = 10;
         private const int MoneyMultiplier = 1000;
+
+        // Placeholder selection weights. The portrait matters most, so age outweighs build.
+        private const double AgeWeight = 1.0;
+        private const double BmiWeight = 0.5;
+        private const double ReusePenalty = 1000;
         private const string StringPattern = "\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'";
 
         public static string Export(string template, Team team, string lootId, IReadOnlyDictionary<int, Attribute> attributes,
@@ -22,8 +27,9 @@ namespace SAD_Character_Creator
             if (placeholders.Count == 0)
                 throw new InvalidDataException("The mod template contains no placeholder characters.");
 
-            Dictionary<Gender, List<string>> placeholdersByGender = placeholders
-                .GroupBy(PlaceholderGender)
+            Dictionary<Gender, List<Placeholder>> placeholdersByGender = placeholders
+                .Select(ParsePlaceholder)
+                .GroupBy(p => p.Gender)
                 .ToDictionary(g => g.Key, g => g.ToList());
             foreach (Gender gender in team.Characters.Select(c => c.Gender).Distinct())
             {
@@ -36,7 +42,7 @@ namespace SAD_Character_Creator
 
             HashSet<string> usedIds = [];
             HashSet<string> usedTraitIds = [];
-            Dictionary<Gender, int> nextPlaceholder = [];
+            Dictionary<Placeholder, int> timesUsed = [];
             // Ids are created up front so relations can reference members exported later
             Dictionary<Guid, string> characterIds = team.Characters.ToDictionary(c => c.Id, c => CreateCharacterId(c.FirstName + c.LastName, usedIds));
             foreach (Character character in team.Characters)
@@ -47,10 +53,9 @@ namespace SAD_Character_Creator
                     usedTraitIds.Add(TraitId(trait));
                 }
 
-                List<string> candidates = placeholdersByGender[character.Gender];
-                int index = nextPlaceholder.GetValueOrDefault(character.Gender);
-                nextPlaceholder[character.Gender] = index + 1;
-                result.Append(BuildCharacter(candidates[index % candidates.Count], id, character, attributes, characterIds,
+                Placeholder placeholder = SelectPlaceholder(placeholdersByGender[character.Gender], character, timesUsed);
+                timesUsed[placeholder] = timesUsed.GetValueOrDefault(placeholder) + 1;
+                result.Append(BuildCharacter(placeholder.Block, id, character, attributes, characterIds,
                     clothing.GetValueOrDefault(character.Id) ?? [])).Append('\n');
             }
 
@@ -73,6 +78,58 @@ namespace SAD_Character_Creator
         {
             Match match = Regex.Match(block, "(?m)^\\tid = \"(.*?)\",$");
             return match.Success ? match.Groups[1].Value : null;
+        }
+
+        private sealed record Placeholder(string Block, Gender Gender, int? Age, int? HeightCm, int? WeightKg);
+
+        // The game stores height in millimeters and weight in grams
+        private static Placeholder ParsePlaceholder(string block)
+        {
+            int? height = ReadInt(block, "Height");
+            int? weight = ReadInt(block, "Weight");
+            return new Placeholder(block, PlaceholderGender(block), ReadInt(block, "Age"), height / 10, weight / 1000);
+        }
+
+        private static int? ReadInt(string block, string name)
+        {
+            Match match = Regex.Match(block, $"(?m)^\\t{name} = (\\d+),$");
+            return match.Success ? int.Parse(match.Groups[1].Value) : null;
+        }
+
+        // Lowest score wins; ties go to the placeholder listed first in the template
+        private static Placeholder SelectPlaceholder(List<Placeholder> candidates, Character character, Dictionary<Placeholder, int> timesUsed)
+        {
+            return candidates.MinBy(p => PlaceholderScore(p, character) + timesUsed.GetValueOrDefault(p) * ReusePenalty)!;
+        }
+
+        private static double PlaceholderScore(Placeholder placeholder, Character character)
+        {
+            return AgeScore(placeholder, character) + BmiScore(placeholder, character);
+        }
+
+        private static double AgeScore(Placeholder placeholder, Character character)
+        {
+            if (placeholder.Age is not int age)
+                return 0;
+            return AgeWeight * Math.Abs(age - character.Age);
+        }
+
+        // Unknown measurements do not count as a mismatch
+        private static double BmiScore(Placeholder placeholder, Character character)
+        {
+            double? placeholderBmi = Bmi(placeholder.HeightCm ?? 0, placeholder.WeightKg ?? 0);
+            double? characterBmi = Bmi(character.Height, character.Weight);
+            if (placeholderBmi is null || characterBmi is null)
+                return 0;
+            return BmiWeight * Math.Abs(placeholderBmi.Value - characterBmi.Value);
+        }
+
+        private static double? Bmi(int heightCm, int weightKg)
+        {
+            if (heightCm <= 0 || weightKg <= 0)
+                return null;
+            double meters = heightCm / 100.0;
+            return weightKg / (meters * meters);
         }
 
         // Female placeholders may only define PerceivedGender, so that is checked first
