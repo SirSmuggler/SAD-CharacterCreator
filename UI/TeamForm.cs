@@ -343,19 +343,22 @@ namespace SAD_Character_Creator
                 return;
             }
 
-            using SaveFileDialog dialog = new()
-            {
-                Filter = "Lua files (*.lua)|*.lua|All files (*.*)|*.*",
-                FileName = "items.lua"
-            };
+            using ExportModDialog dialog = new();
             if (dialog.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            string modPath = Path.Combine(dialog.ParentPath, dialog.ModName);
+            if (Directory.Exists(modPath)
+                && MessageBox.Show(this, $"The folder '{modPath}' already exists. Overwrite the mod files?", "Export to mod", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
             {
                 return;
             }
 
             try
             {
-                dataStore.ExportTeamToMod(dialog.FileName, team, clothing.Assignments);
+                dataStore.ExportTeamToMod(dialog.ParentPath, dialog.ModName, team, clothing.Assignments);
             }
             catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
             {

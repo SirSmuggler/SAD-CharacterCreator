@@ -15,6 +15,22 @@ namespace SAD_Character_Creator
         private const double ReusePenalty = 1000;
         private const string StringPattern = "\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'";
 
+        // Replaces the title and description in the template metadata.lua, the rest is copied as is
+        public static string ExportMetadata(string template, string title, string description)
+        {
+            string result = ReplaceMetadataValue(template, "title", title);
+            return ReplaceMetadataValue(result, "description", description);
+        }
+
+        private static string ReplaceMetadataValue(string template, string key, string value)
+        {
+            Regex pattern = new($"('{key}',\\s*)(?:{StringPattern})");
+            if (!pattern.IsMatch(template))
+                throw new InvalidDataException($"The mod metadata template contains no '{key}'.");
+            string escaped = "\"" + value.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", "").Replace("\n", "\\n") + "\"";
+            return pattern.Replace(template, m => m.Groups[1].Value + escaped, 1);
+        }
+
         public static string Export(string template, Team team, string lootId, IReadOnlyDictionary<int, Attribute> attributes,
             IReadOnlyDictionary<string, Equipment> equipment, IReadOnlyDictionary<Guid, List<string>> clothing)
         {

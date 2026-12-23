@@ -109,15 +109,31 @@ namespace SAD_Character_Creator
             return team;
         }
 
-        public void ExportTeamToMod(string path, Team team, IReadOnlyDictionary<Guid, List<string>> clothing)
+        // Creates a complete mod folder named after the mod, containing metadata.lua and items.lua
+        public void ExportTeamToMod(string parentPath, string modName, Team team, IReadOnlyDictionary<Guid, List<string>> clothing)
         {
-            string templatePath = Path.Combine(dataDirectory, "SAD_CC_CompanionMod", "items.lua");
-            string template = File.ReadAllText(templatePath);
-            (Scenario scenario, Difficulty difficulty) = ResolveScenario(team);
-            string lua = ModExporter.Export(template, team, scenario.GetLootId(difficulty), Attributes, Equipment, clothing);
+            if (!ExportModDialog.IsValidName(modName))
+                throw new InvalidDataException($"Invalid mod name '{modName}'.");
 
+            string templateDirectory = Path.Combine(dataDirectory, "SAD_CC_CompanionMod");
+            string itemsTemplate = File.ReadAllText(Path.Combine(templateDirectory, "items.lua"));
+            string metadataTemplate = File.ReadAllText(Path.Combine(templateDirectory, "metadata.lua"));
+            (Scenario scenario, Difficulty difficulty) = ResolveScenario(team);
+            string items = ModExporter.Export(itemsTemplate, team, scenario.GetLootId(difficulty), Attributes, Equipment, clothing);
+
+            string description = $"Scenario: {scenario.Name}\nDifficulty: {difficulty.Name}\nMembers: {string.Join(", ", team.Characters.Select(c => c.FullName))}";
+            string metadata = ModExporter.ExportMetadata(metadataTemplate, modName, description);
+
+            string modPath = Path.Combine(parentPath, modName);
+            Directory.CreateDirectory(modPath);
+            WriteFileAtomic(Path.Combine(modPath, "metadata.lua"), metadata);
+            WriteFileAtomic(Path.Combine(modPath, "items.lua"), items);
+        }
+
+        private static void WriteFileAtomic(string path, string content)
+        {
             string tempPath = path + ".tmp";
-            File.WriteAllText(tempPath, lua);
+            File.WriteAllText(tempPath, content);
             File.Move(tempPath, path, overwrite: true);
         }
 

@@ -21,7 +21,9 @@ Team creation process:
 
 Export:
 - Placeholder selection should be changed to consider the whole team so the first member doesn't take a placeholder better suited for an other member.
-- Create a compleate mod, not just the items.lua file. Shou8ld be as easy as copying the metadata.lua file as well. Possibly change the mod name.
+- Mabye generate a new id for the mod when exporting. That would make it easier to have multiple team mods installed at the same time.
+- Investigate if 'saved', 1794843428 is some kind of date time format. If so, convert the date and time for the save and insert instead of copying from the reference.
+- Mabye insert "SAD CC" as author? Or just change it in the reference file to what you want.
 
 Monkey work:
 - Add more of the items from game.
@@ -38,4 +40,4 @@ Creative work:
 
 Web version of the team builder:
 - In todays internet climate, it's unresonable to expect people to download an exe file to use the team builder. A web version would be much more accessible.
-- Even if I can make a web version, where would I host it?
+- Even if I can make a web version, where would I host it? It's a hobby project that will not generate any revenue so it has to be free or very cheap.

@@ -42,6 +42,11 @@ namespace SAD_Character_Creator
                 grid.Controls.Add(Caption(Categories[c]), c + 1, 0);
             }
 
+            // Preselect what the team has available, handing out each item no more times than its quantity
+            Dictionary<string, int> remaining = team.Equipment
+                .GroupBy(s => s.EquipmentId)
+                .ToDictionary(g => g.Key, g => g.Sum(s => s.Quantity));
+
             for (int r = 0; r < team.Characters.Count; r++)
             {
                 Character character = team.Characters[r];
@@ -58,7 +63,12 @@ namespace SAD_Character_Creator
 
                     ComboBox selector = new() { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill, DisplayMember = nameof(ClothingOption.Name) };
                     selector.Items.AddRange([.. options]);
-                    selector.SelectedIndex = 0;
+                    int selected = options.FindIndex(1, o => remaining.GetValueOrDefault(o.Id) > 0);
+                    if (selected > 0)
+                    {
+                        remaining[options[selected].Id]--;
+                    }
+                    selector.SelectedIndex = Math.Max(selected, 0);
                     selector.Enabled = options.Count > 1;
                     selectors[(character.Id, category)] = selector;
                     grid.Controls.Add(selector, c + 1, r + 1);
