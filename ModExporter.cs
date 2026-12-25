@@ -19,7 +19,17 @@ namespace SAD_Character_Creator
         public static string ExportMetadata(string template, string title, string description)
         {
             string result = ReplaceMetadataValue(template, "title", title);
-            return ReplaceMetadataValue(result, "description", description);
+            result = ReplaceMetadataValue(result, "description", description);
+            return ReplaceSavedTimestamp(result, DateTimeOffset.UtcNow);
+        }
+
+        // 'saved' is a Unix timestamp (seconds since 1970-01-01 UTC)
+        private static string ReplaceSavedTimestamp(string template, DateTimeOffset saved)
+        {
+            Regex pattern = new(@"('saved',\s*)\d+");
+            if (!pattern.IsMatch(template))
+                throw new InvalidDataException("The mod metadata template contains no 'saved'.");
+            return pattern.Replace(template, m => m.Groups[1].Value + saved.ToUnixTimeSeconds(), 1);
         }
 
         private static string ReplaceMetadataValue(string template, string key, string value)
