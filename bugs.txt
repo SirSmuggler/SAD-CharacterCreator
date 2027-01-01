@@ -1,4 +1,2 @@
 Web:
 - Export to mod gives "An unhandled error has occurred. Reload"
-- You can not edit character bio (description) in the character details window.
-  - Fixed, not tested.

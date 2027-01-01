@@ -368,9 +368,10 @@ else
             (string metadata, string items) = Store.BuildMod(modName, team, clothing, Data.ItemsTemplate, Data.MetadataTemplate);
             zip = ModZip.Create(modName, metadata, items);
         }
-        catch (InvalidDataException ex)
+        catch (Exception ex)
         {
-            await Dialogs.Message("Failed to export team", ex.Message);
+            Console.Error.WriteLine(ex);
+            await Dialogs.Message("Failed to export team", $"{ex.GetType().Name}: {ex.Message}");
             return;
         }
 
