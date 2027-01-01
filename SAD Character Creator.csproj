@@ -24,7 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include=".github\workflows\deploy-web.yml" />
+    <Folder Include=".github\workflows\" />
   </ItemGroup>
 
 </Project>
