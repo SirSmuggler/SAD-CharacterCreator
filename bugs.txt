@@ -2,3 +2,4 @@ Web:
 - When double clicking an activity to add it to a semester, an other activity is added instead of the one that was double clicked. This is proboly due to singleclick on an activity displays information on it and that changres the layout so an other activity ends up under the mous cursor.
   - Fixed, not tested.
 - Export to mod gives "An unhandled error has occurred. Reload"
+- You can not edit character bio (description) in the character details window.

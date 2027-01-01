@@ -97,12 +97,14 @@ tr.clickable:hover, tr.selected { background: #2f3a4a; }
     max-width: min(1100px, 95vw);
     max-height: 90vh;
     overflow: auto;
+    scrollbar-gutter: stable;
     min-width: 320px;
 }
 
 .columns { display: flex; gap: 12px; flex-wrap: wrap; }
 .columns > * { flex: 1; min-width: 240px; }
 .details { height: 200px; overflow-y: auto; }
+.legend { height: 2.6em; margin: 0 0 6px 0; overflow: hidden; }
 .year-columns {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
