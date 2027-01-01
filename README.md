@@ -38,6 +38,8 @@ I came up with all of the functionality in this app: the features, game logic, r
 
 This project is licensed under the [GNU General Public License v3.0](LICENSE).
 
+Built with [.NET](https://dotnet.microsoft.com/) and Blazor, (c) .NET Foundation and Contributors, used under the [MIT License](https://github.com/dotnet/runtime/blob/main/LICENSE.TXT). The .NET runtime and libraries are included in the published web and desktop builds.
+
 ## Disclaimer
 
 This is an unofficial fan project. It is not affiliated with or endorsed by Haemimont Games or Paradox Interactive. *Stranded: Alien Dawn* and related names are trademarks of their respective owners.

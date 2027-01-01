@@ -26,6 +26,7 @@ Export:
 - Mabye insert "SAD CC" as author? Or just change it in the reference file to what you want.
 
 User guide:
+- With the web version now up and public as GitHub pages, I think this should be a priority.
 - Add a user guide to the team builder. It's not a common practice now adays as programs are expected to be "streamlined" and intuitive enough to not need one. But I'm old schol.
 
 Monkey work:
