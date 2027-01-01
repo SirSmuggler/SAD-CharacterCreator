@@ -1,0 +1,106 @@
+@inject GameData Data
+
+<h3>Hand out clothing</h3>
+<table>
+    <tr>
+        <th>Character</th>
+        @foreach (string category in Categories)
+        {
+            <th>@category</th>
+        }
+    </tr>
+    @foreach (Character character in Team.Characters)
+    {
+        <tr>
+            <td>@character.FullName</td>
+            @foreach (string category in Categories)
+            {
+                (Guid, string) key = (character.Id, category);
+                List<(string Id, string Name)> options = Options(category);
+                <td>
+                    <select disabled="@(options.Count == 0)" value="@selections[key]" @onchange="e => selections[key] = e.Value?.ToString() ?? string.Empty">
+                        <option value="">@None</option>
+                        @foreach ((string id, string name) in options)
+                        {
+                            <option value="@id">@name</option>
+                        }
+                    </select>
+                </td>
+            }
+        </tr>
+    }
+</table>
+@if (error is not null)
+{
+    <p class="error">@error</p>
+}
+<div class="buttons">
+    <button @onclick="Ok">OK</button>
+    <button class="secondary" @onclick="() => Close(null)">Cancel</button>
+</div>
+
+@code {
+    // Same categories as the desktop clothing dialog
+    private static readonly string[] Categories = ["Hat", "Shirt", "Pants", "Jacket", "Shoes"];
+    private const string None = "(none)";
+
+    [Parameter] public Team Team { get; set; } = new();
+    [Parameter] public Action<object?> Close { get; set; } = _ => { };
+
+    private readonly Dictionary<(Guid CharacterId, string Category), string> selections = [];
+    private string? error;
+
+    private static string? CategoryOf(string equipmentId) =>
+        Categories.FirstOrDefault(c => equipmentId.Contains(c, StringComparison.OrdinalIgnoreCase));
+
+    private List<(string Id, string Name)> Options(string category) => Team.Equipment
+        .Where(s => s.Quantity > 0 && CategoryOf(s.EquipmentId) == category)
+        .Select(s => (s.EquipmentId, Data.Store.Equipment.TryGetValue(s.EquipmentId, out Equipment? item) ? item.Name : s.EquipmentId))
+        .OrderBy(o => o.Item2)
+        .ToList();
+
+    // Preselect what the team has available, handing out each item no more times than its quantity
+    protected override void OnInitialized()
+    {
+        Dictionary<string, int> remaining = Team.Equipment
+            .GroupBy(s => s.EquipmentId)
+            .ToDictionary(g => g.Key, g => g.Sum(s => s.Quantity));
+
+        foreach (Character character in Team.Characters)
+        {
+            foreach (string category in Categories)
+            {
+                string selected = Options(category).Select(o => o.Id).FirstOrDefault(id => remaining.GetValueOrDefault(id) > 0) ?? "";
+                if (selected.Length > 0)
+                    remaining[selected]--;
+                selections[(character.Id, category)] = selected;
+            }
+        }
+    }
+
+    private void Ok()
+    {
+        Dictionary<Guid, List<string>> result = [];
+        Dictionary<string, int> used = [];
+        foreach (((Guid characterId, string _), string id) in selections)
+        {
+            if (id.Length == 0)
+                continue;
+            if (!result.TryGetValue(characterId, out List<string>? items))
+                result[characterId] = items = [];
+            items.Add(id);
+            used[id] = used.GetValueOrDefault(id) + 1;
+        }
+
+        foreach ((string id, int count) in used)
+        {
+            int available = Team.Equipment.Where(s => s.EquipmentId == id).Sum(s => s.Quantity);
+            if (count > available)
+            {
+                error = $"Only {available} of {id} available, but {count} were handed out.";
+                return;
+            }
+        }
+        Close(result);
+    }
+}

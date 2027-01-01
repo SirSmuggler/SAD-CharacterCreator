@@ -1,0 +1,32 @@
+<h3>Export to mod</h3>
+<div class="form-row">
+    <label>Mod name</label>
+    <input maxlength="@ModExporter.MaxModNameLength" style="width: 300px" @bind="name" />
+</div>
+<p class="muted">Letters, digits and _ only, max @ModExporter.MaxModNameLength characters. The mod is downloaded as a zip file.</p>
+@if (error is not null)
+{
+    <p class="error">@error</p>
+}
+<div class="buttons">
+    <button @onclick="Ok">Export</button>
+    <button class="secondary" @onclick="() => Close(null)">Cancel</button>
+</div>
+
+@code {
+    [Parameter] public Action<object?> Close { get; set; } = _ => { };
+
+    private string name = "SAD_CC_CompanionMod";
+    private string? error;
+
+    private void Ok()
+    {
+        string trimmed = name.Trim();
+        if (!ModExporter.IsValidModName(trimmed))
+        {
+            error = $"The mod name may only contain letters, digits and _ and be 1-{ModExporter.MaxModNameLength} characters long.";
+            return;
+        }
+        Close(trimmed);
+    }
+}
