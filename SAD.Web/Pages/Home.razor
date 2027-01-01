@@ -150,8 +150,11 @@ else
         await Files.AutoSave(DataStore.SerializeTeam(team));
     }
 
-    private Task ShowMember(Character member) =>
-        Dialogs.Show<MemberDialog, bool>(new() { ["Member"] = member });
+    private async Task ShowMember(Character member)
+    {
+        if (await Dialogs.Show<MemberDialog, bool>(new() { ["Member"] = member }))
+            await Changed();
+    }
 
     private async Task NewTeam()
     {

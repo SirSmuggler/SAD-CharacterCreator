@@ -2,10 +2,8 @@
 
 <h3>@Member.FullName</h3>
 <p class="muted">@Member.Gender, age @Member.Age@(Member.Height > 0 ? $", {Member.Height} cm, {Member.Weight} kg" : "")</p>
-@if (!string.IsNullOrWhiteSpace(Member.Description))
-{
-    <p class="pre">@Member.Description</p>
-}
+<h4>Bio</h4>
+<textarea rows="4" @bind="description" @bind:event="oninput"></textarea>
 <div class="columns">
     <div>
         <h4>Attributes</h4>
@@ -48,10 +46,22 @@
     </div>
 </div>
 <div class="buttons">
-    <button @onclick="() => Close(true)">Close</button>
+    <button @onclick="CloseDialog">Close</button>
 </div>
 
 @code {
     [Parameter] public Character Member { get; set; } = new();
     [Parameter] public Action<object?> Close { get; set; } = _ => { };
+
+    private string description = "";
+
+    protected override void OnInitialized() => description = Member.Description;
+
+    // Returns whether the bio was changed so the team can be saved
+    private void CloseDialog()
+    {
+        bool changed = description != Member.Description;
+        Member.Description = description;
+        Close(changed);
+    }
 }
