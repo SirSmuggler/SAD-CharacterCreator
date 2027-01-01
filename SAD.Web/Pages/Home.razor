@@ -39,7 +39,10 @@ else
             <h3>Members</h3>
             @if (!HasTeam)
             {
-                <p class="muted">No team yet. Press "New team" to start.</p>
+                <div class="welcome">
+                    <p>Welcome! Build a team of survivors for <em>Stranded: Alien Dawn</em>: prepare them through the years before the journey, handle the events along the way, and export the finished team as a mod for the game.</p>
+                    <p>Press <strong>New team</strong> to start. New here? Read the <a href="guide" target="_blank">quick guide</a>.</p>
+                </div>
             }
             <table>
                 @foreach (Character member in team.Characters)

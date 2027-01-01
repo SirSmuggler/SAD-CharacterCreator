@@ -1,0 +1,110 @@
+@page "/guide"
+
+<PageTitle>Guide - SAD Team Builder</PageTitle>
+
+<div class="guide">
+    <p><a href="./">&larr; Back to the team builder</a></p>
+    <h2>SAD Team Builder guide</h2>
+
+    <nav class="panel guide-toc">
+        <strong>Contents</strong>
+        <ul>
+            @foreach ((string id, string title) in Sections)
+            {
+                <li><a href="guide#@id">@title</a></li>
+            }
+        </ul>
+    </nav>
+
+    <section id="getting-started">
+        <h3>Getting started</h3>
+        <p>This tool will help you build a team of custom characters for <em>Stranded: Alien Dawn</em>. It is intended to provide a fun and RPG-like way to produce your dream team for any of the in-game scenarios.</p>
+        <p>You first select your scenario and difficulty. Then you guide your team through the preparations for the task ahead, by selecting the activities the team does to acquire skills, funds and equipment for the mission. Finally, the team embarks on the journey to the planet where the scenario takes place. On arrival, you are ready to export your team to a mod, so you can let the actual game take over.</p>
+        <p>The activity selection is the main meat and potatoes of the experience, and where you have the most control over how the team develops. The journey phase is more random and serves to add some spice to your perfectly laid plans!</p>
+    </section>
+
+    <section id="new-team">
+        <h3>Creating a team</h3>
+        <p>To create a new team, press the <strong>New team</strong> button. You can then select your scenario and difficulty. The number of team members, starting funds and number of preparation years can be adjusted manually, but we recommend leaving them at their default values.</p>
+        <p>Next, you will be asked to provide some basic information about each team member, such as their name, gender and age. Except for the description, these cannot be edited after creation, so take your time.</p>
+        <p>Finally, you have the option to add relations between team members (such as spouses or siblings). This is entirely optional. If you skip it, your members will have no special relations to each other.</p>
+    </section>
+
+    <section id="preparation">
+        <h3>Preparation years</h3>
+        <p>While your team is in the preparation phase, you choose activities for each member to perform each year. These activities help your team members increase their attributes and acquire special skills (traits), as well as earn funds for the team.</p>
+        <p>Click the <strong>Play next year</strong> button to get to the activity selection for the next year. Here you choose two activities per character that they will engage in during the year. The list of available activities has a number of columns to help you sort and find the activities you want (see the legend above the list for the meaning of each column). Click an activity in the list to see details about it, such as the rewards it gives or the new activities it unlocks.</p>
+        <p>Note:</p>
+        <ul>
+            <li>The activity list only shows activities that the character is eligible for.</li>
+            <li>Activities that reward funds generally give less per character, since funds are shared by the team.</li>
+            <li>Some activities "reward" negative traits (in exchange for stronger positive rewards). Read the rewards carefully.</li>
+        </ul>
+    </section>
+
+    <section id="events">
+        <h3>Events</h3>
+        <p>Random events can occur at the end of each year, and a series of events takes place during the journey. These events can be positive or negative, presenting choices and consequences that affect your team. They serve to introduce a bit of unpredictability and challenge. Higher difficulty levels increase the odds of negative events.</p>
+    </section>
+
+    <section id="shop">
+        <h3>Equipment shop</h3>
+        <p>In the equipment shop, you can spend the team's funds on equipment that the team will bring on the mission. Click the <strong>Equipment shop</strong> button to open the shop and view the available items.</p>
+        <p>Click an item to see details about it. You can double-click an item to quickly buy it. If you want to buy in bulk, use the quantity selector (useful for emergency rations, scrap metal and similar items that make little sense to buy just one of).</p>
+        <p>You can also return items to the shop for a full refund if you change your mind, so feel free to experiment.</p>
+        <p>The shop is available throughout the preparation phase, but closes once the team embarks on the journey.</p>
+        <p>Note:</p>
+        <ul>
+            <li>Some items are only useful in certain scenarios. Read the descriptions carefully.</li>
+            <li>During the journey, you may encounter a "black market" version of the shop that has a few select items at a reduced price. You cannot sell items on the black market.</li>
+            <li>We recommend saving some funds for the journey. You might run into the black market, and some other events may require funds as well.</li>
+            <li>Some scenarios (e.g. Military Outpost) don't use credits in the game. If you are planning for such a scenario, keep only a small part of your funds for the journey.</li>
+        </ul>
+    </section>
+
+    <section id="journey">
+        <h3>The journey</h3>
+        <p>Once all preparation years are done and you have bought what you want from the shop, it's time to embark on the journey to the planet, where the game will finally take over. Press the <strong>Start journey</strong> button to begin.</p>
+        <p>Before departure, you enter the height and weight of each team member (the game uses this to model the character, but it has no effect on gameplay).</p>
+        <p>The journey consists of a number of events that affect the team and its members. Press the <strong>Next event</strong> button to proceed through the events.</p>
+        <p>Once all events have been resolved, the team arrives at its destination. You are now ready to export the team to a mod and continue the mission in the game.</p>
+    </section>
+
+    <section id="saving">
+        <h3>Saving and loading</h3>
+        <p>At any time, you can save the team in its current state by clicking the <strong>Download team</strong> button. This downloads a JSON file containing all the team information. To load such a file, click the file selector next to <strong>Load team</strong> and choose the previously saved file. Note that loading a saved team replaces the current team.</p>
+    </section>
+
+    <section id="export">
+        <h3>Exporting and installing the mod</h3>
+        <p>When you are happy with your team, click the <strong>Export to mod</strong> button. This opens a dialog where you can hand out the team's clothing items to individual members.</p>
+        <p>After you name your mod, you get a ZIP file containing the mod files. Extract this ZIP file into the game's mod folder (TODO: provide the default path used by the game when installed through Steam).</p>
+    </section>
+
+    <section id="faq">
+        <h3>Questions and problems</h3>
+        <p>If you find any bugs or have suggestions for the project, you can report them on <a href="https://github.com/SirSmuggler/SAD-CharacterCreator/issues" target="_blank">GitHub Issues</a>.</p>
+        <p>Known issues:</p>
+        <ul>
+            <li>The Crash Landing scenario is missing. I skipped it because it didn't make thematic sense to me to "prepare" for a crash landing. It's easy enough to add if requested.</li>
+            <li>Not all difficulty levels are available yet.</li>
+            <li>The rewards for activities and events are not fully balanced yet. Cash rewards in particular probably need some adjustments.</li>
+        </ul>
+    </section>
+</div>
+
+@code {
+    // Keep in sync with the section ids above
+    private static readonly (string Id, string Title)[] Sections =
+    [
+        ("getting-started", "Getting started"),
+        ("new-team", "Creating a team"),
+        ("preparation", "Preparation years"),
+        ("events", "Events"),
+        ("shop", "Equipment shop"),
+        ("journey", "The journey"),
+        ("saving", "Saving and loading"),
+        ("export", "Exporting and installing the mod"),
+        ("faq", "Questions and problems")
+    ];
+}
