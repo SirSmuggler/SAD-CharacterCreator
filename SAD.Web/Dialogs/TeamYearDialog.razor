@@ -39,7 +39,7 @@
         <button disabled="@(details is null || !available.Contains(details) || (semester1 is not null && semester2 is not null))" @onclick="() => Add(details)">Add selected</button>
 
         <h4>Details</h4>
-        <p class="pre">@DetailsText</p>
+        <p class="pre details">@DetailsText</p>
 
         <h4>Status</h4>
         <ul>

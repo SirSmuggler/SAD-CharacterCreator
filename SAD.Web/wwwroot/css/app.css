@@ -83,8 +83,9 @@ tr.clickable:hover, tr.selected { background: #2f3a4a; }
     inset: 0;
     background: rgba(0, 0, 0, 0.6);
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
+    padding-top: 5vh;
     z-index: 10;
 }
 
@@ -101,6 +102,7 @@ tr.clickable:hover, tr.selected { background: #2f3a4a; }
 
 .columns { display: flex; gap: 12px; flex-wrap: wrap; }
 .columns > * { flex: 1; min-width: 240px; }
+.details { height: 200px; overflow-y: auto; }
 
 #blazor-error-ui {
     background: lightyellow;

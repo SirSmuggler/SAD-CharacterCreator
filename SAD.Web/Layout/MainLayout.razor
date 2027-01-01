@@ -11,7 +11,7 @@
 
 @foreach (DialogService.Entry entry in Dialogs.Open)
 {
-    <div class="modal-backdrop">
+    <div class="modal-backdrop" @key="entry">
         <div class="modal">
             <DynamicComponent Type="entry.ComponentType" Parameters="entry.Parameters" />
         </div>
