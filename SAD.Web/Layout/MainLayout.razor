@@ -1,0 +1,27 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject DialogService Dialogs
+
+<header class="top-bar">
+    <span class="title">SAD Team Builder</span>
+</header>
+<main>
+    @Body
+</main>
+
+@foreach (DialogService.Entry entry in Dialogs.Open)
+{
+    <div class="modal-backdrop">
+        <div class="modal">
+            <DynamicComponent Type="entry.ComponentType" Parameters="entry.Parameters" />
+        </div>
+    </div>
+}
+
+@code {
+    protected override void OnInitialized() => Dialogs.Changed += OnChanged;
+
+    private void OnChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Dialogs.Changed -= OnChanged;
+}

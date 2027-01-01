@@ -7,7 +7,12 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes>$(DefaultItemExcludes);SAD.Core\**;SAD.Web\**</DefaultItemExcludes>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="SAD.Core\SAD.Core.csproj" />
+  </ItemGroup>
 
   <ItemGroup>
     <None Update="data\*.json">
@@ -16,6 +21,10 @@
     <None Update="data\SAD_CC_CompanionMod\*.lua">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include=".github\workflows\deploy-web.yml" />
   </ItemGroup>
 
 </Project>

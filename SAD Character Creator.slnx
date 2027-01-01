@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="SAD Character Creator.csproj" />
+  <Project Path="SAD.Core/SAD.Core.csproj" />
+  <Project Path="SAD.Web/SAD.Web.csproj" />
 </Solution>

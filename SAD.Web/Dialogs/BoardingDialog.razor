@@ -1,0 +1,32 @@
+<h3>@Title</h3>
+<p><strong>@Character.FullName</strong></p>
+<div class="form-row"><label>Height (cm)</label><input type="number" min="100" max="250" @bind="height" /></div>
+<div class="form-row"><label>Weight (kg)</label><input type="number" min="30" max="250" @bind="weight" /></div>
+<div class="buttons">
+    <button @onclick="Ok">OK</button>
+    <button class="secondary" @onclick="() => Close(false)">Cancel</button>
+</div>
+
+@code {
+    [Parameter] public Character Character { get; set; } = new();
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public Action<object?> Close { get; set; } = _ => { };
+
+    private int height = 175;
+    private int weight = 75;
+
+    protected override void OnInitialized()
+    {
+        if (Character.Height > 0)
+            height = Math.Clamp(Character.Height, 100, 250);
+        if (Character.Weight > 0)
+            weight = Math.Clamp(Character.Weight, 30, 250);
+    }
+
+    private void Ok()
+    {
+        Character.Height = Math.Clamp(height, 100, 250);
+        Character.Weight = Math.Clamp(weight, 30, 250);
+        Close(true);
+    }
+}

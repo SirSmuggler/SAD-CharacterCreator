@@ -1,0 +1,187 @@
+@inject GameData Data
+
+<h3>@Character.FullName - year @Year of @TotalYears</h3>
+<p class="muted pre">@Character.Description</p>
+<div class="columns">
+    <div>
+        <h4>Available activities</h4>
+        <p class="muted">B = basic, A = advanced, $ = cash reward, T = trait reward. Double-click to add.</p>
+        <table>
+            <tr>
+                <th class="clickable" @onclick="() => Sort(0)">Type</th>
+                <th class="clickable" @onclick="() => Sort(1)">$</th>
+                <th class="clickable" @onclick="() => Sort(2)">T</th>
+                <th class="clickable" @onclick="() => Sort(3)">Activity</th>
+            </tr>
+            @foreach (Activity activity in SortedAvailable)
+            {
+                <tr class="clickable @(activity == details ? "selected" : "")" @onclick="() => details = activity" @ondblclick="() => Add(activity)">
+                    @foreach (string column in Columns(activity))
+                    {
+                        <td>@column</td>
+                    }
+                </tr>
+            }
+        </table>
+    </div>
+    <div>
+        <h4>Chosen</h4>
+        <div class="form-row">
+            <label>Semester 1</label>
+            <span class="clickable" @onclick="() => details = semester1">@(semester1?.Name ?? "-")</span>
+            <button class="secondary" disabled="@(semester1 is null)" @onclick="ClearSemester1">Clear</button>
+        </div>
+        <div class="form-row">
+            <label>Semester 2</label>
+            <span class="clickable" @onclick="() => details = semester2">@(semester2?.Name ?? "-")</span>
+            <button class="secondary" disabled="@(semester2 is null)" @onclick="() => semester2 = null">Clear</button>
+        </div>
+        <button disabled="@(details is null || !available.Contains(details) || (semester1 is not null && semester2 is not null))" @onclick="() => Add(details)">Add selected</button>
+
+        <h4>Details</h4>
+        <p class="pre">@DetailsText</p>
+
+        <h4>Status</h4>
+        <ul>
+            @foreach (AttributeValue value in Character.AttributeValues)
+            {
+                <li>@(Data.Store.Attributes.TryGetValue(value.AttributeId, out GameAttribute? attribute) ? attribute.Name : $"Unknown ({value.AttributeId})"): @value.Value@(value.Inclination is null ? "" : $" ({value.Inclination})")</li>
+            }
+            @foreach (Trait trait in Character.Traits)
+            {
+                <li>Trait: @trait.Name</li>
+            }
+        </ul>
+
+        <h4>Completed</h4>
+        <ul>
+            @foreach (int id in Character.CompletedActivityIds)
+            {
+                @if (Data.Store.Activities.TryGetValue(id, out Activity? done))
+                {
+                    <li class="clickable" @onclick="() => details = done">@done.Name</li>
+                }
+                else
+                {
+                    <li>Unknown (@id)</li>
+                }
+            }
+        </ul>
+    </div>
+</div>
+@if (error is not null)
+{
+    <p class="error">@error</p>
+}
+<div class="buttons">
+    <button @onclick="Ok">OK</button>
+    <button class="secondary" @onclick="() => Close(null)">Cancel</button>
+</div>
+
+@code {
+    [Parameter] public Character Character { get; set; } = new();
+    [Parameter] public int Year { get; set; }
+    [Parameter] public int TotalYears { get; set; }
+    [Parameter] public Action<object?> Close { get; set; } = _ => { };
+
+    private Activity? semester1;
+    private Activity? semester2;
+    private Activity? details;
+    private List<Activity> available = [];
+    private int sortColumn = 3;
+    private bool sortAscending = true;
+    private string? error;
+
+    protected override void OnInitialized() => RefreshAvailable();
+
+    // Semester 1 counts as completed so it unlocks follow-ups and non-repeatables are not offered twice
+    private void RefreshAvailable()
+    {
+        List<int> completed = new(Character.CompletedActivityIds);
+        if (semester1 is not null)
+            completed.Add(semester1.Id);
+        available = Data.Store.Activities.Values.Where(a => a.IsAvailable(completed)).ToList();
+    }
+
+    private static string[] Columns(Activity a) =>
+        [a.Prerequisites.Count == 0 ? "B" : "A", a.Reward.Cash != 0 ? "$" : "", a.Reward.TraitIds.Count > 0 ? "T" : "", a.Name];
+
+    private IEnumerable<Activity> SortedAvailable => sortAscending
+        ? available.OrderBy(a => Columns(a)[sortColumn]).ThenBy(a => a.Name)
+        : available.OrderByDescending(a => Columns(a)[sortColumn]).ThenBy(a => a.Name);
+
+    // Clicking the sorted column again reverses the order
+    private void Sort(int column)
+    {
+        sortAscending = column != sortColumn || !sortAscending;
+        sortColumn = column;
+    }
+
+    private void Add(Activity? activity)
+    {
+        if (activity is null)
+            return;
+        if (semester1 is null)
+            semester1 = activity;
+        else if (semester2 is null)
+            semester2 = activity;
+        else
+            return;
+        RefreshAvailable();
+    }
+
+    // Semester 2 may depend on semester 1, so both are cleared
+    private void ClearSemester1()
+    {
+        semester1 = null;
+        semester2 = null;
+        RefreshAvailable();
+    }
+
+    private string DetailsText
+    {
+        get
+        {
+            if (details is not Activity activity)
+                return "";
+
+            System.Text.StringBuilder text = new();
+            text.AppendLine(activity.Name).AppendLine().AppendLine(activity.Description).AppendLine().AppendLine("Reward:");
+            if (activity.Reward.Cash != 0)
+                text.AppendLine($"  Cash to team treasury: {activity.Reward.Cash:N0}");
+            foreach (AttributeValue value in activity.Reward.AttributeValues)
+            {
+                string name = Data.Store.Attributes.TryGetValue(value.AttributeId, out GameAttribute? attribute) ? attribute.Name : $"Unknown ({value.AttributeId})";
+                text.AppendLine($"  {name} {value.Value:+#;-#;0}{(value.Inclination is null ? "" : $" ({value.Inclination})")}");
+            }
+            foreach (int traitId in activity.Reward.TraitIds)
+            {
+                if (Data.Store.Traits.TryGetValue(traitId, out Trait? trait))
+                    text.AppendLine($"  Trait: {trait.Name} - {trait.Description}");
+            }
+            if (activity.Repeatable)
+                text.AppendLine().AppendLine("Repeatable.");
+
+            List<Activity> unlocks = Data.Store.Activities.Values
+                .Where(a => a.Prerequisites.Any(p => p.RequiredActivityIds.Contains(activity.Id)))
+                .OrderBy(a => a.Name)
+                .ToList();
+            text.AppendLine().AppendLine("Leads to:");
+            if (unlocks.Count == 0)
+                text.AppendLine("  Nothing");
+            foreach (Activity unlock in unlocks)
+                text.AppendLine($"  {unlock.Name}");
+            return text.ToString();
+        }
+    }
+
+    private void Ok()
+    {
+        if (semester1 is not Activity first || semester2 is not Activity second)
+        {
+            error = "Select an activity for both semesters.";
+            return;
+        }
+        Close(new List<Activity> { first, second });
+    }
+}

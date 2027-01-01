@@ -1,0 +1,377 @@
+@page "/"
+@inject GameData Data
+@inject DialogService Dialogs
+@inject BrowserFiles Files
+
+<PageTitle>SAD Team Builder</PageTitle>
+
+@if (loadError is not null)
+{
+    <p class="error">Failed to load the game data: @loadError</p>
+}
+else if (!loaded)
+{
+    <p>Loading game data...</p>
+}
+else
+{
+    <div class="toolbar">
+        <button @onclick="NewTeam">New team</button>
+        <button disabled="@(!PlayEnabled)" @onclick="Play">@PlayText</button>
+        <button disabled="@(!(HasTeam && team.Phase == TeamPhase.Preparation))" @onclick="OpenShop">Equipment shop</button>
+        <button class="secondary" disabled="@(!HasTeam)" @onclick="SaveTeam">Download team</button>
+        <label class="secondary-upload">
+            <span class="muted">Load team:</span>
+            <InputFile accept=".json" OnChange="LoadTeam" />
+        </label>
+        <button disabled="@(!HasTeam)" @onclick="ExportMod">Export to mod</button>
+        <span class="status">
+            @YearLabel <strong>@YearValue</strong> &nbsp; Treasury: <strong>@team.TeamTreasury.ToString("N0")</strong>
+            @if (scenario is not null)
+            {
+                <span class="muted"> &nbsp; @scenario.Name / @difficulty?.Name</span>
+            }
+        </span>
+    </div>
+
+    <div class="grid">
+        <div class="panel">
+            <h3>Members</h3>
+            @if (!HasTeam)
+            {
+                <p class="muted">No team yet. Press "New team" to start.</p>
+            }
+            <table>
+                @foreach (Character member in team.Characters)
+                {
+                    <tr class="clickable" @onclick="() => ShowMember(member)">
+                        <td>@member.FullName</td>
+                        <td>@member.Gender</td>
+                        <td>Age @member.Age</td>
+                    </tr>
+                }
+            </table>
+        </div>
+
+        <div class="panel">
+            <h3>Best in team</h3>
+            <table>
+                <tr><th>Attribute</th><th>Value</th><th>Member</th></tr>
+                @foreach (GameAttribute attr in Store.Attributes.Values.OrderBy(a => a.Name))
+                {
+                    var ranked = team.Characters
+                        .Select(c => (Member: c, Value: c.GetAttribute(attr.Id)))
+                        .OrderByDescending(x => x.Value)
+                        .ToList();
+                    var best = ranked.FirstOrDefault();
+                    List<string> tied = best.Value > 0 ? ranked.Where(x => x.Value == best.Value).Select(x => x.Member.FullName).ToList() : [];
+                    string tooltip = tied.Count > 1 ? $"{attr.Description}\n\n* Tied: {string.Join(", ", tied)}" : attr.Description;
+                    <tr title="@tooltip">
+                        <td>@attr.Name</td>
+                        <td>@(best.Member is null ? "-" : best.Value.ToString())</td>
+                        <td>@(tied.Count switch { 0 => "", 1 => tied[0], _ => tied[0] + " *" })</td>
+                    </tr>
+                }
+            </table>
+        </div>
+
+        <div class="panel">
+            <h3>Equipment</h3>
+            @if (team.Equipment.Count == 0)
+            {
+                <p class="muted">None</p>
+            }
+            <ul>
+                @foreach (EquipmentStack stack in team.Equipment)
+                {
+                    <li>@stack.Quantity x @(Store.Equipment.TryGetValue(stack.EquipmentId, out Equipment? item) ? item.Name : $"Unknown ({stack.EquipmentId})")</li>
+                }
+            </ul>
+        </div>
+    </div>
+}
+
+@code {
+    private Team team = new();
+    private bool loaded;
+    private string? loadError;
+
+    private DataStore Store => Data.Store;
+    private bool HasTeam => team.Characters.Count > 0;
+    private Scenario? scenario => team.ScenarioId is not null ? Store.Scenarios.GetValueOrDefault(team.ScenarioId) : null;
+    private Difficulty? difficulty => team.DifficultyId is not null ? Store.Difficulties.GetValueOrDefault(team.DifficultyId) : null;
+
+    private string YearLabel => team.Phase == TeamPhase.Preparation ? "Preparation year:" : "Journey event:";
+    private string YearValue => team.Phase switch
+    {
+        TeamPhase.Journey => $"{team.JourneyIndex} of {team.JourneyClassifications.Count}",
+        TeamPhase.Done => "Arrived",
+        _ => HasTeam ? $"{team.CurrentYear} of {team.PreparationYears}" : "-"
+    };
+    private string PlayText => team.Phase switch
+    {
+        TeamPhase.Journey => "Next event",
+        TeamPhase.Done => "Arrived",
+        _ => team.CurrentYear < team.PreparationYears || !HasTeam ? "Play next year" : "Start journey"
+    };
+    private bool PlayEnabled => HasTeam && team.Phase != TeamPhase.Done;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            await Data.EnsureLoadedAsync();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or InvalidDataException)
+        {
+            loadError = ex.Message;
+            return;
+        }
+        loaded = true;
+
+        // Restores the team from the previous visit
+        string? saved = await Files.LoadAutoSave();
+        if (!string.IsNullOrEmpty(saved))
+        {
+            try
+            {
+                team = Store.DeserializeTeam(saved);
+            }
+            catch (InvalidDataException)
+            {
+                team = new Team();
+            }
+        }
+    }
+
+    private async Task Changed()
+    {
+        StateHasChanged();
+        await Files.AutoSave(DataStore.SerializeTeam(team));
+    }
+
+    private Task ShowMember(Character member) =>
+        Dialogs.Show<MemberDialog, bool>(new() { ["Member"] = member });
+
+    private async Task NewTeam()
+    {
+        if (HasTeam && !await Dialogs.Confirm("New team", "Replace the current team?"))
+            return;
+
+        NewTeamDialog.Settings? setup = await Dialogs.Show<NewTeamDialog, NewTeamDialog.Settings>();
+        if (setup is null)
+            return;
+
+        // Members are created in a separate list so cancelling leaves the current team untouched
+        List<Character> members = [];
+        for (int i = 1; i <= setup.MemberCount; i++)
+        {
+            Character member = new() { FirstName = "Member", LastName = i.ToString() };
+            foreach (int attributeId in Store.Attributes.Keys)
+            {
+                member.AttributeValues.Add(new AttributeValue { AttributeId = attributeId, Value = 0 });
+            }
+            if (!await Dialogs.Show<CharacterDetailsDialog, bool>(new() { ["Character"] = member, ["Title"] = $"Team member {i} of {setup.MemberCount}" }))
+                return;
+            members.Add(member);
+        }
+
+        // Relations are optional, cancelling leaves the new team without relations
+        if (members.Count > 1)
+        {
+            await Dialogs.Show<RelationsDialog, bool>(new() { ["Members"] = members });
+        }
+
+        team = new Team
+        {
+            Characters = members,
+            ScenarioId = setup.Scenario.Id,
+            DifficultyId = setup.Difficulty.Id,
+            TeamTreasury = setup.StartingTreasury,
+            PreparationYears = setup.PreparationYears,
+            Phase = TeamPhase.Preparation
+        };
+        await Changed();
+    }
+
+    private async Task Play()
+    {
+        if (team.Phase == TeamPhase.Journey)
+            await PlayJourneyEvent();
+        else if (team.CurrentYear >= team.PreparationYears)
+            await StartJourney();
+        else
+            await PlayYear();
+    }
+
+    private async Task PlayYear()
+    {
+        int year = team.CurrentYear + 1;
+
+        // Collect every member's choices before applying any, so cancelling leaves the whole team on the same year
+        List<(Character Member, List<Activity> Activities)> choices = [];
+        foreach (Character member in team.Characters)
+        {
+            List<Activity>? selected = await Dialogs.Show<TeamYearDialog, List<Activity>>(new()
+            {
+                ["Character"] = member,
+                ["Year"] = year,
+                ["TotalYears"] = team.PreparationYears
+            });
+            if (selected is null)
+                return;
+            choices.Add((member, selected));
+        }
+
+        foreach ((Character member, List<Activity> activities) in choices)
+        {
+            foreach (Activity activity in activities)
+            {
+                member.ApplyActivity(activity, Store.Traits);
+                team.TeamTreasury += activity.Reward.Cash;
+            }
+            member.Age++;
+        }
+
+        team.CurrentYear = year;
+        await Changed();
+
+        WebEventRunner runner = new(Dialogs, Store, team);
+        if (runner.Engine.SelectEndOfYearEvent(team) is GameEvent yearEvent)
+        {
+            await runner.Run(yearEvent, $"End of year {year}", journey: false);
+            await Changed();
+        }
+
+        if (team.CurrentYear == team.PreparationYears)
+        {
+            await Dialogs.Message("Team ready", "All preparation years have been played. The team can now spend its treasury on equipment. This is the last chance to shop before the journey starts.");
+            await OpenShop();
+        }
+    }
+
+    private async Task StartJourney()
+    {
+        if (!await Dialogs.Confirm("Start journey", "Start the journey? The equipment shop will no longer be available."))
+            return;
+
+        await Dialogs.Message("Boarding", "Space travel is a precision sport. Even a fractional error in the initial state can lead to missing your mark by millions of kilometers if the journey is just a few hundred light-years long. Needless to say, the boarding process is meticulous, and everyone is required to state their weight and height.");
+
+        // Collected first so cancelling leaves every member and the team untouched
+        List<(Character Member, Character Copy)> measurements = [];
+        for (int i = 0; i < team.Characters.Count; i++)
+        {
+            Character member = team.Characters[i];
+            Character copy = new() { FirstName = member.FirstName, LastName = member.LastName, Height = member.Height, Weight = member.Weight };
+            if (!await Dialogs.Show<BoardingDialog, bool>(new() { ["Character"] = copy, ["Title"] = $"Boarding - member {i + 1} of {team.Characters.Count}" }))
+                return;
+            measurements.Add((member, copy));
+        }
+        foreach ((Character member, Character copy) in measurements)
+        {
+            member.Height = copy.Height;
+            member.Weight = copy.Weight;
+        }
+
+        try
+        {
+            team.JourneyClassifications = new EventEngine(Store).PlanJourney(team);
+        }
+        catch (InvalidDataException ex)
+        {
+            await Dialogs.Message("Start journey", ex.Message);
+            return;
+        }
+        team.JourneyIndex = 0;
+        team.Phase = team.JourneyClassifications.Count > 0 ? TeamPhase.Journey : TeamPhase.Done;
+        await Changed();
+        if (team.Phase == TeamPhase.Done)
+        {
+            await Dialogs.Message("Journey", "The journey was uneventful. The team has arrived.");
+        }
+    }
+
+    private async Task PlayJourneyEvent()
+    {
+        WebEventRunner runner = new(Dialogs, Store, team);
+        // Slots without an available event of their classification when their turn comes are skipped
+        while (team.JourneyIndex < team.JourneyClassifications.Count)
+        {
+            int index = team.JourneyIndex++;
+            GameEvent? journeyEvent = runner.Engine.SelectJourneyEvent(team, team.JourneyClassifications[index]);
+            if (journeyEvent is not null)
+            {
+                await runner.Run(journeyEvent, $"Journey event {index + 1} of {team.JourneyClassifications.Count}", journey: true);
+                break;
+            }
+        }
+
+        if (team.JourneyIndex >= team.JourneyClassifications.Count)
+        {
+            team.Phase = TeamPhase.Done;
+            await Changed();
+            await Dialogs.Message("Journey complete", "The team has arrived at the planet and is ready to be exported.");
+        }
+        await Changed();
+    }
+
+    private async Task OpenShop()
+    {
+        string hint = scenario?.ShopHint ?? "";
+        if (await Dialogs.Show<EquipmentShopDialog, bool>(new() { ["Team"] = team, ["Stock"] = Store.Equipment.Values.ToList(), ["Hint"] = hint, ["Title"] = "Equipment shop" }))
+        {
+            await Changed();
+        }
+    }
+
+    private async Task SaveTeam()
+    {
+        await Files.Download("Team.json", System.Text.Encoding.UTF8.GetBytes(DataStore.SerializeTeam(team)), "application/json");
+    }
+
+    private const long MaxTeamFileSize = 10 * 1024 * 1024;
+
+    private async Task LoadTeam(InputFileChangeEventArgs e)
+    {
+        if (HasTeam && !await Dialogs.Confirm("Load team", "Replace the current team?"))
+            return;
+
+        try
+        {
+            using StreamReader reader = new(e.File.OpenReadStream(MaxTeamFileSize));
+            team = Store.DeserializeTeam(await reader.ReadToEndAsync());
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException)
+        {
+            await Dialogs.Message("Failed to load team", ex.Message);
+            return;
+        }
+        await Changed();
+    }
+
+    private async Task ExportMod()
+    {
+        Dictionary<Guid, List<string>>? clothing = await Dialogs.Show<ClothingAssignmentDialog, Dictionary<Guid, List<string>>>(new() { ["Team"] = team });
+        if (clothing is null)
+            return;
+
+        string? modName = await Dialogs.Show<ModNameDialog, string>();
+        if (modName is null)
+            return;
+
+        byte[] zip;
+        try
+        {
+            (string metadata, string items) = Store.BuildMod(modName, team, clothing, Data.ItemsTemplate, Data.MetadataTemplate);
+            zip = ModZip.Create(modName, metadata, items);
+        }
+        catch (InvalidDataException ex)
+        {
+            await Dialogs.Message("Failed to export team", ex.Message);
+            return;
+        }
+
+        await Files.Download($"{modName}.zip", zip, "application/zip");
+        await Dialogs.Message("Export to mod", $"The mod was downloaded as {modName}.zip. Extract it into the game's mod folder.");
+    }
+}

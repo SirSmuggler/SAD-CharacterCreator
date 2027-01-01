@@ -1,0 +1,138 @@
+<h3>Team relations</h3>
+<div class="toolbar">
+    <select @bind="fromIndex">
+        @for (int i = 0; i < Members.Count; i++)
+        {
+            <option value="@i">@Members[i].FullName</option>
+        }
+    </select>
+    <span>is</span>
+    <select @bind="typeName" @bind:after="UpdateDefaults">
+        @foreach (RelationType type in RelationTypes.All)
+        {
+            <option value="@type.Name">@type.Name</option>
+        }
+    </select>
+    <span>of</span>
+    <select @bind="toIndex">
+        @for (int i = 0; i < Members.Count; i++)
+        {
+            <option value="@i">@Members[i].FullName</option>
+        }
+    </select>
+    <span>Opinion</span>
+    <input type="number" style="width: 60px" min="@RelationTypes.MinOpinion" max="@RelationTypes.MaxOpinion" @bind="opinion" />
+    <span>@counterLabel</span>
+    <input type="number" style="width: 60px" min="@RelationTypes.MinOpinion" max="@RelationTypes.MaxOpinion" disabled="@(counterpart is null)" @bind="counterOpinion" />
+    <button @onclick="AddRelation">Add</button>
+</div>
+@if (error is not null)
+{
+    <p class="error">@error</p>
+}
+<table>
+    <tr><th>Character</th><th>Is</th><th>Of</th><th>Opinion</th><th></th></tr>
+    @foreach (Character member in Members)
+    {
+        foreach (CharacterRelation relation in work[member.Id].OrderBy(r => r.Relationship).ToList())
+        {
+            <tr>
+                <td>@member.FullName</td>
+                <td>@relation.Relationship</td>
+                <td>@(Members.FirstOrDefault(m => m.Id == relation.CharacterId)?.FullName ?? "(unknown)")</td>
+                <td><input type="number" style="width: 60px" min="@RelationTypes.MinOpinion" max="@RelationTypes.MaxOpinion" value="@relation.Opinion" @onchange="e => SetOpinion(relation, e.Value)" /></td>
+                <td><button class="secondary" @onclick="() => Remove(member.Id, relation)">Remove</button></td>
+            </tr>
+        }
+    }
+</table>
+<div class="buttons">
+    <button @onclick="Ok">OK</button>
+    <button class="secondary" @onclick="() => Close(false)">Cancel</button>
+</div>
+
+@code {
+    // Changes are applied to the members when OK is pressed
+    [Parameter] public List<Character> Members { get; set; } = [];
+    [Parameter] public Action<object?> Close { get; set; } = _ => { };
+
+    private Dictionary<Guid, List<CharacterRelation>> work = [];
+    private int fromIndex;
+    private int toIndex = 1;
+    private string typeName = RelationTypes.All[0].Name;
+    private int opinion;
+    private int counterOpinion;
+    private RelationType? counterpart;
+    private string counterLabel = "";
+    private string? error;
+
+    protected override void OnInitialized()
+    {
+        work = Members.ToDictionary(m => m.Id, m => m.Relations
+            .Select(r => new CharacterRelation { CharacterId = r.CharacterId, Relationship = r.Relationship, Opinion = r.Opinion })
+            .ToList());
+        UpdateDefaults();
+    }
+
+    private void UpdateDefaults()
+    {
+        if (RelationTypes.Find(typeName) is not RelationType type)
+            return;
+        opinion = type.DefaultOpinion;
+        counterpart = type.Counterpart is null ? null : RelationTypes.Find(type.Counterpart);
+        counterOpinion = counterpart?.DefaultOpinion ?? 0;
+        counterLabel = counterpart is null ? "(one-sided)" : $"{counterpart.Name} opinion";
+    }
+
+    private static int ClampOpinion(int value) => Math.Clamp(value, RelationTypes.MinOpinion, RelationTypes.MaxOpinion);
+
+    private void AddRelation()
+    {
+        error = null;
+        if (RelationTypes.Find(typeName) is not RelationType type || fromIndex >= Members.Count || toIndex >= Members.Count)
+            return;
+        Character from = Members[fromIndex];
+        Character to = Members[toIndex];
+        if (from == to)
+        {
+            error = "A character cannot have a relation to themselves.";
+            return;
+        }
+        if (work[from.Id].Any(r => r.CharacterId == to.Id && r.Relationship == type.Name))
+        {
+            error = $"{from.FullName} is already {type.Name} of {to.FullName}.";
+            return;
+        }
+
+        work[from.Id].Add(new CharacterRelation { CharacterId = to.Id, Relationship = type.Name, Opinion = ClampOpinion(opinion) });
+        if (type.Counterpart is not null && !work[to.Id].Any(r => r.CharacterId == from.Id && r.Relationship == type.Counterpart))
+        {
+            work[to.Id].Add(new CharacterRelation { CharacterId = from.Id, Relationship = type.Counterpart, Opinion = ClampOpinion(counterOpinion) });
+        }
+    }
+
+    private void Remove(Guid fromId, CharacterRelation relation)
+    {
+        work[fromId].Remove(relation);
+        string? counterpartName = RelationTypes.Find(relation.Relationship)?.Counterpart;
+        if (counterpartName is not null && work.TryGetValue(relation.CharacterId, out List<CharacterRelation>? other))
+        {
+            other.RemoveAll(r => r.CharacterId == fromId && r.Relationship == counterpartName);
+        }
+    }
+
+    private void SetOpinion(CharacterRelation relation, object? value)
+    {
+        if (int.TryParse(value?.ToString(), out int parsed))
+            relation.Opinion = ClampOpinion(parsed);
+    }
+
+    private void Ok()
+    {
+        foreach (Character member in Members)
+        {
+            member.Relations = work[member.Id];
+        }
+        Close(true);
+    }
+}

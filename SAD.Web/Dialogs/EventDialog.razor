@@ -1,0 +1,27 @@
+<p class="muted">@Caption</p>
+<h3>@Event.Name</h3>
+<p class="@ClassificationCss">@Event.Classification</p>
+<p class="pre">@Description</p>
+<div class="buttons">
+    @foreach (EventOption option in Event.Options)
+    {
+        bool affordable = EventEngine.CanAfford(option, Team);
+        <button disabled="@(!affordable)" title="@(affordable ? "" : "The team cannot afford this.")" @onclick="() => Close(option)">@option.ToString()</button>
+    }
+</div>
+
+@code {
+    // Options the team cannot afford are disabled
+    [Parameter] public GameEvent Event { get; set; } = new();
+    [Parameter] public string Description { get; set; } = "";
+    [Parameter] public string Caption { get; set; } = "";
+    [Parameter] public Team Team { get; set; } = new();
+    [Parameter] public Action<object?> Close { get; set; } = _ => { };
+
+    private string ClassificationCss => Event.Classification switch
+    {
+        EventClassification.Positive => "positive",
+        EventClassification.Negative => "negative",
+        _ => "muted"
+    };
+}

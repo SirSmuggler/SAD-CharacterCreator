@@ -1,0 +1,27 @@
+<h3>@Title</h3>
+<p>@Prompt</p>
+<select size="10" class="list" @bind="selectedIndex" @ondblclick="Ok">
+    @for (int i = 0; i < Options.Count; i++)
+    {
+        <option value="@i">@Options[i].Label</option>
+    }
+</select>
+<div class="buttons">
+    <button disabled="@(selectedIndex < 0)" @onclick="Ok">OK</button>
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public string Prompt { get; set; } = "";
+    [Parameter] public List<(object Item, string Label)> Options { get; set; } = [];
+    [Parameter] public Action<object?> Close { get; set; } = _ => { };
+
+    private int selectedIndex = -1;
+
+    // A choice is required, like the desktop version which has no cancel
+    private void Ok()
+    {
+        if (selectedIndex >= 0 && selectedIndex < Options.Count)
+            Close(Options[selectedIndex].Item);
+    }
+}

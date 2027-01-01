@@ -1,0 +1,149 @@
+@inject GameData Data
+
+<h3>@Title</h3>
+<p class="muted pre">@Hint</p>
+<p>Treasury: <strong>@treasury.ToString("N0")</strong></p>
+<div class="columns">
+    <div>
+        <h4>For sale</h4>
+        <table>
+            <tr><th>Category</th><th>Item</th><th>Price</th></tr>
+            @foreach (Equipment item in Stock.OrderBy(e => e.Category).ThenBy(e => e.Id, StringComparer.OrdinalIgnoreCase))
+            {
+                <tr class="clickable @(item == selectedShopItem ? "selected" : "")" @onclick="() => { selectedShopItem = item; details = item; }" @ondblclick="() => Buy(item, 1)">
+                    <td>@item.Category</td>
+                    <td>@item.Name</td>
+                    <td>@Price(item).ToString("N0")</td>
+                </tr>
+            }
+        </table>
+    </div>
+    <div>
+        <div class="form-row">
+            <label>Quantity</label>
+            <input type="number" min="1" style="width: 80px" @bind="quantity" />
+            <button disabled="@(selectedShopItem is null)" @onclick="() => Buy(selectedShopItem, quantity)">Buy</button>
+            <button class="secondary" disabled="@(selectedOwned is null)" @onclick="() => Return(selectedOwned, quantity)">Return</button>
+        </div>
+        @if (message is not null)
+        {
+            <p class="error">@message</p>
+        }
+        <h4>Owned</h4>
+        <table>
+            @foreach (EquipmentStack stack in SortedOwned)
+            {
+                <tr class="clickable @(stack == selectedOwned ? "selected" : "")" @onclick="() => { selectedOwned = stack; details = GetEquipment(stack); }" @ondblclick="() => Return(stack, 1)">
+                    <td>@stack.Quantity x @(GetEquipment(stack)?.Name ?? $"Unknown ({stack.EquipmentId})")</td>
+                </tr>
+            }
+        </table>
+        @if (details is not null)
+        {
+            <h4>@details.Name</h4>
+            <p class="pre">@details.Description</p>
+            <p>Cost: @Price(details).ToString("N0")</p>
+        }
+    </div>
+</div>
+<div class="buttons">
+    <button @onclick="Ok">OK</button>
+    <button class="secondary" @onclick="() => Close(false)">Cancel</button>
+</div>
+
+@code {
+    [Parameter] public Team Team { get; set; } = new();
+    [Parameter] public List<Equipment> Stock { get; set; } = [];
+    [Parameter] public string Title { get; set; } = "Equipment shop";
+    [Parameter] public string Hint { get; set; } = "";
+    // Black market: limited stock, marked up prices and only items bought here can be returned
+    [Parameter] public bool BlackMarket { get; set; }
+    [Parameter] public int MarkupPercent { get; set; }
+    [Parameter] public Action<object?> Close { get; set; } = _ => { };
+
+    // Purchases are made on copies so Cancel leaves the team untouched
+    private List<EquipmentStack> owned = [];
+    private int treasury;
+    private readonly Dictionary<string, int> boughtHere = [];
+    private Equipment? selectedShopItem;
+    private EquipmentStack? selectedOwned;
+    private Equipment? details;
+    private int quantity = 1;
+    private string? message;
+
+    protected override void OnInitialized()
+    {
+        owned = Team.Equipment.Select(s => new EquipmentStack { EquipmentId = s.EquipmentId, Quantity = s.Quantity }).ToList();
+        treasury = Team.TeamTreasury;
+    }
+
+    private int Price(Equipment item) =>
+        BlackMarket ? (int)Math.Round(item.Cost * (100 + MarkupPercent) / 100m, MidpointRounding.AwayFromZero) : item.Cost;
+
+    private Equipment? GetEquipment(EquipmentStack? stack) =>
+        stack is not null && Data.Store.Equipment.TryGetValue(stack.EquipmentId, out Equipment? item) ? item : null;
+
+    private IEnumerable<EquipmentStack> SortedOwned => owned
+        .OrderBy(s => GetEquipment(s) is Equipment e ? (int)e.Category : int.MaxValue)
+        .ThenBy(s => s.EquipmentId, StringComparer.OrdinalIgnoreCase);
+
+    private void Buy(Equipment? item, int count)
+    {
+        message = null;
+        if (item is null || count < 1)
+            return;
+
+        int price = Price(item);
+        long total = (long)price * count;
+        if (total > treasury)
+        {
+            int affordable = price == 0 ? count : treasury / price;
+            message = $"The team cannot afford {count} x {item.Name} ({total:N0}). It can afford {affordable}.";
+            return;
+        }
+
+        EquipmentStack? stack = owned.FirstOrDefault(s => s.EquipmentId == item.Id);
+        if (stack is null)
+        {
+            stack = new EquipmentStack { EquipmentId = item.Id };
+            owned.Add(stack);
+        }
+        stack.Quantity += count;
+        treasury -= (int)total;
+        boughtHere[item.Id] = boughtHere.GetValueOrDefault(item.Id) + count;
+        selectedOwned = stack;
+    }
+
+    private void Return(EquipmentStack? stack, int requested)
+    {
+        message = null;
+        if (stack is null || requested < 1)
+            return;
+
+        int count = Math.Min(requested, stack.Quantity);
+        if (BlackMarket)
+        {
+            count = Math.Min(count, boughtHere.GetValueOrDefault(stack.EquipmentId));
+            if (count == 0)
+            {
+                message = "The dealer only takes back items bought here.";
+                return;
+            }
+        }
+        boughtHere[stack.EquipmentId] = Math.Max(0, boughtHere.GetValueOrDefault(stack.EquipmentId) - count);
+        stack.Quantity -= count;
+        treasury += (GetEquipment(stack) is Equipment item ? Price(item) : 0) * count;
+        if (stack.Quantity == 0)
+        {
+            owned.Remove(stack);
+            selectedOwned = null;
+        }
+    }
+
+    private void Ok()
+    {
+        Team.Equipment = owned;
+        Team.TeamTreasury = treasury;
+        Close(true);
+    }
+}

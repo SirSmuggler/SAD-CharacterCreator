@@ -1,0 +1,61 @@
+<h3>@Title</h3>
+<div class="form-row"><label>First name</label><input @bind="firstName" /></div>
+<div class="form-row"><label>Last name</label><input @bind="lastName" /></div>
+<div class="form-row"><label>Age</label><input type="number" min="@Character.MinStartingAge" max="@Character.MaxStartingAge" @bind="age" /></div>
+<div class="form-row">
+    <label>Gender</label>
+    <select @bind="gender">
+        @foreach (Gender g in Enum.GetValues<Gender>())
+        {
+            <option value="@g">@g</option>
+        }
+    </select>
+</div>
+<div class="form-row"><label>Description</label></div>
+<textarea rows="4" @bind="description"></textarea>
+@if (error is not null)
+{
+    <p class="error">@error</p>
+}
+<div class="buttons">
+    <button @onclick="Ok">OK</button>
+    <button class="secondary" @onclick="() => Close(false)">Cancel</button>
+</div>
+
+@code {
+    [Parameter] public Character Character { get; set; } = new();
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public Action<object?> Close { get; set; } = _ => { };
+
+    private string firstName = "";
+    private string lastName = "";
+    private string description = "";
+    private int age;
+    private Gender gender;
+    private string? error;
+
+    protected override void OnInitialized()
+    {
+        firstName = Character.FirstName;
+        lastName = Character.LastName;
+        description = Character.Description;
+        age = Math.Clamp(Character.Age, Character.MinStartingAge, Character.MaxStartingAge);
+        gender = Character.Gender;
+    }
+
+    private void Ok()
+    {
+        if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName))
+        {
+            error = "First name and last name are required.";
+            return;
+        }
+
+        Character.FirstName = firstName.Trim();
+        Character.LastName = lastName.Trim();
+        Character.Description = description;
+        Character.Age = Math.Clamp(age, Character.MinStartingAge, Character.MaxStartingAge);
+        Character.Gender = gender;
+        Close(true);
+    }
+}

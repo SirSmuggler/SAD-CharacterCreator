@@ -1,0 +1,76 @@
+@inject GameData Data
+
+<h3>New team</h3>
+<div class="form-row">
+    <label>Scenario</label>
+    <select @bind="scenarioId" @bind:after="ApplyDefaults">
+        @foreach (Scenario s in Data.Store.Scenarios.Values)
+        {
+            <option value="@s.Id">@s.Name</option>
+        }
+    </select>
+</div>
+<p class="pre muted">@SelectedScenario?.Description</p>
+<div class="form-row">
+    <label>Difficulty</label>
+    <select @bind="difficultyId" @bind:after="ApplyDefaults">
+        @foreach (Difficulty d in Data.Store.Difficulties.Values)
+        {
+            <option value="@d.Id">@d.Name</option>
+        }
+    </select>
+</div>
+<div class="form-row"><label>Members</label><input type="number" min="1" max="20" @bind="memberCount" /></div>
+<div class="form-row"><label>Preparation years</label><input type="number" min="1" max="50" @bind="years" /></div>
+<div class="form-row"><label>Starting treasury</label><input type="number" min="0" max="100000000" @bind="treasury" /></div>
+@if (error is not null)
+{
+    <p class="error">@error</p>
+}
+<div class="buttons">
+    <button @onclick="Ok">OK</button>
+    <button class="secondary" @onclick="() => Close(null)">Cancel</button>
+</div>
+
+@code {
+    public sealed record Settings(Scenario Scenario, Difficulty Difficulty, int MemberCount, int PreparationYears, int StartingTreasury);
+
+    [Parameter] public Action<object?> Close { get; set; } = _ => { };
+
+    private string? scenarioId;
+    private string? difficultyId;
+    private int memberCount = 3;
+    private int years = 5;
+    private int treasury;
+    private string? error;
+
+    private Scenario? SelectedScenario => scenarioId is null ? null : Data.Store.Scenarios.GetValueOrDefault(scenarioId);
+    private Difficulty? SelectedDifficulty => difficultyId is null ? null : Data.Store.Difficulties.GetValueOrDefault(difficultyId);
+
+    protected override void OnInitialized()
+    {
+        scenarioId = Data.Store.Scenarios.Keys.FirstOrDefault();
+        difficultyId = Data.Store.Difficulties.Keys.FirstOrDefault();
+        ApplyDefaults();
+    }
+
+    // Fills in the scenario defaults; the values remain editable afterwards
+    private void ApplyDefaults()
+    {
+        if (SelectedScenario is not Scenario scenario)
+            return;
+        memberCount = Math.Clamp(scenario.DefaultMembers, 1, 20);
+        years = Math.Clamp(scenario.DefaultPreparationYears, 1, 50);
+        treasury = Math.Clamp(SelectedDifficulty?.GetStartingTreasury(scenario) ?? scenario.DefaultTreasury, 0, 100_000_000);
+    }
+
+    private void Ok()
+    {
+        if (SelectedScenario is not Scenario scenario || SelectedDifficulty is not Difficulty difficulty)
+        {
+            error = "Select a scenario and a difficulty.";
+            return;
+        }
+        Close(new Settings(scenario, difficulty, Math.Clamp(memberCount, 1, 20), Math.Clamp(years, 1, 50), Math.Clamp(treasury, 0, 100_000_000)));
+    }
+}

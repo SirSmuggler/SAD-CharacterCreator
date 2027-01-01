@@ -145,9 +145,10 @@ namespace SAD_Character_Creator
 
         public EventEngine Engine => engine;
 
+        // The dialogs below are modal, so every interaction completes synchronously and the results can be read directly
         public void Run(GameEvent gameEvent, string caption, bool journey)
         {
-            List<Character> targets = engine.ResolveTargets(gameEvent, team, this);
+            List<Character> targets = engine.ResolveTargets(gameEvent, team, this).GetAwaiter().GetResult();
             string description = EventEngine.FormatDescription(gameEvent, gameEvent.Target.Type == EventTargetType.Team ? [] : targets);
 
             EventOption option;
@@ -157,7 +158,7 @@ namespace SAD_Character_Creator
                 option = dialog.SelectedOption ?? gameEvent.Options[0];
             }
 
-            List<string> log = engine.ApplyOption(gameEvent, option, team, targets, this);
+            List<string> log = engine.ApplyOption(gameEvent, option, team, targets, this).GetAwaiter().GetResult();
             EventEngine.Record(gameEvent, team, journey);
             if (log.Count > 0)
             {
@@ -165,16 +166,16 @@ namespace SAD_Character_Creator
             }
         }
 
-        public Character SelectMember(GameEvent gameEvent, IReadOnlyList<Character> candidates)
+        public ValueTask<Character> SelectMember(GameEvent gameEvent, IReadOnlyList<Character> candidates)
         {
             if (candidates.Count == 1)
-                return candidates[0];
+                return ValueTask.FromResult(candidates[0]);
             using SelectionDialog<Character> dialog = new(gameEvent.Name, "Select a team member.", candidates, c => c.FullName);
             dialog.ShowDialog(owner);
-            return dialog.SelectedItem ?? candidates[0];
+            return ValueTask.FromResult(dialog.SelectedItem ?? candidates[0]);
         }
 
-        public int SelectAttribute(GameEvent gameEvent, Character member, EventEffect effect)
+        public ValueTask<int> SelectAttribute(GameEvent gameEvent, Character member, EventEffect effect)
         {
             List<Attribute> attributes = dataStore.Attributes.Values.OrderBy(a => a.Name).ToList();
             string prompt = effect.Type == EventEffectType.SetInclination
@@ -183,21 +184,21 @@ namespace SAD_Character_Creator
             using SelectionDialog<Attribute> dialog = new(gameEvent.Name, prompt, attributes,
                 a => $"{a.Name} ({member.GetAttribute(a.Id)}{FormatInclination(member, a.Id)})");
             dialog.ShowDialog(owner);
-            return (dialog.SelectedItem ?? attributes[0]).Id;
+            return ValueTask.FromResult((dialog.SelectedItem ?? attributes[0]).Id);
         }
 
-        public Food? SelectFood(GameEvent gameEvent, Character member, IReadOnlyList<Food> foods)
+        public ValueTask<Food?> SelectFood(GameEvent gameEvent, Character member, IReadOnlyList<Food> foods)
         {
             using SelectionDialog<Food> dialog = new(gameEvent.Name, $"Select a new favorite food for {member.FullName}.", foods.ToList(), f => f.Name);
             dialog.ShowDialog(owner);
-            return dialog.SelectedItem ?? foods[0];
+            return ValueTask.FromResult<Food?>(dialog.SelectedItem ?? foods[0]);
         }
 
-        public RelaxationActivity? SelectRelaxation(GameEvent gameEvent, Character member, IReadOnlyList<RelaxationActivity> activities)
+        public ValueTask<RelaxationActivity?> SelectRelaxation(GameEvent gameEvent, Character member, IReadOnlyList<RelaxationActivity> activities)
         {
             using SelectionDialog<RelaxationActivity> dialog = new(gameEvent.Name, $"Select a new favorite relaxation for {member.FullName}.", activities.ToList(), r => r.Name);
             dialog.ShowDialog(owner);
-            return dialog.SelectedItem ?? activities[0];
+            return ValueTask.FromResult<RelaxationActivity?>(dialog.SelectedItem ?? activities[0]);
         }
 
         private static string FormatInclination(Character member, int attributeId)
@@ -206,10 +207,11 @@ namespace SAD_Character_Creator
             return inclination is null ? "" : $", {inclination}";
         }
 
-        public void OpenBlackMarket(GameEvent gameEvent, IReadOnlyList<Equipment> items, int markupPercent)
+        public ValueTask OpenBlackMarket(GameEvent gameEvent, IReadOnlyList<Equipment> items, int markupPercent)
         {
             using EquipmentShop shop = EquipmentShop.CreateBlackMarket(team, dataStore.Equipment, items, gameEvent.Name, markupPercent);
             shop.ShowDialog(owner);
+            return ValueTask.CompletedTask;
         }
     }
 }

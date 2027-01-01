@@ -1,0 +1,57 @@
+@inject GameData Data
+
+<h3>@Member.FullName</h3>
+<p class="muted">@Member.Gender, age @Member.Age@(Member.Height > 0 ? $", {Member.Height} cm, {Member.Weight} kg" : "")</p>
+@if (!string.IsNullOrWhiteSpace(Member.Description))
+{
+    <p class="pre">@Member.Description</p>
+}
+<div class="columns">
+    <div>
+        <h4>Attributes</h4>
+        <table>
+            @foreach (AttributeValue value in Member.AttributeValues)
+            {
+                <tr>
+                    <td>@(Data.Store.Attributes.TryGetValue(value.AttributeId, out GameAttribute? attribute) ? attribute.Name : $"Unknown ({value.AttributeId})")</td>
+                    <td>@value.Value</td>
+                    <td class="muted">@value.Inclination</td>
+                </tr>
+            }
+        </table>
+    </div>
+    <div>
+        <h4>Traits</h4>
+        <ul>
+            @foreach (Trait trait in Member.Traits)
+            {
+                <li title="@trait.Description" class="@(trait.IsNegative ? "negative" : "")">@trait.Name</li>
+            }
+        </ul>
+        <h4>Completed activities</h4>
+        <ul>
+            @foreach (int id in Member.CompletedActivityIds)
+            {
+                <li>@(Data.Store.Activities.TryGetValue(id, out Activity? activity) ? activity.Name : $"Unknown ({id})")</li>
+            }
+        </ul>
+        @if (Member.Relations.Count > 0)
+        {
+            <h4>Relations</h4>
+            <ul>
+                @foreach (CharacterRelation relation in Member.Relations)
+                {
+                    <li>@relation.Relationship (opinion @relation.Opinion)</li>
+                }
+            </ul>
+        }
+    </div>
+</div>
+<div class="buttons">
+    <button @onclick="() => Close(true)">Close</button>
+</div>
+
+@code {
+    [Parameter] public Character Member { get; set; } = new();
+    [Parameter] public Action<object?> Close { get; set; } = _ => { };
+}

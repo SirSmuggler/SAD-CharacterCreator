@@ -1,12 +1,9 @@
-using System.Text.RegularExpressions;
-
 namespace SAD_Character_Creator
 {
     // Asks for the name of the mod and the folder where the mod folder is created
     internal class ExportModDialog : Form
     {
-        public const int MaxNameLength = 50;
-        private static readonly Regex NamePattern = new("^[A-Za-z0-9_]+$");
+        public const int MaxNameLength = ModExporter.MaxModNameLength;
 
         private readonly TextBox txtName = new() { MaxLength = MaxNameLength, Width = 360 };
         private readonly TextBox txtPath = new() { Width = 280 };
@@ -68,8 +65,7 @@ namespace SAD_Character_Creator
             Controls.Add(layout);
         }
 
-        public static bool IsValidName(string name) =>
-            name.Length is > 0 and <= MaxNameLength && NamePattern.IsMatch(name);
+        public static bool IsValidName(string name) => ModExporter.IsValidModName(name);
 
         private static string? Validate(string name, string path)
         {
