@@ -103,6 +103,12 @@ tr.clickable:hover, tr.selected { background: #2f3a4a; }
 .columns { display: flex; gap: 12px; flex-wrap: wrap; }
 .columns > * { flex: 1; min-width: 240px; }
 .details { height: 200px; overflow-y: auto; }
+.year-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    width: min(1060px, 90vw);
+}
 
 #blazor-error-ui {
     background: lightyellow;

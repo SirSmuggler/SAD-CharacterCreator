@@ -1,6 +1,4 @@
 Web:
 - When double clicking an activity to add it to a semester, an other activity is added instead of the one that was double clicked. This is proboly due to singleclick on an activity displays information on it and that changres the layout so an other activity ends up under the mous cursor.
-  - Fixed not tested.
-- When you have selected activities for the semester and click Ok, the form is not updated and still displays the previous character and the selected activities. It makes it seem like nothing happened and you end up clicking ok again which adds the same activities for the next character.
-  - When clicking ok, the form needs to be refreshed to display the new characters name and clear the seledctged activities.
-  - Fixed not tested.
+  - Fixed, not tested.
+- Export to mod gives "An unhandled error has occurred. Reload"
