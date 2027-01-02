@@ -34,6 +34,8 @@ To build a self-contained executable, run `build.bat`, or open `SAD Character Cr
 
 I came up with all of the functionality in this app: the features, game logic, rules and overall design. However, most of the code was generated with AI coding assistants, then reviewed, tested and adjusted by me.
 
+I have my reservations about AI use, but latley I have been "heavily ecouraged" to use it by my employer. This project is my way of learning how to use AI for coding and at the same time make something fun for a game I like.
+
 ## License
 
 This project is licensed under the [GNU General Public License v3.0](LICENSE).
