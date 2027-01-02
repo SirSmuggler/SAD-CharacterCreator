@@ -1,14 +1,15 @@
 Character:
 - Add more of the missing character data from the lua file.
   - Simple things:
-    - nickname. Easy to add, but where does it fitt in the team creation process?
+    - nickname. Easy to add, but where does it fit in the team creation process?
   - Rough:
     - portrait, big and small:
-      - (easy enough to let the user provide images, but need to figure out how to packege images into mod)
-      - Select from the avalible placeholder characters? That chooise could be used to select model and animations as well ofcource.
+      - (easy enough to let the user provide images, but need to figure out how to package images into mod)
+      - Select from the available placeholder characters? That choice could be used to select model and animations as well of course.
   - Completely out of scope (for now):
     - Character model and animations.
-- Add health conditions?
+- Health conditions?
+  - Easy to add, but the hard part is integrating them into activities and events for actually assigning them to characters.
 
 Equipment shop:
 - More categories?
@@ -17,13 +18,17 @@ Team creation process:
 - Easier overview of team members and their stats.
 - Better overview of activities when selecting what to do for the year. Currently you have to click on each activity to see what it does.
 - Let events affect opinions of team members about each other?
-  - I don't think opinion can be set without a relationship. That limits the usefullness of such a feature.
+  - I don't think opinion can be set without a relationship. That limits the usefulness of such a feature.
 - Make it more intuitive what to do next when creating a team.
+- Add region selection? It won't change much other then adjusting the shop recommendations.
 
 Export:
 - Placeholder selection should be changed to consider the whole team so the first member doesn't take a placeholder better suited for an other member.
-- Mabye generate a new id for the mod when exporting. That would make it easier to have multiple team mods installed at the same time.
-- Mabye insert "SAD CC" as author? Or just change it in the reference file to what you want.
+- Enable having multiple team mods installed at the same time. This would require handeling possible id conflicts between the mods:
+  - Generate a new id for the mod when exporting instead of copying the existing one.
+  - Generate unique ids for all team members (not sure it an id is allready generated or copyed from the placeholder character).
+  - How to handle the trait I have added? I could generate an id for it, but it seems wastefull as it would have multiple versions of the same trait just with different ids loaded from different mods.
+  - Even if all of the above is solved, it still won't work if you create multiple teams for the same combination of scenario and difficulty.
 
 User guide:
 - Help page is now implemented for the web team builder. Do I bother with a version for the desktop app?
@@ -42,6 +47,6 @@ Creative work:
 - Add more events. (keeping the balace of types of events. F.ex. if I add a bunch of events that reward cash, the chanse that an event rewarding something else being choosen will decrease.)
 - Add more activities. (not too many, but a few more would be nice)
 
-Web version of the team builder:
-- In todays internet climate, it's unresonable to expect people to download an exe file to use the team builder. A web version would be much more accessible.
-- Even if I can make a web version, where would I host it? It's a hobby project that will not generate any revenue so it has to be free or very cheap.
+Balancing:
+- Adjust rewards for activities and events. (cash rewards in particular are probably a bit on the low side)
+- So far I have set the starting funds to roughly what the default starting loot is worth. It might be better to set it a bit lower and instead increase the cash rewards for activities to encourage not going only for stat increases when selecting activities.
