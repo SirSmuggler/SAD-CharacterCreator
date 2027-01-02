@@ -150,3 +150,5 @@ tr.clickable:hover, tr.selected { background: #2f3a4a; }
 }
 .loading-progress-text { position: absolute; text-align: center; font-weight: bold; inset: calc(20vh + 3.25rem) 0 auto 0.2rem; }
 .loading-progress-text:after { content: var(--blazor-load-percentage-text, "Loading"); }
+
+code { background: #272c35; border: 1px solid #444c58; border-radius: 3px; padding: 1px 4px; word-break: break-all; }
